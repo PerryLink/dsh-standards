@@ -1,0 +1,551 @@
+{
+  "schema": "dsh-craft-checks/1",
+  "version": "0.1.0-draft",
+  "date": "2026-11-30",
+  "doc": "30-DSH-CRAFT工程工艺规范.md",
+  "clauseSeries": {
+    "from": "DSC-23",
+    "to": "DSC-59"
+  },
+  "note": "Craft checks; static-checkable subset implemented by bin/dsh-craft.mjs.",
+  "checks": [
+    {
+      "id": "CR-01",
+      "dsc": "DSC-23",
+      "tier": [
+        "U",
+        "UI",
+        "DOM",
+        "INF",
+        "RET"
+      ],
+      "sev": "P1",
+      "title": "AGENTS.md",
+      "evidence": [
+        "AGENTS.md"
+      ],
+      "effort": "S"
+    },
+    {
+      "id": "CR-02",
+      "dsc": "DSC-24",
+      "tier": [
+        "U",
+        "UI",
+        "DOM",
+        "INF"
+      ],
+      "sev": "P1",
+      "title": "README language set",
+      "evidence": [
+        "README.md"
+      ],
+      "effort": "S"
+    },
+    {
+      "id": "CR-03",
+      "dsc": "DSC-25",
+      "tier": [
+        "U",
+        "UI",
+        "DOM",
+        "INF"
+      ],
+      "sev": "P2",
+      "title": "docs + social preview",
+      "evidence": [
+        "docs/social-preview.png"
+      ],
+      "effort": "M"
+    },
+    {
+      "id": "CR-04",
+      "dsc": "DSC-26",
+      "tier": [
+        "U",
+        "UI",
+        "DOM",
+        "INF"
+      ],
+      "sev": "P0/P1",
+      "title": "manifest completeness",
+      "evidence": [
+        "package.json"
+      ],
+      "effort": "S"
+    },
+    {
+      "id": "CR-05",
+      "dsc": "DSC-27",
+      "tier": [
+        "U",
+        "UI",
+        "DOM",
+        "INF"
+      ],
+      "sev": "P0",
+      "title": "script contract + check gate",
+      "evidence": [
+        "package.json",
+        "scripts/check.mjs"
+      ],
+      "effort": "M"
+    },
+    {
+      "id": "CR-06",
+      "dsc": "DSC-28",
+      "tier": [
+        "U",
+        "UI",
+        "DOM",
+        "INF"
+      ],
+      "sev": "P0",
+      "title": "CI runs check",
+      "evidence": [
+        ".github/workflows/ci.yml"
+      ],
+      "effort": "S"
+    },
+    {
+      "id": "CR-07",
+      "dsc": "DSC-29",
+      "tier": [
+        "U",
+        "UI",
+        "DOM",
+        "INF"
+      ],
+      "sev": "P1",
+      "title": "coverage + floor",
+      "evidence": [
+        ".coverage-floor.json"
+      ],
+      "effort": "M"
+    },
+    {
+      "id": "CR-08",
+      "dsc": "DSC-30",
+      "tier": [
+        "U",
+        "UI",
+        "DOM",
+        "INF"
+      ],
+      "sev": "P1",
+      "title": "file size <=1000",
+      "evidence": [
+        "src",
+        "lib"
+      ],
+      "effort": "M"
+    },
+    {
+      "id": "CR-09",
+      "dsc": "DSC-31",
+      "tier": [
+        "U",
+        "UI",
+        "DOM",
+        "INF"
+      ],
+      "sev": "P1",
+      "title": "code language policy",
+      "evidence": [
+        "package.json#dsh.standard.cjkAllow"
+      ],
+      "effort": "S"
+    },
+    {
+      "id": "CR-10",
+      "dsc": "DSC-32",
+      "tier": [
+        "U",
+        "UI",
+        "DOM",
+        "INF"
+      ],
+      "sev": "P2",
+      "title": "temp-file hygiene",
+      "evidence": [
+        ".gitignore"
+      ],
+      "effort": "S"
+    },
+    {
+      "id": "CR-11",
+      "dsc": "DSC-33",
+      "tier": [
+        "U",
+        "UI",
+        "DOM",
+        "INF"
+      ],
+      "sev": "P0/P1",
+      "title": "locale metadata",
+      "evidence": [
+        "locale/en.json",
+        "locale/zh.json"
+      ],
+      "effort": "S"
+    },
+    {
+      "id": "CR-12",
+      "dsc": "DSC-34",
+      "tier": [
+        "U",
+        "UI",
+        "DOM",
+        "INF"
+      ],
+      "sev": "P1",
+      "title": "release discipline",
+      "evidence": [
+        "CHANGELOG.md",
+        ".github/workflows/publish.yml"
+      ],
+      "effort": "S"
+    },
+    {
+      "id": "CR-13",
+      "dsc": "DSC-35",
+      "tier": [
+        "U",
+        "UI",
+        "DOM",
+        "INF"
+      ],
+      "sev": "P1",
+      "title": "compatibility declared",
+      "evidence": [
+        "package.json#engines.dsh"
+      ],
+      "effort": "M"
+    },
+    {
+      "id": "CR-14",
+      "dsc": "DSC-36",
+      "tier": [
+        "U",
+        "UI",
+        "DOM",
+        "INF"
+      ],
+      "sev": "P1",
+      "title": "resource hygiene",
+      "evidence": [
+        "src"
+      ],
+      "effort": "M"
+    },
+    {
+      "id": "CR-15",
+      "dsc": "DSC-37",
+      "tier": [
+        "U",
+        "UI",
+        "DOM",
+        "INF"
+      ],
+      "sev": "P0",
+      "title": "self-contained + lockfile + pack",
+      "evidence": [
+        "scripts/check.mjs"
+      ],
+      "effort": "S"
+    },
+    {
+      "id": "CR-16",
+      "dsc": "DSC-38",
+      "tier": [
+        "U",
+        "UI",
+        "DOM",
+        "INF"
+      ],
+      "sev": "P1",
+      "title": "security/privacy docs",
+      "evidence": [
+        "SECURITY.md"
+      ],
+      "effort": "S"
+    },
+    {
+      "id": "CR-17",
+      "dsc": "DSC-39",
+      "tier": [
+        "U",
+        "UI",
+        "DOM",
+        "INF"
+      ],
+      "sev": "P2",
+      "title": "git hygiene",
+      "evidence": [
+        "git log"
+      ],
+      "effort": "S"
+    },
+    {
+      "id": "CR-18",
+      "dsc": "DSC-40",
+      "tier": [
+        "UI"
+      ],
+      "sev": "P1",
+      "title": "container queries / no viewport queries",
+      "evidence": [
+        "src/client"
+      ],
+      "effort": "M"
+    },
+    {
+      "id": "CR-19",
+      "dsc": "DSC-41",
+      "tier": [
+        "UI"
+      ],
+      "sev": "P1",
+      "title": "overlay portals to body",
+      "evidence": [
+        "src/client"
+      ],
+      "effort": "M"
+    },
+    {
+      "id": "CR-20",
+      "dsc": "DSC-42",
+      "tier": [
+        "UI"
+      ],
+      "sev": "P0",
+      "title": "client bundle purity",
+      "evidence": [
+        "lib/client.js"
+      ],
+      "effort": "M"
+    },
+    {
+      "id": "CR-21",
+      "dsc": "DSC-43",
+      "tier": [
+        "UI"
+      ],
+      "sev": "P1",
+      "title": "optional seams / mount-once",
+      "evidence": [
+        "src/client"
+      ],
+      "effort": "M"
+    },
+    {
+      "id": "CR-22",
+      "dsc": "DSC-44",
+      "tier": [
+        "UI"
+      ],
+      "sev": "P1",
+      "title": "UI dictionaries en+zh",
+      "evidence": [
+        "lib/strings.mjs",
+        "src/client"
+      ],
+      "effort": "M"
+    },
+    {
+      "id": "CR-23",
+      "dsc": "DSC-45",
+      "tier": [
+        "UI"
+      ],
+      "sev": "P2",
+      "title": "visual evidence 390px+desktop",
+      "evidence": [
+        "docs/assets"
+      ],
+      "effort": "S"
+    },
+    {
+      "id": "CR-24",
+      "dsc": "DSC-46",
+      "tier": [
+        "DOM"
+      ],
+      "sev": "P0",
+      "title": "rules-as-data + citations",
+      "evidence": [
+        "rules"
+      ],
+      "effort": "S"
+    },
+    {
+      "id": "CR-25",
+      "dsc": "DSC-47",
+      "tier": [
+        "DOM"
+      ],
+      "sev": "P1",
+      "title": "demo metadata valid",
+      "evidence": [
+        "package.json#dsh.demo"
+      ],
+      "effort": "S"
+    },
+    {
+      "id": "CR-26",
+      "dsc": "DSC-48",
+      "tier": [
+        "DOM"
+      ],
+      "sev": "P1",
+      "title": "fixture pair per rule",
+      "evidence": [
+        "tests/fixtures"
+      ],
+      "effort": "M"
+    },
+    {
+      "id": "CR-27",
+      "dsc": "DSC-49",
+      "tier": [
+        "DOM"
+      ],
+      "sev": "P0",
+      "title": "wording guard",
+      "evidence": [
+        "src"
+      ],
+      "effort": "S"
+    },
+    {
+      "id": "CR-28",
+      "dsc": "DSC-50",
+      "tier": [
+        "DOM"
+      ],
+      "sev": "P0",
+      "title": "shared kit self-contained",
+      "evidence": [
+        "src/shared"
+      ],
+      "effort": "S"
+    },
+    {
+      "id": "CR-29",
+      "dsc": "DSC-51",
+      "tier": [
+        "DOM"
+      ],
+      "sev": "P0",
+      "title": "pack contents incl rules",
+      "evidence": [
+        "npm pack"
+      ],
+      "effort": "S"
+    },
+    {
+      "id": "CR-30",
+      "dsc": "DSC-52",
+      "tier": [
+        "INF"
+      ],
+      "sev": "P0",
+      "title": "roster SSOT generated",
+      "evidence": [
+        "dsh-kit/data/repos.json"
+      ],
+      "effort": "M"
+    },
+    {
+      "id": "CR-31",
+      "dsc": "DSC-53",
+      "tier": [
+        "INF"
+      ],
+      "sev": "P0",
+      "title": "parity gate",
+      "evidence": [
+        "scripts/check-parity.mjs"
+      ],
+      "effort": "S"
+    },
+    {
+      "id": "CR-32",
+      "dsc": "DSC-54",
+      "tier": [
+        "INF"
+      ],
+      "sev": "P1",
+      "title": "reusable CI workflow",
+      "evidence": [
+        ".github/workflows"
+      ],
+      "effort": "M"
+    },
+    {
+      "id": "CR-33",
+      "dsc": "DSC-55",
+      "tier": [
+        "INF"
+      ],
+      "sev": "P1",
+      "title": "catalog/market validation",
+      "evidence": [
+        "data"
+      ],
+      "effort": "M"
+    },
+    {
+      "id": "CR-34",
+      "dsc": "DSC-56",
+      "tier": [
+        "INF"
+      ],
+      "sev": "P1",
+      "title": "non-plugin repo layout",
+      "evidence": [
+        "README.md"
+      ],
+      "effort": "S"
+    },
+    {
+      "id": "CR-35",
+      "dsc": "DSC-57",
+      "tier": [
+        "RET"
+      ],
+      "sev": "P0",
+      "title": "retirement banner + npm deprecate",
+      "evidence": [
+        "README.md"
+      ],
+      "effort": "S"
+    },
+    {
+      "id": "CR-36",
+      "dsc": "DSC-58",
+      "tier": [
+        "RET"
+      ],
+      "sev": "P1",
+      "title": "freeze policy statement",
+      "evidence": [
+        "README.md"
+      ],
+      "effort": "S"
+    },
+    {
+      "id": "CR-37",
+      "dsc": "DSC-59",
+      "tier": [
+        "RET"
+      ],
+      "sev": "P1",
+      "title": "roster/status alignment",
+      "evidence": [
+        "dsh-kit/data/repos.json"
+      ],
+      "effort": "S"
+    }
+  ]
+}
