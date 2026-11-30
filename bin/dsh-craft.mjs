@@ -58,7 +58,7 @@ else {
   const size = Buffer.byteLength(agents); const linesN = lineCount(agents); const issues = [];
   if (size > 8192) issues.push(size + 'B > 8KB');
   if (linesN > 120) issues.push(linesN + ' lines > 120');
-  const heads = ['Commands', 'Build', 'Test', 'Release', 'Layout'].filter((h) => !new RegExp(h, 'i').test(agents));
+  const heads = ['Commands', 'Gate', 'Release', 'Layout'].filter((h) => !new RegExp(h, 'i').test(agents));
   if (heads.length) issues.push('missing sections: ' + heads.join(','));
   const drifting = agents.split('\n').filter((l) => /(\b\d{2,}\s*(个|条|行|字节|files?|lines?|bytes?)\b)|(20\d\d-\d\d-\d\d.*(实测|当前|now|current))/i.test(l));
   if (drifting.length) issues.push(drifting.length + ' drifting count/date line(s)');
@@ -83,7 +83,7 @@ if (!exists(join(target, 'docs'))) c3.push('no docs/ dir');
 if (!sp) c3.push('no 1280x640 social preview');
 else if (sp.s.w !== 1280 || sp.s.h !== 640) c3.push(sp.f + ' is ' + sp.s.w + 'x' + sp.s.h);
 if (relImgs > 0) c3.push(relImgs + ' relative image(s) in README');
-if (c3.length) warn('CR-03', 'docs/social-preview/images', sp ? 'P1' : 'P2', c3.join('; ')); else pass('CR-03', 'docs/social-preview/images', 'P2', 'ok');
+if (c3.length) warn('CR-03', 'docs/social-preview/images', 'P2', c3.join('; ')); else pass('CR-03', 'docs/social-preview/images', 'P2', 'ok');
 // CR-04 manifest
 const m = [];
 for (const k of ['name', 'version', 'license', 'author', 'icon']) if (!pkg[k]) { if (k === 'icon' && (exists(join(target, 'icon.svg')) || (pkg.exports && pkg.exports['./icon']))) continue; m.push(k); }
@@ -208,7 +208,8 @@ const summary = { pass: 0, fail: 0, warn: 0, 'not-applicable': 0, 'not-run': 0 }
 for (const c of checks) summary[c.status] += 1;
 const p0fail = checks.filter((c) => c.status === 'fail' && c.sev === 'P0').length;
 const p1fail = checks.filter((c) => c.status === 'fail' && c.sev === 'P1').length;
-const level = p0fail > 0 ? 'C0' : (p1fail > 0 ? 'C1' : (summary.warn > 0 ? 'C1' : 'C2'));
+const p1warn = checks.filter((c) => c.status === 'warn' && c.sev === 'P1').length;
+const level = p0fail > 0 ? 'C0' : (p1fail > 0 || p1warn > 0 ? 'C1' : 'C2');
 const result = { schema: 'dsh-craft/1', repo: target, tier, level, generatedAt: new Date().toISOString(), summary, checks };
 if (FORMAT === 'json' || FORMAT === 'gap') { const out = FORMAT === 'gap' ? { ...result, checks: checks.filter((c) => c.status === 'fail' || c.status === 'warn') } : result; console.log(JSON.stringify(out, null, 2)); }
 else {
