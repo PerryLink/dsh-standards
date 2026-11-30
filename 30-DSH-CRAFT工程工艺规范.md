@@ -46,7 +46,7 @@
 
 | 组 | ID | 要求（短） | 严重度 |
 |---|---|---|---|
-| 基础 | CR-01 | 每仓 AGENTS.md：≤120 行 / ≤8KB、只写稳定规则、命令真实可跑 | P1 |
+| 基础 | CR-01 | 每仓 AGENTS.md：≤200 行 / ≤12KB、只写稳定规则、命令真实可跑 | P1 |
 | | CR-02 | README 语言族齐全（最低 zh+en；market-facing 5 语；旗舰可 8 语），命名统一 dot-form | P1 |
 | | CR-03 | docs/ 只放 end-user 文档；social-preview 1280×640；README 图片用 raw URL | P2（旗舰 P1） |
 | | CR-04 | manifest 完整（name/version/license/engines/exports/files/dsh 字段/repository 等） | P0（安装字段）/P1 |

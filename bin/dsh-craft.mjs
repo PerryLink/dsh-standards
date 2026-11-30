@@ -56,9 +56,10 @@ const agents = read(join(target, 'AGENTS.md'));
 if (!agents) fail('CR-01', 'AGENTS.md', 'P1', 'AGENTS.md missing');
 else {
   const size = Buffer.byteLength(agents); const linesN = lineCount(agents); const issues = [];
-  if (size > 8192) issues.push(size + 'B > 8KB');
-  if (linesN > 120) issues.push(linesN + ' lines > 120');
-  const heads = ['Commands', 'Gate', 'Release', 'Layout'].filter((h) => !new RegExp(h, 'i').test(agents));
+  if (size > 12288) issues.push(size + 'B > 12KB');
+  if (linesN > 200) issues.push(linesN + ' lines > 200');
+  const groups = [['Commands', 'Development', 'Build', 'Usage'], ['Gate', 'Check', 'Verify', 'Testing'], ['Release', 'Publishing', 'Releasing'], ['Layout', 'Structure', 'Architecture']];
+  const heads = groups.filter((g) => !g.some((h) => new RegExp(h, 'i').test(agents))).map((g) => g[0]);
   if (heads.length) issues.push('missing sections: ' + heads.join(','));
   const drifting = agents.split('\n').filter((l) => /(\b\d{2,}\s*(个|条|行|字节|files?|lines?|bytes?)\b)|(20\d\d-\d\d-\d\d.*(实测|当前|now|current))/i.test(l));
   if (drifting.length) issues.push(drifting.length + ' drifting count/date line(s)');

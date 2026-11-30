@@ -20,7 +20,7 @@
         "RET"
       ],
       "sev": "P1",
-      "title": "AGENTS.md",
+      "title": "AGENTS.md (stable rules, <=200 lines/<=12KB)",
       "evidence": [
         "AGENTS.md"
       ],
