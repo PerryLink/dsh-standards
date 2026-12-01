@@ -87,12 +87,18 @@ if (relImgs > 0) c3.push(relImgs + ' relative image(s) in README');
 if (c3.length) warn('CR-03', 'docs/social-preview/images', 'P2', c3.join('; ')); else pass('CR-03', 'docs/social-preview/images', 'P2', 'ok');
 // CR-04 manifest
 const m = [];
-for (const k of ['name', 'version', 'license', 'author', 'icon']) if (!pkg[k]) { if (k === 'icon' && (exists(join(target, 'icon.svg')) || (pkg.exports && pkg.exports['./icon']))) continue; m.push(k); }
-if (!pkg.engines || !pkg.engines.dsh) m.push('engines.dsh');
-if (!pkg.repository) m.push('repository');
-if (!pkg.files || !Array.isArray(pkg.files)) m.push('files[]');
-if (!dsh.bundle || !dsh.bundle.patch) m.push('dsh.bundle.patch');
-if (m.length) fail('CR-04', 'manifest completeness', 'P0', 'missing: ' + m.join(', ')); else pass('CR-04', 'manifest completeness', 'P0', 'ok');
+const mP1 = [];
+for (const k of ['name', 'version', 'license']) if (!pkg[k]) m.push(k);
+if (pkg.private !== true) {
+  if (!pkg.engines || !pkg.engines.dsh) m.push('engines.dsh');
+  if (!pkg.files || !Array.isArray(pkg.files)) m.push('files[]');
+}
+if (has('cordis.patch.yml') && (!dsh.bundle || !dsh.bundle.patch)) m.push('dsh.bundle.patch');
+for (const k of ['author', 'repository']) if (!pkg[k]) mP1.push(k);
+if (!pkg.icon && !(pkg.exports && pkg.exports['./icon']) && !exists(join(target, 'icon.svg')) && !exists(join(target, 'icon.png'))) mP1.push('icon');
+if (m.length) fail('CR-04', 'manifest completeness', 'P0', 'missing: ' + m.join(', '));
+else if (mP1.length) warn('CR-04', 'manifest completeness', 'P1', 'missing display fields: ' + mP1.join(', '));
+else pass('CR-04', 'manifest completeness', 'P0', 'ok');
 // CR-05 scripts
 const missingScripts = ['lint', 'typecheck', 'test', 'check'].filter((s) => !scripts[s]);
 if (!scripts.check) fail('CR-05', 'script contract', 'P0', 'no aggregate check script; missing: ' + missingScripts.join(','));
