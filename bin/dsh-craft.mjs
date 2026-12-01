@@ -133,7 +133,10 @@ for (const rel of files) {
   if (rel.split('/').some((s) => ['tests', 'test', 'fixtures', 'samples', 'rules', 'data', 'locale', 'lib', 'dist'].includes(s))) continue;
   if (/[\u4e00-\u9fff]/.test(read(join(target, rel)))) cjk += 1;
 }
-if (cjk) warn('CR-09', 'English-only code', 'P1', cjk + ' code file(s) contain CJK (declared domain content?)'); else pass('CR-09', 'English-only code', 'P1', 'ok');
+const domainOk = tier === 'DOM' || Boolean(pkg.dsh && pkg.dsh.standard && pkg.dsh.standard.domainContent === true);
+if (cjk && domainOk) pass('CR-09', 'English-only code', 'P1', cjk + ' code file(s) carry declared domain CJK (tier ' + tier + ')');
+else if (cjk) warn('CR-09', 'English-only code', 'P1', cjk + ' code file(s) contain CJK (not a declared domain repo)');
+else pass('CR-09', 'English-only code', 'P1', 'ok');
 // CR-10 tmp
 const gi = read(join(target, '.gitignore'));
 if (!/(^|\n)\s*(\.tmp\/?|\*\*\.tmp)/.test(gi)) warn('CR-10', '.tmp hygiene', 'P2', '.tmp not in .gitignore'); else pass('CR-10', '.tmp hygiene', 'P2', 'ok');

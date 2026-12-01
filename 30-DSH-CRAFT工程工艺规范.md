@@ -54,7 +54,7 @@
 | | CR-06 | CI 在 push+PR 跑同一个 check（权限最小化、并发控制） | P0 |
 | | CR-07 | 覆盖率被测量 + floor 文件 + 只升不降 ratchet（分档阈值） | P1 |
 | | CR-08 | 逻辑文件 ≤1000 行；生成数据/rules/fixtures/locale 豁免并声明 | P1 |
-| | CR-09 | 代码/注释/日志/提交用英文；中文只出现在声明的领域内容 | P1 |
+| | CR-09 | 代码/注释/日志/提交用英文；DOM tier 或 package.json 声明 `dsh.standard.domainContent:true` 的仓可保留领域中文 | P1 |
 | | CR-10 | 临时文件只在 ./.tmp，已 gitignore，用后清理 | P2 |
 | | CR-11 | locale/en.json + zh.json 只含 meta.title/meta.description（可选 meta.detail 指向现有 README） | P0（缺失）/P1 |
 | | CR-12 | 发布纪律：semver、CHANGELOG、tag=vX.Y.Z==package version、provenance、release notes | P1 |
