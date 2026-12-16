@@ -9,6 +9,7 @@
 //   dsh-standards profile [dir] static profile/bundle composition check
 //   dsh-standards skill [dir]   static skill frontmatter/path shape check
 //   dsh-standards preset [dir]  static agent-preset declaration check
+//   dsh-standards readiness [dir] upgrade queue × range × evidence view
 //   dsh-standards <dir>         raw checker report (backwards compatible)
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
@@ -53,6 +54,11 @@ if (argv[0] === 'check') {
 } else if (argv[0] === 'preset') {
   const { runPreset } = await import('../40-checker/src/preset.mjs')
   const code = await runPreset(argv.slice(1))
+  process.exitCode = code
+  setTimeout(() => process.exit(code), 250)
+} else if (argv[0] === 'readiness') {
+  const { runReadiness } = await import('../40-checker/src/readiness.mjs')
+  const code = await runReadiness(argv.slice(1))
   process.exitCode = code
   setTimeout(() => process.exit(code), 250)
 } else {

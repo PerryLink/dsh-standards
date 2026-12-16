@@ -83,6 +83,7 @@ kernel, and Node's new engine line. Between the `0.3.0-rc.2` and `0.3.0-rc.3` ta
 
 ```sh
 dsh-standards compat <package-dir> --json   # range × released hosts × package-declared evidence
+dsh-standards readiness <package-dir>       # upgrade queue × admission × evidence × migration
 dsh-standards migrate <package-dir>        # advisory removed/deprecated API and package scan
 dsh-standards check <package-dir>          # DS-C conformance report (unchanged safe default)
 dsh-craft <repo-dir>                       # DSH-CRAFT static engineering-craft checks (v0.1 draft)

@@ -54,6 +54,7 @@ npm पर पुराना आरक्षण `dsh-standards@0.0.3` केव
 - **वर्तमान एंकर**: DSH `0.3.0-rc.3` (tag `181d6850`) / vendored Cordis `4.2.1` (upstream `4.0.0-rc.12`) / Node `^24.22.3 || >=26.13.1`। 0.3.0-rc.3 का runtime अभी फिर से नहीं चलाया गया; पुराने आँकड़ों की तारीख बनी रहती है।
 - **`dsh-standards compat <dir>`** `engines.dsh`/DSH peers से स्वीकृत जारी होस्ट दिखाता है और पैकेज-घोषित साक्ष्य को स्वीकृति से अलग रखता है। `<0.3.0` `0.3.0-rc.*` को स्वीकार करता है; केवल 0.2 बैंड के लिए `<0.3.0-0` चाहिए। स्रोत: `spec/releases.json`।
 - **`compat --target-host <v>` / `profile` / `preset` / `skill`**: `target-host` एक विशिष्ट होस्ट जाँचता है (तालिका से बाहर भी); `profile` profile/bundle ढाँचे की स्थिर जाँच करता है (`profile-conformance/1`; होस्ट संयोजन `not-run` ही रहता है); `preset` `@deepseek-ai/dsh-agent-preset` के `config.id`/`plugins` जाँचता है (`preset-shape/1`); `skill` शीर्ष-स्तरीय skills का frontmatter/name/invocation जाँचता है (`skill-shape/1`)। देखें `docs/artifacts.md`।
+- **`dsh-standards readiness <dir>`** `spec/upgrade-queue.json` की कतार, रेंज स्वीकृति, घोषित साक्ष्य और माइग्रेशन को `upgrade-readiness/1` में जोड़ता है; `admitted-unverified` / `admitted-with-evidence` / `not-admitted` अलग रखता है। यह अभी भी runtime निष्कर्ष नहीं है।
 - **`dsh-standards migrate <dir>`** पहले tag के आधार पर हटाए/अप्रचलित API और पैकेज नाम खोजता है (advisory, `check` का विकल्प नहीं); कोष `spec/deprecations.json` में है।
 - **DSH-CRAFT 1.8.0 के साथ आता है**: `dsh-craft` bin और 37 CR जाँचें (v0.1 draft)। G4 अब `dsh.client` को 0.3.0 ऑब्जेक्ट, self-external और React 19 peer के रूप में जाँचता है।
 - **गाइड डायरेक्टरी नाम लैंडिंग संस्करण नहीं हैं**: पहला tag स्रोत में जाँचें; CUA रिटायरमेंट गाइड `v0.3.0-rc.1/` में है पर लैंडिंग `0.3.0-rc.2` है। सेवा वर्गीकरण `spec/capability-watchlist.json` और बदलाव `docs/what-changed-0.3.0-rc.3.md` में हैं।
@@ -127,6 +128,9 @@ dsh-levels ./my-plugin --format json --out audit.json
 
 # रेंज × जारी होस्ट × पैकेज-घोषित साक्ष्य (होस्ट इंस्टॉल या प्लगइन निष्पादन के बिना)
 dsh-standards compat ./my-plugin --json
+
+# अपग्रेड तैयारी: कतार × रेंज स्वीकृति × साक्ष्य × माइग्रेशन (स्थिर)
+dsh-standards readiness ./my-plugin --target-host 0.3.0-rc.3
 
 # हटाए/अप्रचलित API और पैकेज नामों की सलाहकारी जाँच
 dsh-standards migrate ./my-plugin

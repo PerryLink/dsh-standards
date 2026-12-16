@@ -1,0 +1,18 @@
+{
+  "schema": "dsh-upgrade-queue/1",
+  "asOf": "2026-12-16",
+  "anchor": {
+    "dsh": "0.3.0-rc.3",
+    "cordis": "4.2.1",
+    "upstreamCordis": "4.0.0-rc.12",
+    "commit": "181d6850adc0aee018af2e4d66def7f42f23e3be"
+  },
+  "note": "Hosts to consider when reviewing a declaration spanning the 0.2.2 -> 0.3.0 upgrade corridor. Queue membership is a test plan, not evidence. A version is only evidenced by a record for that exact host.",
+  "queue": [
+    "0.2.2-rc.3",
+    "0.2.2-rc.5",
+    "0.2.3-alpha.4",
+    "0.3.0-rc.2",
+    "0.3.0-rc.3"
+  ]
+}

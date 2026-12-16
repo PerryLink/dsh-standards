@@ -52,6 +52,15 @@ test('peer fallback is used only without engines.dsh and requires every DSH peer
   assert.equal(admittedBy(narrowed, '0.3.0-rc.3').admitted, false)
 })
 
+test('no declaration imposes no constraint, matching DSH evaluatePluginCompatibility', () => {
+  const manifest = { name: 'unconstrained', version: '1.0.0' }
+  assert.equal(admittedBy(manifest, '0.3.0-rc.3').admitted, true)
+  const matrix = buildCompatMatrix(manifest)
+  assert.equal(matrix.counts.admitted, matrix.counts.released)
+  assert.equal(matrix.counts.admittedWithoutEvidence, matrix.counts.released)
+  assert.equal(matrix.declared, null)
+})
+
 test('package-declared evidence is reported separately from admission', () => {
   const manifest = {
     name: 'evidence',

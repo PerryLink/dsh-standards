@@ -105,7 +105,12 @@ export function declaredRanges(manifest) {
  */
 export function admittedBy(manifest, version) {
   const declaration = declaredRanges(manifest)
-  if (!declaration) return { admitted: false, evaluable: true, declaration: null, reason: 'no engines.dsh or DSH peer range declared' }
+  if (!declaration) {
+    // DSH's evaluatePluginCompatibility returns undefined (compatible) when
+    // neither engines.dsh nor a DSH peer range is declared. Admission is not
+    // evidence, but the matrix must not present the package as excluded.
+    return { admitted: true, evaluable: true, unconstrained: true, declaration: null, reason: 'no engines.dsh or DSH peer range declared; DSH imposes no constraint' }
+  }
   if (declaration.workspace) {
     return { admitted: null, evaluable: false, declaration, reason: 'workspace: range cannot be enumerated as a released-version set' }
   }

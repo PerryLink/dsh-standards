@@ -54,6 +54,7 @@ A âncora é registrada em cada relatório, não em `spec/levels.json` (o checke
 - **Âncora atual**: DSH `0.3.0-rc.3` (tag `181d6850`) / Cordis empacotado `4.2.1` (upstream `4.0.0-rc.12`) / Node `^24.22.3 || >=26.13.1`. O runtime de 0.3.0-rc.3 ainda não foi reexecutado; os números antigos mantêm sua data.
 - **`dsh-standards compat <dir>`** lista os hosts publicados admitidos por `engines.dsh`/peers DSH e separa a evidência declarada pelo pacote da admissão. `<0.3.0` admite `0.3.0-rc.*`; uma faixa 0.2 fechada precisa de `<0.3.0-0`. Dados: `spec/releases.json`.
 - **`compat --target-host <v>` / `profile` / `preset` / `skill`**: `target-host` avalia um host específico (pode estar fora da tabela); `profile` verifica estaticamente a forma de profile/bundle (`profile-conformance/1`; a composição no host continua `not-run`); `preset` verifica `config.id`/`plugins` de `@deepseek-ai/dsh-agent-preset` (`preset-shape/1`); `skill` verifica frontmatter/name/invocation de skills de topo (`skill-shape/1`). Veja `docs/artifacts.md`.
+- **`dsh-standards readiness <dir>`** combina a fila de `spec/upgrade-queue.json`, a admissão por faixa, a evidência declarada e a migração em `upgrade-readiness/1`; distingue `admitted-unverified` / `admitted-with-evidence` / `not-admitted`. Ainda não é uma conclusão de runtime.
 - **`dsh-standards migrate <dir>`** procura APIs e pacotes removidos/obsoletos pelo primeiro tag (advisory, não substitui o `check`); o corpus está em `spec/deprecations.json`.
 - **DSH-CRAFT sai com o 1.8.0**: bin `dsh-craft` e 37 verificações CR (v0.1 draft). O G4 valida `dsh.client` como objeto 0.3.0, self-external e peer React 19.
 - **Nomes de diretório dos guias não são versões de chegada**: verifique o primeiro tag no código; o guia de retirada do CUA está em `v0.3.0-rc.1/`, mas chega em `0.3.0-rc.2`. Classificação de serviços em `spec/capability-watchlist.json`; mudanças em `docs/what-changed-0.3.0-rc.3.md`.
@@ -127,6 +128,9 @@ dsh-levels ./my-plugin --format json --out audit.json
 
 # faixa × hosts publicados × evidência declarada pelo pacote (sem instalar nem executar)
 dsh-standards compat ./my-plugin --json
+
+# prontidão de atualização: fila × admissão × evidência × migração (estático)
+dsh-standards readiness ./my-plugin --target-host 0.3.0-rc.3
 
 # aviso de APIs e pacotes removidos/obsoletos
 dsh-standards migrate ./my-plugin

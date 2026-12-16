@@ -54,6 +54,7 @@ The anchor is recorded in every report, not in `spec/levels.json` (the checker r
 - **Current anchor**: DSH `0.3.0-rc.3` (tag `181d6850`) / vendored Cordis `4.2.1` (upstream `4.0.0-rc.12`) / Node `^24.22.3 || >=26.13.1`. The 0.3.0-rc.3 runtime has not been re-run; older numbers remain dated.
 - **`dsh-standards compat <dir>`** lists the released hosts admitted by the `engines.dsh`/DSH peer range, keeping package-declared evidence separate from admission. `<0.3.0` admits `0.3.0-rc.*`; only a 0.2 support band needs `<0.3.0-0`. Source data: `spec/releases.json` (27 0.2/0.3 versions with tags, commits, Cordis and Node).
 - **`dsh-standards compat --target-host <v>` / `profile` / `preset` / `skill`**: `target-host` evaluates one specific target (it may be outside the releases table); `profile` statically checks a profile/bundle manifest and patch shape (`profile-conformance/1`; host composition remains `not-run`); `preset` checks `@deepseek-ai/dsh-agent-preset` `config.id`/`plugins` (`preset-shape/1`); `skill` checks top-level skill frontmatter/name/invocation (`skill-shape/1`). See `docs/artifacts.md`.
+- **`dsh-standards readiness <dir>`** combines the `spec/upgrade-queue.json` host queue, range admission, package-declared evidence and the migration scan into `upgrade-readiness/1`; it distinguishes `admitted-unverified` / `admitted-with-evidence` / `not-admitted`. It is still not a runtime conclusion.
 - **`dsh-standards migrate <dir>`** scans for removed/deprecated APIs and package names using first-seen tags (advisory, not a substitute for `check`); the corpus is `spec/deprecations.json`.
 - **DSH-CRAFT ships with 1.8.0**: the `dsh-craft` bin and 37 CR checks (v0.1 draft). The manifest-level `dsh.client` G4 shape check now enforces 0.3.0 object semantics (platform/inject/external/immediately, self-external, React 19 peer).
 - **Guide directory names are not landing versions**: for example the CUA bundle retirement guide lives under `v0.3.0-rc.1/` while the first tag is `0.3.0-rc.2`. The three guides added in 0.3.0-rc.3 are filed under `v0.3.0-rc.2/`. Verify first-seen tags in source. Service classification is in `spec/capability-watchlist.json`; first-seen changes are in `docs/what-changed-0.3.0-rc.3.md`.
@@ -133,6 +134,9 @@ dsh-levels ./my-plugin --format json --out audit.json
 
 # range × released hosts × package-declared evidence (no host install, no code execution)
 dsh-standards compat ./my-plugin --json
+
+# upgrade readiness: queue × range admission × evidence × migration scan (static)
+dsh-standards readiness ./my-plugin --target-host 0.3.0-rc.3
 
 # advisory removed/deprecated API and package-name migration scan
 dsh-standards migrate ./my-plugin

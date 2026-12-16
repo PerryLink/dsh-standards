@@ -2,7 +2,7 @@
 
 `dsh-standards check <package-dir>` 是作者入口。**默认 `--entry-claim static --no-exec`：不执行插件代码**。本文只描述这套默认，不把 `not-run` / `NA` 写成 PASS。
 
-> 1.8.0 新增的 `dsh-standards compat`（范围 × 已发行宿主 × 声明证据，支持 `--target-host`）、`dsh-standards migrate`（迁移扫描）、`dsh-standards profile`、`dsh-standards preset` 与 `dsh-standards skill`（工件静态预检）都是独立子命令，不改变这里的 22 项 DSC 口径；G4 的 `dsh.client` 形状检查在本版收紧为 0.3.0 对象语义。
+> 1.8.0 新增的 `dsh-standards compat`（范围 × 已发行宿主 × 声明证据，支持 `--target-host`）、`dsh-standards migrate`（迁移扫描）、`dsh-standards readiness`（升级队列 × 放行 × 证据 × 迁移）、`dsh-standards profile`、`dsh-standards preset` 与 `dsh-standards skill`（工件静态预检）都是独立子命令，不改变这里的 22 项 DSC 口径；G4 的 `dsh.client` 形状检查在本版收紧为 0.3.0 对象语义。
 
 默认命令等价于：
 

@@ -78,6 +78,33 @@ admission/evidence view for one specific target, including a target that is
 not in `spec/releases.json` (marked `released=false`). Admission is a semver
 claim; evidence remains separate.
 
+## `dsh-standards readiness <package-dir>`
+
+`readiness` writes `upgrade-readiness/1`, combining three independently
+computed facts for the upgrade corridor:
+
+1. **Range admission** for the hosts in `spec/upgrade-queue.json` (currently
+   0.2.2-rc.3, 0.2.2-rc.5, 0.2.3-alpha.4, 0.3.0-rc.2, 0.3.0-rc.3);
+2. **Package-declared evidence** for the exact host, using the same
+   `dsh.compatum.evidence` / `dshWorkshop.compatibility.dshVersions` sources
+   as `compat` (a missing record is `not-run`, never PASS);
+3. **Migration findings** from the advisory `migrate` scanner.
+
+Each queue row is `admitted-with-evidence`, `admitted-unverified`,
+`not-admitted`, `not-evaluable`, or (for a non-queued target)
+`admitted-unverified`. The target conclusion is `target-not-admitted`,
+`target-admitted-unverified`, `target-admitted-with-evidence`, or
+`target-not-evaluable`. A range change alone never fixes removed APIs, and a
+migration finding does not prove the package fails on a host. No host is booted.
+
+```sh
+dsh-standards readiness ./my-plugin --target-host 0.3.0-rc.3
+```
+
+Queue membership is a **test plan**, not evidence. The long-running cohort
+(same subject across the queue with a real host boot per row, plus any
+manifest rewrite/exemption disclosure) remains future work.
+
 ## Boundaries
 
 - Static checks read only the target directory; they never modify it.

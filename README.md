@@ -51,6 +51,7 @@ DSH 插件的采用深度分三层，每层一个问题、一套证据状态，*
 - **当前基线**：DSH `0.3.0-rc.3`（tag `181d6850`）/ vendored Cordis `4.2.1`（上游 `4.0.0-rc.12`）/ Node `^24.22.3 || >=26.13.1`。0.3.0-rc.3 的 runtime 证据尚未重跑；旧数字按日期标注。
 - **`dsh-standards compat <dir>`**：列出 `engines.dsh`/DSH peer 范围放行的已发行宿主，并把 package-declared evidence 与放行分开。`<0.3.0` 会放行 `0.3.0-rc.*`；只支持 0.2 线要写 `<0.3.0-0`。数据源是 `spec/releases.json`（27 个 0.2/0.3 版本，含首见 tag/commit/Cordis/Node）。
 - **`dsh-standards compat --target-host <v>` / `profile` / `preset` / `skill`**：`target-host` 把放行判断对准一个目标版本（可不在 releases 表内）；`profile` 做 profile/bundle 结构静态预检（`profile-conformance/1`，宿主组合仍是 `not-run`）；`preset` 检查 `@deepseek-ai/dsh-agent-preset` 的 `config.id`/`plugins`（`preset-shape/1`）；`skill` 检查顶层 skill 的 frontmatter/name/invocation（`skill-shape/1`）。见 `docs/artifacts.md`。
+- **`dsh-standards readiness <dir>`**：把 `spec/upgrade-queue.json` 的版本队列、范围放行、package-declared evidence 与迁移扫描合成 `upgrade-readiness/1`；区分 `admitted-unverified` / `admitted-with-evidence` / `not-admitted`。**仍然不是 runtime 结论**。
 - **`dsh-standards migrate <dir>`**：按首见 tag 扫描已移除/弃用的 API 与包名（advisory，不替代 `check`）；语料在 `spec/deprecations.json`。
 - **DSH-CRAFT 随 1.8.0 发布**：`dsh-craft` bin、37 条 CR 检查（v0.1 draft）。manifest 里的 `dsh.client` 形状检查升级为 0.3.0 对象语义（platform/inject/external/immediately、self-external、React 19 peer）。
 - **指南目录名不是落地版本**：例如 CUA bundle 退役指南在 `v0.3.0-rc.1/`，首次落地是 `0.3.0-rc.2`；0.3.0-rc.3 的 3 条新指南都挂在 `v0.3.0-rc.2/`。首见版本以 tag 源码为准。0.3.0-rc.3 的服务级分类见 `spec/capability-watchlist.json`，首见变更见 `docs/what-changed-0.3.0-rc.3.md`。
@@ -158,6 +159,9 @@ dsh-levels ./my-plugin --format json --out audit.json
 
 # 范围 × 已发行宿主 × 声明证据（不安装宿主、不执行插件）
 dsh-standards compat ./my-plugin --json
+
+# 升级就绪度：升级队列 × 范围放行 × 证据 × 迁移扫描（静态）
+dsh-standards readiness ./my-plugin --target-host 0.3.0-rc.3
 
 # 已移除/弃用 API 与包名的迁移提示（advisory）
 dsh-standards migrate ./my-plugin
