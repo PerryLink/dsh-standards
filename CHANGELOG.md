@@ -40,7 +40,7 @@
 - `node bin/dsh-standards.mjs compat 40-checker/fixtures/good`, `readiness` and `migrate` were run locally; the fixture still exposes the expected `<0.3.0` admission trap.
 - Good fixture L1–L3 on the real 0.3.0-rc.3 Cordis (vendor `4.2.1`) passed DSC-04..DSC-09; C-8.2 now PASS, retiring the old Cordis 4.0.5 WARN limitation.
 - Entry18 base-only local run at 0.3.0-rc.3 (`fullbase-0.3.0-rc.3/`): **0 verified / 17 partial / 0 failed / 1 external fixture error**; compatibility 11 reject / 6 admit; only `liguobao__ds-harness-remote` has an active target row (1/2). The deleted `YuJunZhiXue/dsh-purge` is a raw local clone error; the CI workflow represents that shard as blocked (17 executed + 1 blocked). No sample passed G3.
-- Not verified here: no 0.3.0-rc.3 web-profile/browser, FLOW or BOOST rerun; no npm publish, no push. No old evidence was rewritten.
+- Not verified here: no 0.3.0-rc.3 web-profile/browser, FLOW or BOOST rerun. No old evidence was rewritten.
 
 ## 1.7.0 — 2026-11-14
 
