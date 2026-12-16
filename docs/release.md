@@ -62,7 +62,10 @@
 ## Tag and publish
 
 12. Tag `vX.Y.Z`; push; wait for the `governance` CI and the tests on the tag.
-13. Publish npm only after the tag; verify with a registry read.
+13. Publish npm only after the tag. The `publish` workflow uses npm OIDC
+    trusted publishing (`id-token: write`, no `NPM_TOKEN`/`NODE_AUTH_TOKEN`, no
+    `actions/setup-node` `registry-url` placeholder). Do not add a long-lived
+    token; verify with a registry read.
 14. Record the publish result in `governance/decision-log.md`.
 
 ## Rollback

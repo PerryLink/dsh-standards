@@ -76,7 +76,7 @@ The anchor is recorded in every report, not in `spec/levels.json` (the checker r
 - 18 packages, base-only runtime: **18/18 raw JSON present; 10/18 G3 verified, 8 partial, 0 error**; after the host gate **8 clean + 2 reject + 8 partial**;
 - client runtime: **15/15 `client-module-loaded`** (real Chromium); web-app **4/4 loaded**;
 - unusable: **0 plugin code FAIL; 2 host-gate rejects (telemetry/verification)**;
-- checker self-test: **364 tests (362 pass, 2 skipped)** via `npm test`; includes governance, DCO, attestation, claim, verification, chain, and drift tests;
+- checker self-test: **366 tests (364 pass, 2 skipped)** via `npm test`; includes governance, DCO, attestation, claim, verification, chain, and drift tests;
 - J1: **6 PASS + 1 WARN**; LEV-3: volatile **0/20** vs control **20/20** remount; LEV-6: stable prefix **100%** vs volatile **0%**; LEV-7: **8.24×** (synthetic, not a production baseline).
 
 These numbers are self-assessment plus the repository's evidence chain, not a third-party review — the report's `notClaimed` field lists exactly what is not claimed: official standard, certification, security audit, ranking, production baseline.
@@ -337,7 +337,7 @@ This repository is the specification text plus the checker and the level audit; 
 git clone https://github.com/PerryLink/dsh-standards.git
 cd dsh-standards
 
-npm test                                                    # 364 tests
+npm test                                                    # 366 tests
 node bin/dsh-standards.mjs 40-checker/fixtures/good \
   --scope entry --entry-claim static --format text          # fixture smoke
 node bin/dsh-levels.mjs 40-checker/fixtures/good --format json

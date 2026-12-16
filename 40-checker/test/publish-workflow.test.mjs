@@ -1,0 +1,27 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const HERE = path.dirname(fileURLToPath(import.meta.url))
+const ROOT = path.resolve(HERE, '..', '..')
+const read = (relative) => fs.readFileSync(path.join(ROOT, relative), 'utf8')
+
+test('publish workflow uses OIDC trusted publishing without a long-lived npm token', () => {
+  const workflow = read('.github/workflows/publish.yml')
+  const active = workflow.split('\n').filter(line => !/^\s*#/.test(line)).join('\n')
+  assert.match(workflow, /id-token:\s*write/)
+  assert.match(workflow, /NPM_CONFIG_REGISTRY:\s*https:\/\/registry\.npmjs\.org\//)
+  assert.match(workflow, /npm publish --provenance --access public/)
+  assert.equal(/\bNPM_TOKEN\b|\bNODE_AUTH_TOKEN\b/.test(active), false, 'OIDC trusted publishing must not use a static npm token')
+  assert.equal(/^\s*registry-url:/m.test(active), false, 'setup-node registry-url writes a placeholder auth token that can mask OIDC')
+})
+
+test('package bin paths are npm-normalized and point at shipped files', () => {
+  const pkg = JSON.parse(read('package.json'))
+  for (const [name, target] of Object.entries(pkg.bin ?? {})) {
+    assert.equal(target.startsWith('./'), false, `${name} bin must not start with ./`)
+    assert.equal(fs.existsSync(path.join(ROOT, target)), true, `${name} bin target is missing`)
+  }
+})

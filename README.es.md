@@ -70,7 +70,7 @@ El ancla se registra en cada informe, no en `spec/levels.json` (el checker la re
 - 18 paquetes, runtime base-only: **18/18 con JSON en bruto; 10/18 G3 verified, 8 partial, 0 error**; tras el host gate **8 clean + 2 reject + 8 partial**;
 - runtime de client: **15/15 `client-module-loaded`** (Chromium real); web-app **4/4 loaded**;
 - no utilizables: **0 plugin code FAIL; 2 rechazos de host-gate (telemetry/verification)**;
-- autoprueba del verificador: **364 tests (362 pass, 2 skipped)** con `npm test`; incluye gobernanza, DCO, registros de evaluación, declaraciones, verificación, cadena y deriva;
+- autoprueba del verificador: **366 tests (364 pass, 2 skipped)** con `npm test`; incluye gobernanza, DCO, registros de evaluación, declaraciones, verificación, cadena y deriva;
 - J1: **6 PASS + 1 WARN**; LEV-3: volatile **0/20** frente a control **20/20** remount; LEV-6: prefijo estable **100%** frente a volátil **0%**; LEV-7: **8.24×** (sintético, no línea base de producción).
 
 Estas cifras son autoevaluación más la cadena de evidencia del repositorio, no una revisión de terceros: el campo `notClaimed` del informe enumera exactamente lo que no se reclama (norma oficial, certificación, auditoría de seguridad, ranking, línea base de producción).
@@ -322,7 +322,7 @@ Este repositorio es el texto normativo más el verificador y la auditoría de ni
 git clone https://github.com/PerryLink/dsh-standards.git
 cd dsh-standards
 
-npm test                                                    # 364 tests
+npm test                                                    # 366 tests
 node bin/dsh-standards.mjs 40-checker/fixtures/good \
   --scope entry --entry-claim static --format text          # smoke del fixture
 node bin/dsh-levels.mjs 40-checker/fixtures/good --format json

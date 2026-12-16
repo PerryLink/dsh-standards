@@ -29,11 +29,12 @@
 - `31` now labels `dsh.kind` as a standard extension (the host `DshManifest` has no `kind` field), documents the dual-face client inference, and keeps `client`/host evidence from being silently merged.
 - Adoption kit fixtures and market sample labels were moved to the current `^0.3.0-rc.3` / Cordis `4.2.1` range, with label record hashes recomputed; `adoption/entry/README.md` uses the current host example. Historical scan/FIELD-DATA files were not rewritten.
 - Runtime result indexes distinguish the local 0.3.0-rc.3 base-only ENTRY run from history: `entry/18/RUNTIME.md` and `entry/18/README.md` point to `fullbase-0.3.0-rc.3/` (0 verified / 17 partial / 1 external error); `sample20-ci`, `sample60-ci` and `webruntime/REPORT.md` still carry `not-run` banners. Old rows remain history and are stale for the current anchor.
+- The tag publish workflow now uses npm OIDC trusted publishing: it sets the registry explicitly and removes the stale `NODE_AUTH_TOKEN`/`registry-url` pair that generated a placeholder token and masked OIDC (the 2026-11-03 `NPM_TOKEN` secret had been revoked by the 2026-11-17 rotation). Root package `bin` paths no longer use the invalid `./` prefix. New tests guard both release preconditions.
 - Research notes `20-研究底稿/B-Cordis契约可判定性矩阵.md` and `97-采纳可行性评估.md` received dated 0.3.0-rc.3 notes without rewriting their historical conclusions.
 
 ### Verified
 
-- `npm test`: **364 tests, 362 pass, 2 skipped, 0 fail** (Node 24.22.3, local). Includes new compat, readiness, migration, watchlist, G4, profile, preset, skill, MCP, tool, sample-output, semantic-anchor, service-watch and docs-lint tests.
+- `npm test`: **366 tests, 364 pass, 2 skipped, 0 fail** (Node 24.22.3, local). Includes new compat, readiness, migration, watchlist, G4, profile, preset, skill, MCP, tool, sample-output, publish-workflow, semantic-anchor, service-watch and docs-lint tests.
 - `node 40-checker/scripts/repo-anchor-check.mjs --host /home/yy/deepseek-harness --commit 181d6850...`: **361 anchors, 0 drift, 0 warnings**. `--semantic` reports 147 matched, 19 advisory mismatch prompts (context/prose heuristic) and 195 not-checked; structural exit remains 0.
 - `node 40-checker/scripts/service-watch.mjs --host /home/yy/deepseek-harness --commit 181d6850...`: 139 current / 139 baseline, no additions/removals, 40 watchlist entries matched, 0 stale.
 - `node 40-checker/scripts/release-watch.mjs`: npm latest/next = 0.3.0-rc.3; no unknown 0.2/0.3 version.

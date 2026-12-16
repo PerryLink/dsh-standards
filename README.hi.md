@@ -70,7 +70,7 @@ npm पर पुराना आरक्षण `dsh-standards@0.0.3` केव
 - 18 पैकेज, runtime base-only: **18/18 के पास कच्चा JSON; 10/18 G3 verified, 8 partial, 0 error**; host gate के बाद **8 clean + 2 reject + 8 partial**;
 - client runtime: **15/15 `client-module-loaded`** (वास्तविक Chromium); web-app **4/4 loaded**;
 - अनुपयोगी: **0 plugin code FAIL; 2 host-gate reject (telemetry/verification)**;
-- जाँचकर्ता का स्व-परीक्षण: **364 tests (362 pass, 2 skipped)** `npm test` से; इसमें शासन, DCO, मूल्यांकन-रिकॉर्ड, घोषणा, सत्यापन, श्रृंखला और ड्रिफ़्ट परीक्षण शामिल हैं;
+- जाँचकर्ता का स्व-परीक्षण: **366 tests (364 pass, 2 skipped)** `npm test` से; इसमें शासन, DCO, मूल्यांकन-रिकॉर्ड, घोषणा, सत्यापन, श्रृंखला और ड्रिफ़्ट परीक्षण शामिल हैं;
 - J1: **6 PASS + 1 WARN**; LEV-3: volatile **0/20** बनाम control **20/20** remount; LEV-6: स्थिर prefix **100%** बनाम अस्थिर **0%**; LEV-7: **8.24×** (कृत्रिम, उत्पादन आधार-रेखा नहीं)।
 
 ये आँकड़े स्व-आकलन और रिपॉज़िटरी की साक्ष्य-श्रृंखला हैं, तीसरे पक्ष की समीक्षा नहीं — रिपोर्ट का `notClaimed` फ़ील्ड ठीक-ठीक बताता है कि क्या दावा नहीं किया जा रहा (आधिकारिक मानक, प्रमाणन, सुरक्षा-ऑडिट, रैंकिंग, उत्पादन आधार-रेखा)।
@@ -322,7 +322,7 @@ coverage: mandatory=5 pass=5 warn=0 fail=0 na=0 notRun=0
 git clone https://github.com/PerryLink/dsh-standards.git
 cd dsh-standards
 
-npm test                                                    # 364 tests
+npm test                                                    # 366 tests
 node bin/dsh-standards.mjs 40-checker/fixtures/good \
   --scope entry --entry-claim static --format text          # fixture smoke
 node bin/dsh-levels.mjs 40-checker/fixtures/good --format json

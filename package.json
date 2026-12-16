@@ -9,9 +9,9 @@
     "./package.json": "./package.json"
   },
   "bin": {
-    "dsh-standards": "./bin/dsh-standards.mjs",
-    "dsh-levels": "./bin/dsh-levels.mjs",
-    "dsh-craft": "./bin/dsh-craft.mjs"
+    "dsh-standards": "bin/dsh-standards.mjs",
+    "dsh-levels": "bin/dsh-levels.mjs",
+    "dsh-craft": "bin/dsh-craft.mjs"
   },
   "files": [
     "bin",

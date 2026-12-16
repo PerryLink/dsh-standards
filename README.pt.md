@@ -70,7 +70,7 @@ A âncora é registrada em cada relatório, não em `spec/levels.json` (o checke
 - 18 pacotes, runtime base-only: **18/18 com JSON bruto; 10/18 G3 verified, 8 partial, 0 error**; após o host gate **8 clean + 2 reject + 8 partial**;
 - runtime de client: **15/15 `client-module-loaded`** (Chromium real); web-app **4/4 loaded**;
 - inutilizáveis: **0 plugin code FAIL; 2 rejeições de host-gate (telemetry/verification)**;
-- autoteste do verificador: **364 tests (362 pass, 2 skipped)** com `npm test`; inclui governança, DCO, registros de avaliação, declarações, verificação, cadeia e deriva;
+- autoteste do verificador: **366 tests (364 pass, 2 skipped)** com `npm test`; inclui governança, DCO, registros de avaliação, declarações, verificação, cadeia e deriva;
 - J1: **6 PASS + 1 WARN**; LEV-3: volatile **0/20** contra controle **20/20** remount; LEV-6: prefixo estável **100%** contra volátil **0%**; LEV-7: **8.24×** (sintético, não é linha de base de produção).
 
 Esses números são autoavaliação mais a cadeia de evidência do repositório, não uma revisão de terceiros: o campo `notClaimed` do relatório lista exatamente o que não é reivindicado (norma oficial, certificação, auditoria de segurança, ranking, linha de base de produção).
@@ -322,7 +322,7 @@ Este repositório é o texto normativo mais o verificador e a auditoria de níve
 git clone https://github.com/PerryLink/dsh-standards.git
 cd dsh-standards
 
-npm test                                                    # 364 tests
+npm test                                                    # 366 tests
 node bin/dsh-standards.mjs 40-checker/fixtures/good \
   --scope entry --entry-claim static --format text          # smoke do fixture
 node bin/dsh-levels.mjs 40-checker/fixtures/good --format json
