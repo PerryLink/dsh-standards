@@ -34,9 +34,12 @@ A label is a **claim with a scope**, not a certification:
 | `dsh-flow:manual` / `runtime` / `not-run` | J1–J8 recorded manually / automated / not run |
 | `dsh-boost:measured` / `not-measured` | LEV evidence card exists / not measured |
 
-Examples here use the rc.3 anchor (`dsh 0.2.2-rc.3` / vendored `cordis 4.1.0` / node
-`>=24.9.0`). As of 2026-11-14 no committed result carries an rc.3 anchor, so the sample
+Examples here use the 0.3.0-rc.3 anchor (`dsh 0.3.0-rc.3` / vendored `cordis 4.2.1` / node
+`^24.22.3 || >=26.13.1`). As of 2026-12-16 no committed result carries a 0.3.0-rc.3 anchor, so the sample
 label sets stay at `not-run` / `not-measured` rather than showing a runtime claim.
+
+`sidecar.json` is a **historical snapshot** generated on 2026-11-14 from the 0.2.2-rc.3 evidence set
+(checker 1.6.11). It is not 0.3.0 evidence and must not be used to claim current compatibility.
 
 Rules:
 

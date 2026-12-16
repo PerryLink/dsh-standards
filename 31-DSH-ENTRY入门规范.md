@@ -55,11 +55,13 @@
 |---|---|---|
 | `plugin` | L1 ACTIVE + L2 归零（L2 失败只 WARN） | `interop-runtime` |
 | `bundle` | G0 patch 解析 + G1 组合/行解析 + G2 gate + G3 真实 boot 目标行 ACTIVE/disabled | `interop-runtime (bundle)` |
-| `client` | 仅 `exports["./client"]` + root row（静态） | `interop-static (client, build-only)` |
+| `client` | `dsh.client` 对象（`platform` 字符串、`inject`/`external` 字符串数组、`immediately` 布尔）、`exports["./client"]` 与可解析目标、root row（静态）；React 19 peer 是 WARN 级检查 | `interop-static (client, build-only)` |
 | `preset` | 组合层，不是可安装包 | `NA` |
 | `skill` | 纯 skill NA；有入口+apply 才按 plugin | `NA` 或 `interop-runtime` |
 | `theme`/`mcp-config` | 静态资源/外部进程 | `NA` |
 | `unknown` | 无法判定 | `NA + manual` |
+
+> G4（2026-12-16，1.8.0）：`dsh.client` 必须是对象；字符串或缺失 `platform` 在 `client-modules` 的解析阶段就会抛错。`external` 不得请求本包名/本包 `./client`；`react`/`react-dom` 声明范围若不含 19.3.1 记 WARN。该检查是静态形状，不等于浏览器加载或渲染。
 
 ### 2.4 结论状态
 
@@ -97,6 +99,7 @@
 >
 > **0.2.2-alpha.3 补充（2026-11-04，历史）**：ENTRY 还要按 Node `>=24.9.0`、`engines.dsh` 优先（0.2.1-alpha.4+）、Typert `create()`、`dsh-client-runtime` 已移除来核对。
 > **0.2.2-rc.3 补充（2026-11-14）**：现行锚为 `dsh=0.2.2-rc.3`（tag `38a6a5c9`）/ vendored `cordis=4.1.0`（upstream `4.0.0-rc.11`）/ Node `>=24.9.0`；`engines.dsh` 写 `>=0.2.2-0 <0.3.0`；`ctx.root` 在 rc3 仍有效（下一版才迁移）；详见 `35` §7.1。
+> **0.3.0-rc.3 补充（2026-12-16）**：现行锚为 `dsh=0.3.0-rc.3`（tag `181d6850`）/ vendored `cordis=4.2.1`（upstream `4.0.0-rc.12`）/ Node `^24.22.3 || >=26.13.1`；`engines.dsh` 只测了 rc.3 就写 `^0.3.0-rc.3`，只支持 0.2.x 则写 `<0.3.0-0`（`<0.3.0` 会接受 0.3.0 预发布）；`ctx.root`/`Service.resolveConfig` 已移除；React 19、动态客户端包、标准 props、包样式隔离；详见 `35` §7.1。
 
 ---
 

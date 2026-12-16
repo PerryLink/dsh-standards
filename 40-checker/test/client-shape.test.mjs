@@ -24,6 +24,50 @@ test('G4: dsh.client without exports["./client"] fails statically', () => {
   assert.match(g4.reason, /exports\["\.\/client"\]/)
 })
 
+test('G4: invalid dsh.client shape and self-external fail statically', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'dsh-client-shape-'))
+  try {
+    fs.writeFileSync(path.join(dir, 'index.js'), 'export function apply() {}\n')
+    fs.writeFileSync(path.join(dir, 'client.js'), 'export function apply() {}\n')
+    const write = (name, value) => fs.writeFileSync(path.join(dir, 'package.json'), JSON.stringify({
+      name: '@dsh-fixtures/client-shape',
+      version: '1.0.0',
+      license: 'MIT',
+      exports: { '.': './index.js', './client': './client.js' },
+      dsh: { client: value },
+    }))
+    write('string', 'client.js')
+    assert.equal(runManifestChecks(dir).g4.result, 'FAIL')
+    write('missing-platform', { immediately: true })
+    assert.equal(runManifestChecks(dir).g4.result, 'FAIL')
+    write('self-external', { platform: 'web', external: ['@dsh-fixtures/client-shape/client'] })
+    assert.equal(runManifestChecks(dir).g4.result, 'FAIL')
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true })
+  }
+})
+
+test('G4: React 18 peer is a warning, React 19 is accepted', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'dsh-client-react-'))
+  try {
+    fs.writeFileSync(path.join(dir, 'index.js'), 'export function apply() {}\n')
+    fs.writeFileSync(path.join(dir, 'client.js'), 'export function apply() {}\n')
+    const base = {
+      name: '@dsh-fixtures/client-react',
+      version: '1.0.0',
+      license: 'MIT',
+      exports: { '.': './index.js', './client': './client.js' },
+      dsh: { client: { platform: 'web' } },
+    }
+    fs.writeFileSync(path.join(dir, 'package.json'), JSON.stringify({ ...base, peerDependencies: { react: '^18.2.0', 'react-dom': '^18.2.0' } }))
+    assert.equal(runManifestChecks(dir).g4.result, 'WARN')
+    fs.writeFileSync(path.join(dir, 'package.json'), JSON.stringify({ ...base, peerDependencies: { react: '^19.3.1', 'react-dom': '^19.3.1' } }))
+    assert.equal(runManifestChecks(dir).g4.result, 'PASS')
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true })
+  }
+})
+
 test('G4: a client package with the export passes statically', () => {
   const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'fixtures/client-missing/package.json'), 'utf8'))
   manifest.exports['./client'] = './client.js'

@@ -1,6 +1,6 @@
 # Compatum/1 — compatibility, capability, and evidence profile
 
-> **Status:** Draft 0.10 · 2026-11-15 · Editor: PerryLink (independent community project)
+> **Status:** Draft 0.11 · 2026-12-16 · Editor: PerryLink (independent community project)
 > **Notice:** This is **not an official standard**. It is not a W3C, AAIF, OpenAtom,
 > OpenSSF, IETF, or DeepSeek deliverable and carries no endorsement from any of
 > them. “Compatum” is an unregistered working name; no trademark is claimed.
@@ -20,6 +20,13 @@ is not a boot, and one boot is not a matrix. Capability vocabulary drifts
 inconsistent result words let `not-run` read as a pass. Compatum/1 defines one
 additive, opt-in metadata block that keeps these facts separate and
 machine-readable.
+
+The 1.8.0 checker adds a read-only matrix view: `dsh-standards compat <dir>`
+admission-tests the declared `engines.dsh`/DSH peer range against every release
+in `spec/releases.json`, then labels each admitted host with the package's
+declared evidence (or **not-run**) without installing a host or executing the
+package. Admission is not evidence; the matrix is a claim/evidence map, not a
+compatibility certification.
 
 ## 2. Scope
 
@@ -55,8 +62,8 @@ wrapper below only shows the embedding.
     ],
     "requires": {
       "portable": "1.0",
-      "dsh": ">=0.2.1-0 <0.3.0",
-      "node": "^22.19.0 || >=24.9.0",
+      "dsh": "^0.3.0-rc.3",
+      "node": "^24.22.3 || >=26.13.1",
       "platform": ["linux", "darwin", "win32"],
       "install": {
         "unit": "bundle",
@@ -76,12 +83,12 @@ wrapper below only shows the embedding.
         "schema": "compatum-evidence/1",
         "level": "checked",
         "subject": { "repo": "https://github.com/PerryLink/example", "version": "1.2.0", "commit": "ce7073d" },
-        "host": { "name": "dsh", "version": "0.2.2-rc.3" },
-        "checker": "dsh-standards@1.6.12",
+        "host": { "name": "dsh", "version": "0.3.0-rc.3" },
+        "checker": "dsh-standards@1.8.0",
         "result": "PASS",
         "scope": "capability",
-        "checkedAt": "2026-11-14T09:00:00Z",
-        "reportPath": "evidence/dsh-example/1.2.0/0.2.2-rc.3.json"
+        "checkedAt": "2026-12-16T09:00:00Z",
+        "reportPath": "evidence/dsh-example/1.2.0/0.3.0-rc.3.json"
       }
     ]
   }
@@ -231,8 +238,8 @@ valid`, with the expected `NOT-RUN` note):
   ],
   "requires": {
     "portable": "1.0",
-    "dsh": ">=0.2.1-0 <0.3.0 || >=0.2.2-0 <0.3.0",
-    "node": "^22.19.0 || >=24.0.0",
+    "dsh": "^0.3.0-rc.3",
+    "node": "^24.22.3 || >=26.13.1",
     "install": {
       "unit": "bundle",
       "entry": "dsh.bundle.patch",
@@ -261,10 +268,10 @@ valid`, with the expected `NOT-RUN` note):
         "name": "dsh",
         "version": "not-run"
       },
-      "checker": "dsh-standards/compatum-reference@1.7.0",
+      "checker": "dsh-standards/compatum-reference@1.8.0",
       "result": "NOT-RUN",
       "scope": "capability",
-      "checkedAt": "2026-11-15T00:00:00.000Z",
+      "checkedAt": "2026-12-16T00:00:00.000Z",
       "reportPath": "package.json#dsh.capabilities",
       "stale": false
     }

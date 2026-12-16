@@ -20,10 +20,10 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 24
+          node-version: 24.22.3
 
       - name: Install DSH
-        run: npm install -g @deepseek-ai/dsh@0.2.2-rc.3
+        run: npm install -g @deepseek-ai/dsh@0.3.0-rc.3
 
       - name: Create web profile
         run: |

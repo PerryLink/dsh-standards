@@ -86,8 +86,8 @@
   ],
   "requires": {
     "portable": "1.0",
-    "dsh": ">=0.2.1-0 <0.3.0",
-    "node": "^22.19.0 || >=24.9.0",
+    "dsh": "^0.3.0-rc.3",
+    "node": "^24.22.3 || >=26.13.1",
     "platform": [
       "linux",
       "darwin",
@@ -119,13 +119,13 @@
       },
       "host": {
         "name": "dsh",
-        "version": "0.2.2-rc.3"
+        "version": "0.3.0-rc.3"
       },
-      "checker": "dsh-standards@1.6.12",
+      "checker": "dsh-standards@1.8.0",
       "result": "PASS",
       "scope": "capability",
-      "checkedAt": "2026-11-14T09:30:00Z",
-      "reportPath": "evidence/dsh-example-full/1.4.2/0.2.2-rc.3/checked.json",
+      "checkedAt": "2026-12-16T09:30:00Z",
+      "reportPath": "evidence/dsh-example-full/1.4.2/0.3.0-rc.3/checked.json",
       "expiresAt": "2027-05-13",
       "stale": false
     },
@@ -139,15 +139,15 @@
       },
       "host": {
         "name": "dsh",
-        "version": "0.2.2-rc.3"
+        "version": "0.3.0-rc.3"
       },
-      "checker": "dsh-standards@1.6.12",
+      "checker": "dsh-standards@1.8.0",
       "result": "PASS",
       "scope": "entry",
-      "checkedAt": "2026-11-14T09:45:00Z",
-      "reportPath": "evidence/dsh-example-full/1.4.2/0.2.2-rc.3/tested.json",
+      "checkedAt": "2026-12-16T09:45:00Z",
+      "reportPath": "evidence/dsh-example-full/1.4.2/0.3.0-rc.3/tested.json",
       "command": "dsh plugin add ./dsh-example-full && dsh --dump-config",
-      "runId": "example-full-2026-11-14",
+      "runId": "example-full-2026-12-16",
       "expiresAt": "2027-05-13",
       "stale": false
     }

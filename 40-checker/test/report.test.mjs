@@ -125,22 +125,29 @@ test('runtime anchor follows an explicit version and is suspect when the host di
   assert.deepEqual(resolveRuntimeAnchor('0.2.2-rc.1', '0.2.1-rc.5'), {
     dsh: '0.2.2-rc.1', runtimeSource: 'cli', hostVersion: '0.2.1-rc.5', suspect: true,
   })
-  assert.equal(resolveRuntimeAnchor('0.2.1-rc.5', '0.2.1-rc.5').suspect, false)
-  assert.equal(resolveRuntimeAnchor('0.2.2-rc.1', null).suspect, false)
+  assert.equal(
+    resolveRuntimeAnchor('0.2.1-rc.5', '0.2.1-rc.5', { commitExplicit: true, cordisExplicit: true }).suspect,
+    false,
+  )
+  assert.equal(
+    resolveRuntimeAnchor('0.2.2-rc.1', null, { commitExplicit: true, cordisExplicit: true }).suspect,
+    false,
+  )
   const hostDefault = resolveRuntimeAnchor(null, '0.2.1-rc.5')
   assert.equal(hostDefault.runtimeSource, 'host')
   assert.equal(hostDefault.dsh, '0.2.1-rc.5')
-  assert.equal(hostDefault.suspect, false)
+  assert.equal(hostDefault.suspect, true, 'host version differs from the default anchor and commit/cordis were not supplied')
+  assert.equal(resolveRuntimeAnchor(null, DEFAULT_RUNTIME_VERSION).suspect, false)
   const unknown = resolveRuntimeAnchor(null, null)
   assert.equal(unknown.runtimeSource, 'default')
   assert.ok(unknown.dsh.length > 0)
   assert.equal(unknown.suspect, true, 'a default constant is not a host: it must be marked suspect')
 })
 
-test('the default anchor is the released rc.3 baseline, not the alpha.2 one', () => {
-  assert.equal(DEFAULT_RUNTIME_VERSION, '0.2.2-rc.3')
-  assert.equal(DEFAULT_CORDIS, '4.1.0')
-  assert.equal(DEFAULT_COMMIT, '38a6a5c965aa99ab525161efb7cc5cf1fe62fced')
+test('the default anchor is the released 0.3.0-rc.3 baseline', () => {
+  assert.equal(DEFAULT_RUNTIME_VERSION, '0.3.0-rc.3')
+  assert.equal(DEFAULT_CORDIS, '4.2.1')
+  assert.equal(DEFAULT_COMMIT, '181d6850adc0aee018af2e4d66def7f42f23e3be')
 
   const fallback = resolveRuntimeAnchor(null, null)
   assert.equal(fallback.dsh, DEFAULT_RUNTIME_VERSION)
@@ -149,12 +156,12 @@ test('the default anchor is the released rc.3 baseline, not the alpha.2 one', ()
 
   const help = spawnSync(process.execPath, [CHECKER, '--help'], { encoding: 'utf8', timeout: 60_000 })
   assert.equal(help.status, 0, help.stderr)
-  assert.match(help.stdout, /dsh 0\.2\.2-rc\.3/)
-  assert.match(help.stdout, /cordis 4\.1\.0/)
-  assert.match(help.stdout, /commit 38a6a5c965aa99ab525161efb7cc5cf1fe62fced/)
-  assert.match(help.stdout, /else 0\.2\.2-rc\.3\)/)
-  assert.match(help.stdout, /cordis version recorded in the anchor \(default: 4\.1\.0\)/)
-  assert.match(help.stdout, /harness commit recorded in the anchor \(default: 38a6a5c965aa\)/)
+  assert.match(help.stdout, /dsh 0\.3\.0-rc\.3/)
+  assert.match(help.stdout, /cordis 4\.2\.1/)
+  assert.match(help.stdout, /commit 181d6850adc0aee018af2e4d66def7f42f23e3be/)
+  assert.match(help.stdout, /else 0\.3\.0-rc\.3\)/)
+  assert.match(help.stdout, /cordis version recorded in the anchor \(default: 4\.2\.1\)/)
+  assert.match(help.stdout, /harness commit recorded in the anchor \(default: 181d6850adc0\)/)
 })
 
 test('C-2.3 counts as checked once C-2.2 was evaluated', () => {

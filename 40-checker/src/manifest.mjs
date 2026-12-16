@@ -21,7 +21,7 @@ const UNKNOWN_HOST_REASON = '未指定 host 版本（host version not specified�
 // when no host version is known the anchor records it with
 // runtimeSource=default and suspect=true, and C-2 stays NA. Never judge
 // compatibility against it as if it were the installed host.
-export const DEFAULT_RUNTIME_VERSION = '0.2.2-rc.3'
+export const DEFAULT_RUNTIME_VERSION = '0.3.0-rc.3'
 
 export function inferKind(manifest, entryExists) {
   const declared = manifest?.dsh?.kind
@@ -224,7 +224,10 @@ export function normalizeRegistryManifest(raw, packageJson = null) {
       }
   const dsh = isObject(value.dsh) ? { ...value.dsh } : {}
   if (typeof dsh.kind !== 'string' || dsh.kind === '') dsh.kind = 'plugin'
-  if (client) dsh.client = { ...client }
+  // The registry layout's client.main is a web client entry; the host's
+  // dsh.client parser still requires a platform string. Preserve any explicit
+  // platform from the registry/client declaration, otherwise normalize web.
+  if (client) dsh.client = { platform: 'web', ...client }
   const capabilities = Array.isArray(value.capabilities)
     ? value.capabilities
     : isObject(value.contributes) && Array.isArray(value.contributes.capabilities)

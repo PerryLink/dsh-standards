@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url'
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.resolve(HERE, '..', '..')
-const DIR = path.join(ROOT, '40-checker', 'results', 'entry', '18', 'fullbase')
+const DIR = path.join(ROOT, '40-checker', 'results', 'entry', '18', 'fullbase-0.3.0-rc.3')
 
 export function buildAttribution(dir = DIR) {
   const rows = []

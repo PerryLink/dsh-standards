@@ -25,7 +25,7 @@ const rows = fs.readdirSync(dir)
   .map((name) => {
     const file = path.join(dir, name)
     const row = JSON.parse(fs.readFileSync(file, 'utf8'))
-    const baseFile = path.join(STANDARDS, '40-checker', 'results', 'entry', '18', 'fullbase', `${row.id}.json`)
+    const baseFile = path.join(STANDARDS, '40-checker', 'results', 'entry', '18', 'fullbase-0.3.0-rc.3', `${row.id}.json`)
     const base = fs.existsSync(baseFile) ? JSON.parse(fs.readFileSync(baseFile, 'utf8')) : null
     const localCompat = row.compatibility && row.compatibility !== 'error' ? row.compatibility : null
     const compatibility = localCompat ?? base?.compatibility ?? null

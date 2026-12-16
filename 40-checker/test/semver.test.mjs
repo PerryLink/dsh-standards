@@ -79,3 +79,25 @@ test('multi-segment and alternative ranges are evaluated in order', () => {
   assert.equal(satisfies('0.3.0', '>=0.2.2-0 <0.3.0'), false)
   assert.equal(satisfies('24.0.0', '^22.19.0 || >=24.0.0'), true)
 })
+
+test('DSH 0.3.0 prerelease bands and Node 0.3.x engine ranges behave as the host does', () => {
+  // The host uses includePrerelease: true. An upper bound without -0 admits
+  // the next minor's prereleases, so `<0.3.0-0` is required to close 0.2.x.
+  assert.equal(satisfies('0.3.0-rc.3', '>=0.2.2-0 <0.3.0'), true)
+  assert.equal(satisfies('0.3.0-rc.3', '>=0.2.2-0 <0.3.0-0'), false)
+  assert.equal(satisfies('0.3.0-rc.3', '^0.3.0-rc.3'), true)
+  assert.equal(satisfies('0.3.0-rc.2', '^0.3.0-rc.3'), false)
+  assert.equal(satisfies('0.3.0-rc.3', '>=0.3.0-rc.3 <0.4.0-0'), true)
+  assert.equal(satisfies('0.3.0-rc.3', '>=0.3.0-0 <0.4.0-0'), true)
+  assert.equal(satisfies('0.4.0-rc.1', '^0.3.0-rc.3'), false)
+  assert.equal(satisfies('0.4.0-rc.1', '>=0.3.0-rc.3 <0.4.0-0'), false)
+  assert.equal(satisfies('0.2.3-alpha.4', '>=0.2.2-0 <0.3.0-0'), true)
+
+  const nodeRange = '^24.22.3 || >=26.13.1'
+  assert.equal(satisfies('24.22.3', nodeRange), true)
+  assert.equal(satisfies('24.22.2', nodeRange), false)
+  assert.equal(satisfies('24.9.0', nodeRange), false)
+  assert.equal(satisfies('25.0.0', nodeRange), false)
+  assert.equal(satisfies('26.13.1', nodeRange), true)
+  assert.equal(satisfies('26.13.0', nodeRange), false)
+})

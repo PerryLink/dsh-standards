@@ -15,14 +15,14 @@ The execution home for the three DSH adoption levels (ENTRY / FLOW / BOOST): the
 
 [![License](https://img.shields.io/badge/license-Apache--2.0%20%2B%20CC--BY--4.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
 [![npm](https://img.shields.io/npm/v/dsh-standards?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-standards)
-[![Node](https://img.shields.io/badge/node-%3E%3D24.9.0-339933?style=flat-square&labelColor=2B3245)](#three-step-setup)
+[![Node](https://img.shields.io/badge/node-%5E24.22.3%20%7C%7C%20%3E%3D26.13.1-339933?style=flat-square&labelColor=2B3245)](#three-step-setup)
 
 [![Stars](https://img.shields.io/github/stars/PerryLink/dsh-standards?style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-standards/stargazers)
 [![npm downloads](https://img.shields.io/npm/dm/dsh-standards?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-standards)
 [![Gitee](https://img.shields.io/badge/Gitee-mirror-C71D23?style=flat-square&labelColor=2B3245&logo=gitee)](https://gitee.com/perrylink/dsh-standards)
 
 ```sh
-npm i -g dsh-standards                                        # global: dsh-standards + dsh-levels
+npm i -g dsh-standards                                        # global: dsh-standards + dsh-levels + dsh-craft
 npx dsh-standards <plugin-dir> --scope entry --entry-claim static   # or run it without installing
 ```
 
@@ -34,19 +34,28 @@ npx dsh-standards <plugin-dir> --scope entry --entry-claim static   # or run it 
 
 This repository does not ship plugins. It builds the ruler, then measures with it.
 
-DSH adoption depth has three levels, each with its own question and evidence vocabulary, and they are **never collapsed into one score**:
+DSH adoption depth has three levels, each with its own question and evidence vocabulary, and they are **never collapsed into one score**. A fourth, **orthogonal** DSH-CRAFT engineering-craft track is related to maintenance quality, not a fourth adoption level:
 
 | Layer | Specification / practice | Question it answers | Current state |
 |---|---|---|---|
 | 1 | **DSH-ENTRY basics** | Can an existing plugin be recognized, installed, and booted without changing its code? | 18/18 `recognized`; base-only 10/18 carry runtime evidence (8 clean + 2 reject); real web profile 16/18 warning-free with 2 host-gate rejects (self-assessed, no independent review); client 15/15 loaded; 18/18 clean not achieved |
 | 2 | **DSH-FLOW smoothness** | Can a user install, configure, use, recover, upgrade, and uninstall the plugin without surprises? | draft; J1/J2/J4/J6 **12 PASS** on fixtures; J3/J7 fixture runtime; J5/J8 static preflight; 10 real packages **78 PASS / 4 FAIL / 2 blocked / 66 not-run** |
 | 3 | **DSH-BOOST acceleration** | Does the plugin use Cordis primitives (effect, inject, volatile, events, seams, jobs, bounded parallelism) to make development and use measurably cheaper? | draft; LEV-1–8 **8/8 measured** (loader / context / provider-capture / synthetic timer; not a production baseline) |
+| 4 | **DSH-CRAFT engineering craft** (orthogonal track) | Can the repository/package itself be maintained long term (AGENTS, tests, coverage, releases, self-contained dependencies, UI craft)? | v0.1-draft; CR-01–CR-37 across 5 tiers; `bin/dsh-craft.mjs` runs static checks and reports runtime items as `not-run` |
 
-Three things live here: `40-checker/` (the DS-C conformance checker plus every evidence script), `bin/` (two public entry points, `dsh-standards` and `dsh-levels`), and `spec/` with the canonical clause text in the numbered `31`–`35` documents. The tools only read the target package and never modify what they inspect; the verdict only accepts evidence, so `not-run`, `NA`, and `static` are never written up as PASS.
+Three things live here: `40-checker/` (the DS-C conformance checker plus every evidence script), `bin/` (public entry points `dsh-standards`, `dsh-levels`, and `dsh-craft`), and `spec/` with the canonical clause text in the numbered `30`–`35` documents. The tools only read the target package and never modify what they inspect; the verdict only accepts evidence, so `not-run`, `NA`, and `static` are never written up as PASS. `dsh-craft <repo>` is the static DSH-CRAFT entry (`dsh-craft/1`; v0.1 draft).
 
-The old npm reservation `dsh-standards@0.0.3` only held the name; this 1.x line replaces it (currently `1.7.0`), and the two bins are `dsh-standards` and `dsh-levels`.
+The old npm reservation `dsh-standards@0.0.3` only held the name; this 1.x line replaces it (currently `1.8.0`), and the public bins are `dsh-standards`, `dsh-levels` and `dsh-craft`.
 
-The anchor is recorded in every report, not in `spec/levels.json` (the checker resolves it at run time: CLI flag, then host probe, then the built-in default): `repo=deepseek-ai/deepseek-harness`, `commit=38a6a5c965aa`, `dsh=0.2.2-rc.3`, `cordis=4.1.0`. Pass a different runtime version explicitly and the report records which ruler you measured with.
+The anchor is recorded in every report, not in `spec/levels.json` (the checker resolves it at run time: CLI flag, then host probe, then the built-in default): `repo=deepseek-ai/deepseek-harness`, `commit=181d6850adc0`, `dsh=0.3.0-rc.3`, `cordis=4.2.1`. Pass a different runtime version explicitly and the report records which ruler you measured with.
+
+### 1.8.0 capabilities (2026-12-16)
+
+- **Current anchor**: DSH `0.3.0-rc.3` (tag `181d6850`) / vendored Cordis `4.2.1` (upstream `4.0.0-rc.12`) / Node `^24.22.3 || >=26.13.1`. The 0.3.0-rc.3 runtime has not been re-run; older numbers remain dated.
+- **`dsh-standards compat <dir>`** lists the released hosts admitted by the `engines.dsh`/DSH peer range, keeping package-declared evidence separate from admission. `<0.3.0` admits `0.3.0-rc.*`; only a 0.2 support band needs `<0.3.0-0`. Source data: `spec/releases.json` (27 0.2/0.3 versions with tags, commits, Cordis and Node).
+- **`dsh-standards migrate <dir>`** scans for removed/deprecated APIs and package names using first-seen tags (advisory, not a substitute for `check`); the corpus is `spec/deprecations.json`.
+- **DSH-CRAFT ships with 1.8.0**: the `dsh-craft` bin and 37 CR checks (v0.1 draft). The manifest-level `dsh.client` G4 shape check now enforces 0.3.0 object semantics (platform/inject/external/immediately, self-external, React 19 peer).
+- **Guide directory names are not landing versions**: for example the CUA bundle retirement guide lives under `v0.3.0-rc.1/` while the first tag is `0.3.0-rc.2`. The three guides added in 0.3.0-rc.3 are filed under `v0.3.0-rc.2/`. Verify first-seen tags in source. Service classification is in `spec/capability-watchlist.json`; first-seen changes are in `docs/what-changed-0.3.0-rc.3.md`.
 
 ### Upstream and usage (facts, 2026-11)
 
@@ -55,6 +64,8 @@ The anchor is recorded in every report, not in `spec/levels.json` (the checker r
 - **Toolchain**: `dsh-plugin-guide` (guide / skill), `dsh-plugin-start` (scaffolder with the check and an advisory CI snippet in its output), `dsh-check-action` (read-only ENTRY Action), `dsh-plugin-spec` (clause text), `dsh-primer` (older development skill / CLI).
 
 ### Current hard numbers
+
+> These numbers were collected on 2026-11-14 under DSH `0.2.2-rc.3`; the `0.3.0-rc.3` runtime has not been re-run yet, so they are not evidence for the current baseline.
 
 - 18 packages, entry static: **18/18 recognized, 0 clean**;
 - 18 packages, DS-C static: **0 PASS / 9 WARN / 9 FAIL**;
@@ -94,10 +105,10 @@ The full 51-document index lives in the Chinese [README.md](README.md).
 
 *Animated replay of a real run in this repository (2026-11-21).*
 
-**1. Install** (either way; Node `>=24.9.0`):
+**1. Install** (either way; Node `^24.22.3 || >=26.13.1`):
 
 ```sh
-# global install: both dsh-standards and dsh-levels land on PATH
+# global install: dsh-standards, dsh-levels and dsh-craft land on PATH
 npm i -g dsh-standards
 # or run without installing anything
 npx dsh-standards --version
@@ -118,6 +129,15 @@ dsh-standards ./my-plugin --format sarif --out report.sarif
 
 # three-level audit: ENTRY runs automatically; FLOW / BOOST stay not-run / not-measured without evidence files
 dsh-levels ./my-plugin --format json --out audit.json
+
+# range × released hosts × package-declared evidence (no host install, no code execution)
+dsh-standards compat ./my-plugin --json
+
+# advisory removed/deprecated API and package-name migration scan
+dsh-standards migrate ./my-plugin
+
+# DSH-CRAFT static engineering-craft checks (v0.1 draft; separate orthogonal track)
+npx -p dsh-standards dsh-craft <repo-dir>
 ```
 
 **3. Read the verdict** — exit code first, then `status`:
@@ -208,9 +228,9 @@ The eight you will actually use:
 | `--scope` | `ds-c` | check scope: `mvp` / `ds-c` / `entry` |
 | `--profile` | `package` | evaluation profile: `package` / `listing` / `both` |
 | `--runtime` | — | path to a built `@deepseek-ai/cordis` `lib/index.js`; enables L1–L3 |
-| `--runtime-version` | `0.2.2-rc.3` | dsh runtime version recorded in the anchor and used by C-2 (built-in fallback; `check` prefers the host version) |
-| `--cordis-version` | `4.1.0` | cordis version recorded in the anchor |
-| `--commit` | `38a6a5c965aa` | harness commit recorded in the anchor |
+| `--runtime-version` | `0.3.0-rc.3` | dsh runtime version recorded in the anchor and used by C-2 (built-in fallback; `check` prefers the host version) |
+| `--cordis-version` | `4.2.1` | cordis version recorded in the anchor |
+| `--commit` | `181d6850adc0` | harness commit recorded in the anchor |
 | `--install-spec` | — | recommended install spec for C-3 |
 | `--market-index` | — | format-1 market index JSON; turns on listing mode |
 | `--plugin-name` | — | plugin name inside the market index |
@@ -327,7 +347,7 @@ README images are generated programmatically by [`scripts/gen-readme-assets.py`]
 
 ```text
 00-99*.md         specification / research / profile / communication docs
-bin/              two public entry points: dsh-standards, dsh-levels
+bin/              public entry points: dsh-standards, dsh-levels, dsh-craft
 40-checker/       checker, J1 journeys, bundle smoke, samples, results
 governance/       roles, contribution terms, mark policy, appeals, COI, decision log
 adoption/         official / market / developer adoption packs

@@ -15,14 +15,14 @@ A sede de execução dos três níveis de adoção do DSH (ENTRY / FLOW / BOOST)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0%20%2B%20CC--BY--4.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
 [![npm](https://img.shields.io/npm/v/dsh-standards?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-standards)
-[![Node](https://img.shields.io/badge/node-%3E%3D24.9.0-339933?style=flat-square&labelColor=2B3245)](#instalação-em-três-passos)
+[![Node](https://img.shields.io/badge/node-%5E24.22.3%20%7C%7C%20%3E%3D26.13.1-339933?style=flat-square&labelColor=2B3245)](#instalação-em-três-passos)
 
 [![Stars](https://img.shields.io/github/stars/PerryLink/dsh-standards?style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-standards/stargazers)
 [![npm downloads](https://img.shields.io/npm/dm/dsh-standards?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-standards)
 [![Gitee](https://img.shields.io/badge/Gitee-mirror-C71D23?style=flat-square&labelColor=2B3245&logo=gitee)](https://gitee.com/perrylink/dsh-standards)
 
 ```sh
-npm i -g dsh-standards                                        # global: dsh-standards + dsh-levels
+npm i -g dsh-standards                                        # global: dsh-standards + dsh-levels + dsh-craft
 npx dsh-standards <plugin-dir> --scope entry --entry-claim static   # ou sem instalar nada
 ```
 
@@ -34,21 +34,32 @@ npx dsh-standards <plugin-dir> --scope entry --entry-claim static   # ou sem ins
 
 Este repositório não publica plugins. Ele constrói a régua e depois mede com ela.
 
-A profundidade de adoção do DSH tem três níveis, cada um com sua pergunta e seu vocabulário de evidência, e eles **nunca são fundidos em uma única pontuação**:
+A profundidade de adoção do DSH tem três níveis, cada um com sua pergunta e seu vocabulário de evidência, e eles **nunca são fundidos em uma única pontuação**. Além disso há um eixo **ortogonal** DSH-CRAFT de ofício de engenharia, que não é um quarto nível de adoção:
 
 | Nível | Norma / prática | Que pergunta responde | Estado atual |
 |---|---|---|---|
 | 1 | **DSH-ENTRY, base de compatibilidade** | Um plugin existente pode ser reconhecido, instalado e iniciado sem alterar o código? | 18/18 `recognized`; base-only 10/18 com evidência de runtime (8 clean + 2 reject); o perfil web real 16/18 sem avisos e 2 rejeições de host-gate (autoavaliação, sem revisão independente); client 15/15 loaded; 18/18 clean não alcançado |
 | 2 | **DSH-FLOW, fluidez de uso** | O usuário consegue instalar, configurar, usar, recuperar, atualizar e desinstalar o plugin sem surpresas? | draft; J1/J2/J4/J6 **12 PASS** em fixtures; J3/J7 runtime de fixture; J5/J8 preflight estático; 10 pacotes reais **78 PASS / 4 FAIL / 2 blocked / 66 not-run** |
 | 3 | **DSH-BOOST, aceleração** | O plugin usa as primitivas do Cordis (effect, inject, volatile, eventos, seams, jobs, paralelismo limitado) para tornar o desenvolvimento e o uso mensuravelmente mais baratos? | draft; LEV-1–8 **8/8 measured** (loader / context / provider-capture / synthetic timer; não é linha de base de produção) |
+| 4 | **DSH-CRAFT, ofício de engenharia** (eixo ortogonal) | O repositório/pacote consegue se manter a longo prazo (AGENTS, testes, cobertura, publicação, dependências autocontidas, ofício de UI)? | v0.1-draft; CR-01–CR-37 em 5 níveis; `bin/dsh-craft.mjs` executa verificações estáticas e marca itens de runtime como `not-run` |
 
-Três coisas vivem aqui: `40-checker/` (o verificador DS-C e todos os scripts de evidência), `bin/` (dois pontos de entrada públicos, `dsh-standards` e `dsh-levels`) e `spec/` com o texto normativo nos documentos numerados `31`–`35`. As ferramentas apenas leem o pacote alvo e nunca modificam o que inspecionam; o veredito só aceita evidência, então `not-run`, `NA` e `static` jamais são escritos como PASS.
+Três coisas vivem aqui: `40-checker/` (o verificador DS-C e todos os scripts de evidência), `bin/` (pontos de entrada públicos `dsh-standards`, `dsh-levels` e `dsh-craft`) e `spec/` com o texto normativo nos documentos numerados `30`–`35`. As ferramentas apenas leem o pacote alvo e nunca modificam o que inspecionam; o veredito só aceita evidência, então `not-run`, `NA` e `static` jamais são escritos como PASS. `dsh-craft <repo>` é a entrada estática do DSH-CRAFT (`dsh-craft/1`; v0.1 draft).
 
-A antiga reserva de npm `dsh-standards@0.0.3` apenas ocupava o nome; esta linha 1.x a substitui (hoje `1.7.0`) e os dois bins são `dsh-standards` e `dsh-levels`.
+A antiga reserva de npm `dsh-standards@0.0.3` apenas ocupava o nome; esta linha 1.x a substitui (hoje `1.8.0`) e os dois bins são `dsh-standards` e `dsh-levels`.
 
-A âncora é registrada em cada relatório, não em `spec/levels.json` (o checker a resolve em tempo de execução: flag de CLI, depois sondagem do host e, por fim, a constante embutida): `repo=deepseek-ai/deepseek-harness`, `commit=38a6a5c965aa`, `dsh=0.2.2-rc.3`, `cordis=4.1.0`. Se você passar outra versão de runtime, o relatório registra com qual régua mediu.
+A âncora é registrada em cada relatório, não em `spec/levels.json` (o checker a resolve em tempo de execução: flag de CLI, depois sondagem do host e, por fim, a constante embutida): `repo=deepseek-ai/deepseek-harness`, `commit=181d6850adc0`, `dsh=0.3.0-rc.3`, `cordis=4.2.1`. Se você passar outra versão de runtime, o relatório registra com qual régua mediu.
+
+### Recursos do 1.8.0 (2026-12-16)
+
+- **Âncora atual**: DSH `0.3.0-rc.3` (tag `181d6850`) / Cordis empacotado `4.2.1` (upstream `4.0.0-rc.12`) / Node `^24.22.3 || >=26.13.1`. O runtime de 0.3.0-rc.3 ainda não foi reexecutado; os números antigos mantêm sua data.
+- **`dsh-standards compat <dir>`** lista os hosts publicados admitidos por `engines.dsh`/peers DSH e separa a evidência declarada pelo pacote da admissão. `<0.3.0` admite `0.3.0-rc.*`; uma faixa 0.2 fechada precisa de `<0.3.0-0`. Dados: `spec/releases.json`.
+- **`dsh-standards migrate <dir>`** procura APIs e pacotes removidos/obsoletos pelo primeiro tag (advisory, não substitui o `check`); o corpus está em `spec/deprecations.json`.
+- **DSH-CRAFT sai com o 1.8.0**: bin `dsh-craft` e 37 verificações CR (v0.1 draft). O G4 valida `dsh.client` como objeto 0.3.0, self-external e peer React 19.
+- **Nomes de diretório dos guias não são versões de chegada**: verifique o primeiro tag no código; o guia de retirada do CUA está em `v0.3.0-rc.1/`, mas chega em `0.3.0-rc.2`. Classificação de serviços em `spec/capability-watchlist.json`; mudanças em `docs/what-changed-0.3.0-rc.3.md`.
 
 ### Números duros atuais
+
+> Esses números foram coletados em 2026-11-14 com DSH `0.2.2-rc.3`; o runtime de `0.3.0-rc.3` ainda não foi reexecutado, então não são evidência para a linha de base atual.
 
 - 18 pacotes, entry static: **18/18 recognized, 0 clean**;
 - 18 pacotes, DS-C static: **0 PASS / 9 WARN / 9 FAIL**;
@@ -88,10 +99,10 @@ O índice completo de 51 documentos está no [README.md](README.md) em chinês.
 
 ## Instalação em três passos
 
-**1. Instalar** (duas opções; Node `>=24.9.0`):
+**1. Instalar** (duas opções; Node `^24.22.3 || >=26.13.1`):
 
 ```sh
-# instalação global: dsh-standards e dsh-levels ficam no PATH
+# instalação global: dsh-standards, dsh-levels e dsh-craft ficam no PATH
 npm i -g dsh-standards
 # ou sem instalar nada
 npx dsh-standards --version
@@ -112,6 +123,15 @@ dsh-standards ./my-plugin --format sarif --out report.sarif
 
 # auditoria de três níveis: ENTRY roda sozinho; FLOW / BOOST ficam not-run / not-measured sem arquivos de evidência
 dsh-levels ./my-plugin --format json --out audit.json
+
+# faixa × hosts publicados × evidência declarada pelo pacote (sem instalar nem executar)
+dsh-standards compat ./my-plugin --json
+
+# aviso de APIs e pacotes removidos/obsoletos
+dsh-standards migrate ./my-plugin
+
+# verificações estáticas de ofício de engenharia DSH-CRAFT (v0.1 draft; eixo ortogonal)
+npx -p dsh-standards dsh-craft <repo-dir>
 ```
 
 **3. Ler o veredito** — primeiro o exit code, depois o `status`:
@@ -202,9 +222,9 @@ Os oito que você realmente usa:
 | `--scope` | `ds-c` | escopo: `mvp` / `ds-c` / `entry` |
 | `--profile` | `package` | perfil de avaliação: `package` / `listing` / `both` |
 | `--runtime` | — | caminho para o `lib/index.js` compilado de `@deepseek-ai/cordis`; ativa L1–L3 |
-| `--runtime-version` | `0.2.2-rc.3` | versão do dsh anotada no anchor, usada por C-2 (valor embutido; `check` prefere a versão do host) |
-| `--cordis-version` | `4.1.0` | versão do cordis anotada no anchor |
-| `--commit` | `38a6a5c965aa` | commit do harness anotado no anchor |
+| `--runtime-version` | `0.3.0-rc.3` | versão do dsh anotada no anchor, usada por C-2 (valor embutido; `check` prefere a versão do host) |
+| `--cordis-version` | `4.2.1` | versão do cordis anotada no anchor |
+| `--commit` | `181d6850adc0` | commit do harness anotado no anchor |
 | `--install-spec` | — | spec de instalação recomendada para C-3 |
 | `--market-index` | — | JSON de índice de mercado formato 1; ativa o modo listing |
 | `--plugin-name` | — | nome do plugin dentro do índice de mercado |
@@ -321,7 +341,7 @@ As imagens do README são geradas por programa com [`scripts/gen-readme-assets.p
 
 ```text
 00-99*.md         documentos de norma / pesquisa / perfil / comunicação
-bin/              dois pontos de entrada públicos: dsh-standards, dsh-levels
+bin/              pontos de entrada públicos: dsh-standards, dsh-levels, dsh-craft
 40-checker/       verificador, jornadas J1, bundle smoke, amostras, resultados
 governance/       papéis, termos de contribuição, política de marcas, apelações, COI, registro de decisões
 adoption/         pacotes de adoção official / market / developer

@@ -13,7 +13,7 @@
     "README.md"
   ],
   "engines": {
-    "dsh": ">=0.2.2-0 <0.3.0"
+    "dsh": "^0.3.0-rc.3"
   },
   "dsh": {
     "manifestVersion": 1,

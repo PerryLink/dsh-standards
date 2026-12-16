@@ -1,0 +1,212 @@
+{
+  "schema": "dsh-deprecations/1",
+  "asOf": "2026-12-16",
+  "anchor": {
+    "dsh": "0.3.0-rc.3",
+    "cordis": "4.2.1",
+    "commit": "181d6850adc0aee018af2e4d66def7f42f23e3be"
+  },
+  "note": "First-seen versions are verified against tags, not upgrade-guide directory names. Findings are migration advice, not a conformance verdict.",
+  "entries": [
+    {
+      "id": "ctx-root",
+      "since": "0.2.3-alpha.1",
+      "kind": "removed",
+      "severity": "breaking",
+      "scope": "source",
+      "pattern": "\\bctx\\.root\\b",
+      "fix": "Read the root through ctx[Context.root] (import Context from @deepseek-ai/cordis); plain JS may use ctx[Symbol.for(\"cordis.root\")].",
+      "evidence": "DSH upgrade guide v0.2.2-rc.2/cordis-root-and-intercept-metadata; source first seen 0.2.3-alpha.1"
+    },
+    {
+      "id": "service-config",
+      "since": "0.2.3-alpha.1",
+      "kind": "renamed",
+      "severity": "breaking",
+      "scope": "source",
+      "pattern": "\\bService\\.config\\b",
+      "fix": "Declare intercept metadata with [Service.metadata]: T.",
+      "evidence": "DSH upgrade guide v0.2.2-rc.2/cordis-root-and-intercept-metadata; source 0.2.3-alpha.1"
+    },
+    {
+      "id": "service-resolve-config",
+      "since": "0.2.3-alpha.1",
+      "kind": "renamed",
+      "severity": "breaking",
+      "scope": "source",
+      "pattern": "\\bService\\.resolveConfig\\b",
+      "fix": "Use [Service.resolveIntercept]() (no arguments); the free fiber.ts resolveConfig function is different.",
+      "evidence": "DSH upgrade guide v0.2.2-rc.2/cordis-root-and-intercept-metadata; source 0.2.3-alpha.1"
+    },
+    {
+      "id": "config-merge",
+      "since": "0.2.3-alpha.1",
+      "kind": "removed",
+      "severity": "breaking",
+      "scope": "source",
+      "pattern": "\\bConfig\\.merge\\b",
+      "fix": "Implement [Service.mergeIntercept](...values) instead of Config.merge.",
+      "evidence": "DSH upgrade guide v0.2.2-rc.2/cordis-root-and-intercept-metadata"
+    },
+    {
+      "id": "tools-set-executor",
+      "since": "0.2.3-alpha.3",
+      "kind": "renamed",
+      "severity": "breaking",
+      "scope": "source",
+      "pattern": "\\bsetExecutor\\s*\\(",
+      "fix": "Use ctx.tools.setRoot(registry); ToolExecutor became ToolRegistry.",
+      "evidence": "DSH upgrade guide v0.2.3-alpha.2/tool-registry-roots; source first seen 0.2.3-alpha.3"
+    },
+    {
+      "id": "tools-schemas-definitions",
+      "since": "0.2.3-alpha.3",
+      "kind": "removed",
+      "severity": "breaking",
+      "scope": "source",
+      "pattern": "\\bctx\\.tools\\.(?:schemas|definitions)\\s*\\(",
+      "fix": "Read ctx.tools.getAll() and inspect the returned tool definitions.",
+      "evidence": "DSH upgrade guide v0.2.3-alpha.2/tool-registry-roots; source first seen 0.2.3-alpha.3"
+    },
+    {
+      "id": "tool-executor-types",
+      "since": "0.2.3-alpha.3",
+      "kind": "removed",
+      "severity": "breaking",
+      "scope": "source",
+      "pattern": "\\b(?:ToolExecutor|ToolActivationContext|ToolActivationError|ResolvedToolSet)\\b",
+      "fix": "Migrate to ToolRegistry / AgentToolRegistry / NativeToolRegistry and the new pipeline types.",
+      "evidence": "DSH upgrade guide v0.2.3-alpha.2/tool-registry-roots; source first seen 0.2.3-alpha.3"
+    },
+    {
+      "id": "agent-loop-factories",
+      "since": "0.2.3-alpha.4",
+      "kind": "removed",
+      "severity": "breaking",
+      "scope": "source",
+      "pattern": "\\bctx\\.agentLoop\\.(?:createAgent|resume|createFromData)\\b",
+      "fix": "Create and resume Agents through ctx.agents.create/resume/createFromData.",
+      "evidence": "DSH upgrade guide v0.2.3-alpha.4/agent-creation-registry"
+    },
+    {
+      "id": "prepare-continuable",
+      "since": "0.2.3-alpha.4",
+      "kind": "removed",
+      "severity": "breaking",
+      "scope": "source",
+      "pattern": "\\bprepareContinuable\\b",
+      "fix": "Declare the local subagent provider continuable; the provider contract now owns continuation.",
+      "evidence": "DSH upgrade guide v0.2.3-alpha.4/subagent-continuable-provider"
+    },
+    {
+      "id": "session-sync-reads",
+      "since": "0.3.0-rc.2",
+      "kind": "deprecated",
+      "severity": "deprecation",
+      "scope": "source",
+      "pattern": "\\b(?:snapshotEvents|eventAt)\\s*\\(",
+      "fix": "Use await Session.readEvents() or session projections; synchronous event reads are deprecated and new calls are prohibited.",
+      "evidence": "DSH packages/core/session @deprecated JSDoc; agent note 2026-09-09; called out in the 0.3.0-rc.2 migration plan"
+    },
+    {
+      "id": "session-projection-state-map",
+      "since": "0.2.1-rc.2",
+      "kind": "removed",
+      "severity": "breaking",
+      "scope": "source",
+      "pattern": "\\bSessionProjectionStateMap\\b",
+      "fix": "Remove the SessionProjectionStateMap augmentation; pass the state type as the second ProjectionDefinition<K,S> argument.",
+      "evidence": "DSH upgrade guide v0.2.1-rc.2/session-projection-handles"
+    },
+    {
+      "id": "session-query-inspect",
+      "since": "0.2.2-rc.5",
+      "kind": "removed",
+      "severity": "breaking",
+      "scope": "source",
+      "pattern": "\\binspectSession\\b",
+      "fix": "Read Sessions through the supported Session data/projection APIs instead of inspectSession.",
+      "evidence": "DSH upgrade guide v0.2.2-rc.5/session-query-inspect-session-removed"
+    },
+    {
+      "id": "ctx-menus",
+      "since": "0.2.2-alpha.3",
+      "kind": "renamed",
+      "severity": "breaking",
+      "scope": "source",
+      "pattern": "\\bctx\\.menus\\b",
+      "fix": "Use ctx.contextMenus.",
+      "evidence": "DSH upgrade guide v0.2.1-rc.2/context-menu-services; source first seen 0.2.2-alpha.3"
+    },
+    {
+      "id": "package-client-runtime",
+      "since": "0.1.2-alpha.1",
+      "kind": "removed",
+      "severity": "breaking",
+      "scope": "manifest",
+      "pattern": "@deepseek-ai/dsh-client-runtime\\b",
+      "fix": "Remove @deepseek-ai/dsh-client-runtime from peers/devDependencies; it does not exist in current DSH.",
+      "evidence": "DSH package removal; npm latest 0.1.1-rc.2"
+    },
+    {
+      "id": "package-tool-office",
+      "since": "0.2.3-alpha.2",
+      "kind": "renamed",
+      "severity": "breaking",
+      "scope": "any",
+      "pattern": "@deepseek-ai/dsh-tool-office\\b|\\boffice_(?:render|convert|recalculate)\\b",
+      "fix": "Use @deepseek-ai/dsh-tool-document and the document_* tools.",
+      "evidence": "DSH upgrade guide v0.2.3-alpha.2/office-tools-renamed-document"
+    },
+    {
+      "id": "package-tool-cordis-host",
+      "since": "0.2.3-alpha.3",
+      "kind": "removed",
+      "severity": "breaking",
+      "scope": "any",
+      "pattern": "@deepseek-ai/dsh-tool-cordis/host\\b",
+      "fix": "Use @deepseek-ai/dsh-tool-cordis; the host half moved to @deepseek-ai/dsh-cordis-host-runner.",
+      "evidence": "DSH source diff; ./host export removed at 0.2.3-alpha.3"
+    },
+    {
+      "id": "package-tool-executor",
+      "since": "0.2.3-alpha.3",
+      "kind": "renamed",
+      "severity": "breaking",
+      "scope": "manifest",
+      "pattern": "@deepseek-ai/dsh-tool-executor-(?:native|ptc)\\b",
+      "fix": "Use @deepseek-ai/dsh-tool-registry-native or @deepseek-ai/dsh-tool-registry-ptc.",
+      "evidence": "DSH upgrade guide v0.2.3-alpha.2/tool-registry-roots; source first seen 0.2.3-alpha.3"
+    },
+    {
+      "id": "package-environment",
+      "since": "0.3.0-alpha.1",
+      "kind": "renamed",
+      "severity": "breaking",
+      "scope": "manifest",
+      "pattern": "@deepseek-ai/dsh-[a-z0-9-]*environment[a-z0-9-]*\\b",
+      "fix": "Use the exec-host packages (@deepseek-ai/dsh-exec-host*, @deepseek-ai/dsh-fs-exec-host, @deepseek-ai/dsh-client-ui-exec-host).",
+      "evidence": "DSH upgrade guide v0.2.3-alpha.4/exec-host-rename; source first seen 0.3.0-alpha.1"
+    },
+    {
+      "id": "package-cua-bundle",
+      "since": "0.3.0-rc.2",
+      "kind": "removed",
+      "severity": "breaking",
+      "scope": "manifest",
+      "pattern": "@deepseek-ai/dsh-cua-bundle\\b",
+      "fix": "Remove the retired CUA bundle; use the built-in Computer Use setting.",
+      "evidence": "DSH upgrade guide v0.3.0-rc.1/cua-bundle-retired; source first seen 0.3.0-rc.2"
+    },
+    {
+      "id": "agent-loop-agents-config",
+      "since": "0.2.3-alpha.4",
+      "kind": "deprecated",
+      "severity": "deprecation",
+      "scope": "guidance",
+      "pattern": null,
+      "fix": "The agent-loop agents: config is deprecated and ignored (empty array legal; non-empty warns); create/resume Agents through ctx.agents.",
+      "evidence": "DSH upgrade guide v0.2.3-alpha.4/declarative-agent-config; 0.3.0-rc.2 source softens it to z.any/warning (fa95a067)"
+    }
+  ]
+}

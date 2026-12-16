@@ -1,0 +1,255 @@
+{
+  "schema": "dsh-capability-watchlist/1",
+  "asOf": "2026-12-16",
+  "anchor": {
+    "dsh": "0.3.0-rc.3",
+    "cordis": "4.2.1",
+    "commit": "181d6850adc0aee018af2e4d66def7f42f23e3be"
+  },
+  "note": "Services that are not classified by the judged capability set. judged = has a C-11.2 trigger; reserved = accepted disclosure id but not judged; watch = no id yet. The checker never turns a watch entry into PASS. Reserved ids are disclosure-only and are not part of compatum/1 schema.",
+  "removedServices": [
+    "sessionFileReferences"
+  ],
+  "entries": [
+    {
+      "service": "ctx.sessionData",
+      "decision": "judged",
+      "capability": "sessions:read",
+      "reason": "sessions:read trigger now includes ctx.sessionData; create/open/fork/write/append also trigger sessions:write"
+    },
+    {
+      "service": "ctx.sessionAutoResume",
+      "decision": "watch",
+      "capability": null,
+      "reason": "starts/resumes sessions; classify after evidence of scope"
+    },
+    {
+      "service": "ctx.sessionStatus",
+      "decision": "watch",
+      "capability": null,
+      "reason": "may expose session status; review for sessions:read"
+    },
+    {
+      "service": "ctx.agents",
+      "decision": "reserved",
+      "capability": "agents:control",
+      "reason": "agent creation/resume through ctx.agents"
+    },
+    {
+      "service": "ctx.agentPresets",
+      "decision": "reserved",
+      "capability": "agent-presets:manage",
+      "reason": "preset registry/selection; affects agent composition"
+    },
+    {
+      "service": "ctx.agentDefaultModel",
+      "decision": "reserved",
+      "capability": "model:select",
+      "reason": "default model selection"
+    },
+    {
+      "service": "ctx.skills",
+      "decision": "reserved",
+      "capability": "skills:provide",
+      "reason": "skill registration/provider surface"
+    },
+    {
+      "service": "ctx.upstreamSkills",
+      "decision": "reserved",
+      "capability": "skills:provide",
+      "reason": "upstream skill provider"
+    },
+    {
+      "service": "ctx.commands",
+      "decision": "reserved",
+      "capability": "commands:register",
+      "reason": "user-visible command registration"
+    },
+    {
+      "service": "ctx.execHosts",
+      "decision": "reserved",
+      "capability": "exec-host:connect",
+      "reason": "remote execution host connections"
+    },
+    {
+      "service": "ctx.execHostOption",
+      "decision": "reserved",
+      "capability": "exec-host:connect",
+      "reason": "execution host selection"
+    },
+    {
+      "service": "ctx.toolExecHosts",
+      "decision": "reserved",
+      "capability": "exec-host:connect",
+      "reason": "tool execution host registry"
+    },
+    {
+      "service": "ctx.connectors",
+      "decision": "reserved",
+      "capability": "mcp:manage",
+      "reason": "custom MCP connector management"
+    },
+    {
+      "service": "ctx.mcpAccounts",
+      "decision": "reserved",
+      "capability": "mcp:manage",
+      "reason": "MCP account management"
+    },
+    {
+      "service": "ctx.mcpManager",
+      "decision": "reserved",
+      "capability": "mcp:manage",
+      "reason": "MCP manager"
+    },
+    {
+      "service": "ctx.mcpClientHost",
+      "decision": "reserved",
+      "capability": "mcp:manage",
+      "reason": "MCP client host"
+    },
+    {
+      "service": "ctx.im",
+      "decision": "reserved",
+      "capability": "im:control",
+      "reason": "persistent IM automation"
+    },
+    {
+      "service": "ctx.imConnector",
+      "decision": "reserved",
+      "capability": "im:control",
+      "reason": "runtime IM bot connectors"
+    },
+    {
+      "service": "ctx.imConnectorController",
+      "decision": "reserved",
+      "capability": "im:control",
+      "reason": "IM connector Controller"
+    },
+    {
+      "service": "ctx.deepseekAuth",
+      "decision": "reserved",
+      "capability": "auth:account",
+      "reason": "account/auth surface"
+    },
+    {
+      "service": "ctx.cliAccounts",
+      "decision": "reserved",
+      "capability": "auth:account",
+      "reason": "vendor CLI/account registry"
+    },
+    {
+      "service": "ctx.connectorAccounts",
+      "decision": "reserved",
+      "capability": "auth:account",
+      "reason": "connector account registry"
+    },
+    {
+      "service": "ctx.dynamicCordisRunner",
+      "decision": "reserved",
+      "capability": "dynamic-plugin:run",
+      "reason": "dynamic Host-half plugin lifecycle"
+    },
+    {
+      "service": "ctx.modelController",
+      "decision": "reserved",
+      "capability": "model:select",
+      "reason": "model route/selection control"
+    },
+    {
+      "service": "ctx.piAiProviders",
+      "decision": "reserved",
+      "capability": "model:select",
+      "reason": "provider catalog control"
+    },
+    {
+      "service": "ctx.cuaCompanionLauncher",
+      "decision": "reserved",
+      "capability": "computer:control",
+      "reason": "Computer Use companion launcher"
+    },
+    {
+      "service": "ctx.cuaPrograms",
+      "decision": "reserved",
+      "capability": "computer:control",
+      "reason": "Computer Use program registry"
+    },
+    {
+      "service": "ctx.remoteConfig",
+      "decision": "reserved",
+      "capability": "remote-access:use",
+      "reason": "remote configuration"
+    },
+    {
+      "service": "ctx.remoteConnection",
+      "decision": "reserved",
+      "capability": "remote-access:use",
+      "reason": "remote browser login"
+    },
+    {
+      "service": "ctx.remoteAccess",
+      "decision": "reserved",
+      "capability": "remote-access:use",
+      "reason": "host remote access"
+    },
+    {
+      "service": "ctx.clientModules",
+      "decision": "reserved",
+      "capability": "client:ui",
+      "reason": "client module registry (Host half)"
+    },
+    {
+      "service": "ctx.appCastOverlays",
+      "decision": "watch",
+      "capability": null,
+      "reason": "app-cast overlay control; not yet classified"
+    },
+    {
+      "service": "ctx.config",
+      "decision": "watch",
+      "capability": null,
+      "reason": "configuration service; not a capability by itself"
+    },
+    {
+      "service": "ctx.deviceHub",
+      "decision": "watch",
+      "capability": null,
+      "reason": "device directory; classify with remote/computer use"
+    },
+    {
+      "service": "ctx.desktopFiles",
+      "decision": "watch",
+      "capability": null,
+      "reason": "native desktop file actions; review against fs:read/write"
+    },
+    {
+      "service": "ctx.sharedTexture",
+      "decision": "watch",
+      "capability": null,
+      "reason": "shared texture/forwarding surface"
+    },
+    {
+      "service": "ctx.sidechat",
+      "decision": "watch",
+      "capability": null,
+      "reason": "side chat surface"
+    },
+    {
+      "service": "ctx.readAloud",
+      "decision": "watch",
+      "capability": null,
+      "reason": "read-aloud output surface"
+    },
+    {
+      "service": "ctx.textToSpeech",
+      "decision": "watch",
+      "capability": null,
+      "reason": "TTS provider surface"
+    },
+    {
+      "service": "ctx.cordisInspect",
+      "decision": "watch",
+      "capability": null,
+      "reason": "read-only runtime inspection providers; no capability by itself"
+    }
+  ]
+}

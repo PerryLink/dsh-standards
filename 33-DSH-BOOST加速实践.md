@@ -6,6 +6,7 @@
 > **对外状态**：内部草案。**可靠性有 LEV-1（loader/context-level）证据；性能未证实**。LEV-3（loader-level）、LEV-6（provider-capture）、LEV-7（合成 timer）有可复现 measured，但都不是生产基准，暂不作为对外规范；LEV-6 另有 2026-11-07 真实 provider 前缀缓存复测（构造臂，见 §2.2）。
 > **依据**：`91-增效实践内核研究.md`（REPO `ce7073d` 源码）、`95-开发建议-加速.md`。
 > **版本警告**：旧 Linux checkout `22dde3` 是旧内核；`G-10 provide-last` 的旧结论只对旧内核成立，不能直接引用。
+> **0.3.0-rc.3 注（2026-12-16）**：当前锚为 `dsh=0.3.0-rc.3` / vendored `cordis=4.2.1`（上游 `4.0.0-rc.12`）/ Node `^24.22.3 || >=26.13.1`。`ctx.root`、`Service.config`、`Service.resolveConfig` 已移除；`ctx.emit` 会隔离监听器错误并汇总为 `AggregateError`。BOOST 的 loader/context 级证据需要在 4.2.1 上重跑，旧结果保留为历史。
 > **三层模型**：`34`；作者清单：`35`；生命周期：`36`。
 
 ---
@@ -75,7 +76,7 @@
 
 ```yaml
 subject: "@acme/dsh-hello@0.1.0"
-host: "dsh 0.2.2-rc.3 / cordis 4.1.0 / node 24.9 / linux-x64"
+host: "dsh 0.3.0-rc.3 / cordis 4.2.1 / node 24.22.3 / linux-x64"
 method: "字段示例：单机单次；安装后启动与一轮对话，对照 nonce arm；非生产基准"
 scope: "LEV-6 稳定前缀/装配 — hello 示例的工具与提示声明"
 command: "node bench/hello.mjs"

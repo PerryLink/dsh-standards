@@ -34,7 +34,7 @@ function main() {
   const result = {
     runner: `dsh-plugin-verify@0.1.0 (${process.platform}/${process.arch}, node ${process.version})`,
     // The known answers are only comparable between runs that share this
-    // anchor; rc.3 / cordis 4.1.0 is the current released baseline.
+    // anchor; 0.3.0-rc.3 / cordis 4.2.1 is the current released baseline.
     anchor: { dsh: DEFAULT_RUNTIME_VERSION, cordis: DEFAULT_CORDIS },
     results: {
       good: { status: run(path.join(ROOT, '40-checker/fixtures/good')), artifact: 'fixtures/good' },

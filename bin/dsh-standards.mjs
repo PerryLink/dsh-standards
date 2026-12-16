@@ -4,6 +4,8 @@
 // command stable while the checker remains independently runnable from source.
 //
 //   dsh-standards check [dir]   author-facing Markdown / --json / --html report
+//   dsh-standards compat [dir]  range × released-host × evidence matrix
+//   dsh-standards migrate [dir] advisory removals/deprecations scan
 //   dsh-standards <dir>         raw checker report (backwards compatible)
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
@@ -11,10 +13,11 @@ import { dirname, join } from 'node:path'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const pkg = JSON.parse(readFileSync(join(here, '..', 'package.json'), 'utf8'))
+const checkerPkg = JSON.parse(readFileSync(join(here, '..', '40-checker', 'package.json'), 'utf8'))
 const argv = process.argv.slice(2)
 
 if (argv.includes('--version') || argv.includes('-v')) {
-  console.log(`dsh-standards ${pkg.version} (checker 0.1.0)`)
+  console.log(`dsh-standards ${pkg.version} (checker ${checkerPkg.version})`)
   process.exit(0)
 }
 
@@ -24,7 +27,17 @@ if (argv[0] === 'check') {
   process.exitCode = code
   // The checker may have imported a plugin; do not let stray handles hang us.
   setTimeout(() => process.exit(code), 250)
+} else if (argv[0] === 'compat') {
+  const { runCompat } = await import('../40-checker/src/compat.mjs')
+  const code = await runCompat(argv.slice(1))
+  process.exitCode = code
+  setTimeout(() => process.exit(code), 250)
+} else if (argv[0] === 'migrate') {
+  const { runMigrate } = await import('../40-checker/src/migrate.mjs')
+  const code = await runMigrate(argv.slice(1))
+  process.exitCode = code
+  setTimeout(() => process.exit(code), 250)
 } else {
-  process.env.DSH_CHECKER_BRAND = `dsh-standards ${pkg.version} (checker 0.1.0)`
+  process.env.DSH_CHECKER_BRAND = `dsh-standards ${pkg.version} (checker ${checkerPkg.version})`
   await import('../40-checker/bin/dsh-plugin-verify.mjs')
 }

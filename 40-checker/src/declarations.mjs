@@ -13,8 +13,8 @@ export const CAPABILITIES = new Set([
   'sessions:read', 'sessions:write', 'system-prompt:write', 'tools:register', 'remote:expose', 'plugin:install',
 ])
 
-// Reserved capability IDs (2026-11-14, P1-6): names the current standard version
-// accepts but does not judge. They cover DSH 0.2.2-rc.3 host seams whose static
+// Reserved capability IDs (2026-12-16, 1.8.0): names the current standard version
+// accepts but does not judge. They cover DSH 0.3.0-rc.3 host seams whose static
 // observation surface / FAIL policy is not settled yet. C-11.1 accepts them
 // (declaring one is never an "unknown capability id" FAIL), C-11.2 never maps a
 // trigger to them (the FAIL surface stays exactly the judged set above), and
@@ -30,6 +30,12 @@ export const RESERVED_CAPABILITIES = new Set([
   'computer:control', 'browser:control', 'mcp:manage', 'mcp:resources',
   'ssh:connect', 'terminal:control', 'sandbox:override', 'approval:override',
   'authorization:delegate', 'remote-access:use', 'session-log:egress',
+  // 0.3.0-rc.3 seams. They are accepted for disclosure but not judged yet;
+  // promotion into CAPABILITIES requires a trigger, an observation surface
+  // (or a deliberate NO_OBSERVATION_SURFACE entry), and tests.
+  'agents:control', 'agent-presets:manage', 'skills:provide', 'commands:register',
+  'exec-host:connect', 'im:control', 'auth:account', 'dynamic-plugin:run',
+  'model:select',
 ])
 
 export const KNOWN_CAPABILITIES = new Set([...CAPABILITIES, ...RESERVED_CAPABILITIES])
@@ -49,8 +55,8 @@ const TRIGGERS = [
   { cap: 'remote:expose', pattern: /@Remote(?:Scope)?\s*\(/g },
   { cap: 'credentials:list', pattern: /\.listRecords\s*\(/g },
   { cap: 'credentials:read', pattern: /ctx\.credentials\b/g },
-  { cap: 'sessions:read', pattern: /ctx\.(?:sessions|sessionQuery)\b/g },
-  { cap: 'sessions:write', pattern: /\bsession\.append\s*\(/g },
+  { cap: 'sessions:read', pattern: /ctx\.(?:sessions|sessionQuery|sessionData)\b/g },
+  { cap: 'sessions:write', pattern: /\b(?:session\.append|appendPluginRecord)\s*\(|ctx\.sessionData\.(?:create|open|fork|write|append)\s*\(/g },
   { cap: 'shell', pattern: /ctx\.(?:shell|bash)\b/g },
   { cap: 'subprocess', pattern: /ctx\.subprocess\b/g },
   { cap: 'fs:read', pattern: /ctx\.fs\b/g },

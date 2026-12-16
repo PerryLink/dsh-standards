@@ -10,6 +10,20 @@ import { fileURLToPath } from 'node:url';
 const SD_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
 const flags = new Set(args.filter((a) => a.startsWith('--')));
+if (args.includes('--help') || args.includes('-h')) {
+  console.log(`usage: dsh-craft [repoDir] [options]
+
+Static DSH-CRAFT engineering-craft checks (v0.1 draft). Read-only; runtime,
+build and visual checks are reported as not-run.
+
+options:
+  --json              print dsh-craft/1 JSON
+  --format text|json  output format
+  --tier U|UI|DOM|INF|RET
+  --strict            exit non-zero when the result is not clean
+  --help`);
+  process.exit(0);
+}
 const target = resolve(args.find((a) => !a.startsWith('--')) || process.cwd());
 let FORMAT = flags.has('--json') ? 'json' : 'text';
 const fi = args.indexOf('--format');
@@ -182,7 +196,31 @@ if (isUI) {
   if (media > 0 && container === 0) warn('CR-18', 'container-query layout', 'P1', media + ' @media, 0 @container'); else pass('CR-18', 'container-query layout', 'P1', container + ' @container');
   const portals = (clientSrc.match(/createPortal\s*\(/g) || []).length;
   if (portals === 0) na('CR-19', 'overlay portals', 'P1', 'no portal usage found'); else if (/createPortal\([^,]+,\s*document\.body/.test(clientSrc)) pass('CR-19', 'overlay portals', 'P1', portals + ' portal(s), body target'); else warn('CR-19', 'overlay portals', 'P1', portals + ' portal(s); target not document.body');
-  if (exists(join(target, 'lib', 'client.js'))) { const b = read(join(target, 'lib', 'client.js')); if (/from ['"]react['"]/.test(b) && !/external/.test(b)) nr('CR-20', 'client bundle purity', 'P0', 'lib/client.js present; externals need build config review'); else pass('CR-20', 'client bundle purity', 'P0', 'no bundled react import detected'); } else nr('CR-20', 'client bundle purity', 'P0', 'lib/client.js absent (build first)');
+  const craftPkg = readJson(join(target, 'package.json'));
+  const reactRemoved = (clientSrc.match(/ReactDOM\.render\s*\(|findDOMNode\s*\(|unmountComponentAtNode\s*\(|react-dom\/test-utils|\.defaultProps\b|\bpropTypes\b/g) || []).length;
+  let clientShapeProblem = '';
+  if (craftPkg?.dsh?.client !== undefined) {
+    const c = craftPkg.dsh.client;
+    if (!c || typeof c !== 'object' || Array.isArray(c)) clientShapeProblem = 'dsh.client must be an object';
+    else {
+      if (typeof c.platform !== 'string' || c.platform === '') clientShapeProblem = 'dsh.client.platform missing';
+      else if (c.platform !== 'web') clientShapeProblem = 'dsh.client.platform is not web: ' + c.platform;
+      if (c.inject !== undefined && (!Array.isArray(c.inject) || c.inject.some(x => typeof x !== 'string'))) clientShapeProblem = 'dsh.client.inject must be a string array';
+      if (c.external !== undefined && (!Array.isArray(c.external) || c.external.some(x => typeof x !== 'string'))) clientShapeProblem = 'dsh.client.external must be a string array';
+      if (c.immediately !== undefined && typeof c.immediately !== 'boolean') clientShapeProblem = 'dsh.client.immediately must be a boolean';
+    }
+  }
+  if (clientShapeProblem) fail('CR-20', 'client bundle purity', 'P0', clientShapeProblem);
+  else {
+    let detail = 'dsh.client shape and client bundle purity: static checks only';
+    if (exists(join(target, 'lib', 'client.js'))) {
+      const b = read(join(target, 'lib', 'client.js'));
+      if (/from ['"]react['"]/.test(b) && !/external/.test(b)) { nr('CR-20', 'client bundle purity', 'P0', 'lib/client.js present; externals need build config review'); }
+      else if (reactRemoved > 0) warn('CR-20', 'client bundle purity', 'P0', reactRemoved + ' React 18-era API site(s); migrate to React 19');
+      else pass('CR-20', 'client bundle purity', 'P0', detail);
+    } else if (reactRemoved > 0) warn('CR-20', 'client bundle purity', 'P0', reactRemoved + ' React 18-era API site(s); migrate to React 19');
+    else nr('CR-20', 'client bundle purity', 'P0', 'lib/client.js absent (build first)');
+  }
   nr('CR-21', 'optional seams', 'P1', 'requires runtime/service review');
   const dict = files.filter((f) => /strings?\.(mjs|js|ts)$|i18n|locale/.test(f));
   if (!dict.length) warn('CR-22', 'UI dictionary', 'P1', 'no strings/i18n module found'); else pass('CR-22', 'UI dictionary', 'P1', dict.length + ' candidate file(s)');

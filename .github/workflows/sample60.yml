@@ -14,7 +14,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 24
+          node-version: 24.22.3
       - name: Run 60 ENTRY static
         run: node 40-checker/scripts/sample60-ci.mjs
       - uses: actions/upload-artifact@v4

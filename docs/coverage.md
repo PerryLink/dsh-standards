@@ -2,6 +2,8 @@
 
 `dsh-standards check <package-dir>` 是作者入口。**默认 `--entry-claim static --no-exec`：不执行插件代码**。本文只描述这套默认，不把 `not-run` / `NA` 写成 PASS。
 
+> 1.8.0 新增的 `dsh-standards compat`（范围 × 已发行宿主 × 声明证据）与 `dsh-standards migrate`（迁移扫描）是独立子命令，不改变这里的 22 项 DSC 口径；G4 的 `dsh.client` 形状检查在本版收紧为 0.3.0 对象语义。
+
 默认命令等价于：
 
 ```sh
@@ -99,7 +101,7 @@ dsh-standards check <package-dir> \
 
 - **Windows：** `unshare -Urn` / `prlimit` 不可用 → sandbox degraded；本仓**不声称** Windows 上的 runtime 结论，矩阵里的 Windows / Node 22 行固定 `not-run`。静态检查（上表 6 项）仍可跑。
 - **WSL2（Ubuntu 24.04）：** Linux 沙箱可用，能提供 `unshare` / `prlimit`；这是本仓做 runtime 采集的环境。WSL2 可用不等于某个 host × Node × checker 组合已经跑过，具体以 [SUPPORTED.md](../SUPPORTED.md) 的格子为准。
-- **Node：** 包声明 `engines.node >=24.9.0`；Node 22 只在自测 / 静态矩阵中有记录（见 SUPPORTED.md）。
+- **Node：** 包声明 `engines.node` 为 `^24.22.3 || >=26.13.1`；Node 22、24.9–24.22.2、25 都不满足 0.3.0-rc.3 宿主。旧 Node 22 只在历史自测 / 静态矩阵中有记录（见 SUPPORTED.md）。
 
 ## advice 的 docsUrl
 
@@ -115,7 +117,7 @@ dsh-standards check <package-dir> --json | node -e 'let s="";process.stdin.on("d
 dsh-standards check <package-dir> --scope security --json | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const r=JSON.parse(s);console.log(r.coverage.checked+"/"+r.coverage.total);console.log(r.security)})'
 
 # 显式声明宿主版本，仍不执行插件
-dsh-standards check <package-dir> --host-version 0.2.2-rc.3
+dsh-standards check <package-dir> --host-version 0.3.0-rc.3
 
 # 显式允许宿主版本探测（只跑 dsh --version，不跑插件）
 dsh-standards check <package-dir> --allow-host-probe

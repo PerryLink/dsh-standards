@@ -18,7 +18,7 @@ import {
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 const CHECKER = path.join(HERE, '..', 'bin', 'dsh-plugin-verify.mjs')
 const FIXTURES = path.join(HERE, '..', 'fixtures')
-const HOST_RUNTIME_VERSION = '0.2.2-alpha.2'
+const HOST_RUNTIME_VERSION = '0.3.0-rc.3'
 const ANCHOR = {
   repo: 'test', commit: '0'.repeat(40), scanner: 'test', dsh: HOST_RUNTIME_VERSION,
   cordis: '4.0.6-alpha.1', runtime: null, runtimeSource: 'cli', hostVersion: null, suspect: false,
@@ -230,7 +230,7 @@ test('real host smoke: L1-L3 runs in a temporary DSH_HOME with a scrubbed env', 
         type: 'module',
         main: './index.mjs',
         exports: { '.': './index.mjs' },
-        engines: { dsh: `>=${HOST_RUNTIME_VERSION} <0.3.0` },
+        engines: { dsh: `>=${HOST_RUNTIME_VERSION} <0.4.0-0` },
         dsh: { manifestVersion: 1, kind: 'plugin', capabilities: [], labels: [] },
       }, null, 2),
       'index.mjs': `import fs from 'node:fs'

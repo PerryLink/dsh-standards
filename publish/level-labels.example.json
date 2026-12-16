@@ -32,10 +32,10 @@
       "entry": {
         "status": "not-run",
         "evidence": null,
-        "dsh": "0.2.2-rc.3",
-        "cordis": "4.1.0",
-        "generatedAt": "2026-11-14",
-        "note": "no committed result carries the 0.2.2-rc.3 anchor yet (asOf 2026-11-14); a runtime label needs a report whose anchor.dsh is 0.2.2-rc.3"
+        "dsh": "0.3.0-rc.3",
+        "cordis": "4.2.1",
+        "generatedAt": "2026-12-16",
+        "note": "no committed result carries the 0.3.0-rc.3 anchor yet (asOf 2026-12-16); a runtime label needs a report whose anchor.dsh is 0.3.0-rc.3"
       },
       "flow": {
         "status": "not-run",

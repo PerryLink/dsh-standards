@@ -33,7 +33,7 @@ import { fileURLToPath } from 'node:url'
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.resolve(HERE, '..', '..')
-const DEFAULT_COMMIT = '38a6a5c965aa99ab525161efb7cc5cf1fe62fced'
+const DEFAULT_COMMIT = '181d6850adc0aee018af2e4d66def7f42f23e3be'
 const DEFAULT_FILES = [
   '31-DS-C条款.md',
   '32-DS-R条款.md',

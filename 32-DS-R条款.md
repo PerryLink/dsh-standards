@@ -2,10 +2,10 @@
 
 > **v1 历史命名**：v2 以 `89-三套标准命名决定.md` 为准（DSH-ENTRY / DSH-FLOW / DSH-BOOST）；本文件保留旧码作历史，不在新文档引用。
 
-> **版本**：v1.0.0-rc.1（T1 定稿候选，待工作组确认）
-> **日期**：2026-10-31
-> **依据**：`01-项目纲领.md`、`03-可行性与条款草案.md`、`10-输入/源码取证索引.md`、`20-研究底稿/B-Cordis契约可判定性矩阵.md`、`20-研究底稿/E-一致性检查器可行性.md`、`20-研究底稿/F-GBZ级Cordis效能实践.md`，以及 `deepseek-harness` 源码实测（commit `ce7073d51254c26cd63b22a60835b8f948deb447`，2026-10-30）。
-> **rc3 复核（2026-11-14）**：`resolveConfig` / `ctx.root` 等 Cordis API 在 rc3 仍有效，不改；`practices.md` 已随 `dsh-doc` 技能迁移到 `skills/dsh-doc/references/practices.md`（内容与行号与旧路径一致，属「rc3 重取」）。
+> **版本**：v1.0.0-rc.2（T1 定稿候选，待工作组确认）
+> **日期**：2026-10-31（0.3.0-rc.3 复核 2026-12-16）
+> **依据**：`01-项目纲领.md`、`03-可行性与条款草案.md`、`10-输入/源码取证索引.md`、`20-研究底稿/B-Cordis契约可判定性矩阵.md`、`20-研究底稿/E-一致性检查器可行性.md`、`20-研究底稿/F-GBZ级Cordis效能实践.md`，以及 `deepseek-harness` 源码实测（tag `dsh-v0.3.0-rc.3`，commit `181d6850adc0aee018af2e4d66def7f42f23e3be`，2026-12-16）。
+> **0.3.0-rc.3 复核（2026-12-16）**：`ctx.root` 已移除（改用 `ctx[Context.root]`）；`Service.config`→`Service.metadata`、`Service.resolveConfig`→`Service.resolveIntercept`；`practices.md` 仍在 `skills/dsh-doc/references/practices.md`。2026-11-14 的 rc3 复核注保留为历史。
 > **覆盖条款**：R-1 ～ R-12（R-11/R-12 仅 listing profile，见 §1.4）。
 > **已知未完成项**：
 > 1. **DS-R 检查器未实现**；DS-C 检查器已实现（`40-checker`，16 tests）。本文件给 `DSR-01`～`DSR-12` 的判定方式与机器/人工分界。
@@ -63,7 +63,7 @@ R-11/R-12 是 listing 属性（市场条目的 `status`/`upstream`/`mirrorOf`）
 
 ### 1.5 版本锚与失效
 
-与 DS-C 相同的五元锚：`(repo, commit, scanner, dsh, cordis)`。本 commit：`dsh=0.2.2-alpha.2`、`cordis=4.0.6-alpha.1`（上游基线 `4.0.0-rc.11`，见 `REPO/vendor/README.md:19`）。
+与 DS-C 相同的五元锚：`(repo, commit, scanner, dsh, cordis)`。本 commit：`dsh=0.3.0-rc.3`、`cordis=4.2.1`（上游基线 `4.0.0-rc.12`，见 `REPO/vendor/README.md`）。
 
 - 宿主 minor bump → DS-R 徽章 `stale`，需重跑；
 - Cordis 跨 minor → 适配层必须重验；
@@ -206,8 +206,8 @@ export function apply(ctx: Context) {
 - `apply(ctx, config)` 里到处 `config.timeout ?? 30_000`：schema 没有默认值，配置永远"看起来生效了"（`20/F` F3.2/F3.4）。
 
 **证据锚点**：
-- `REPO/vendor/cordis/src/fiber.ts:50-62`：`resolveConfig` 走 `Config['~standard'].validate`；`:54-56` 异步校验直接抛。
-- `REPO/vendor/cordis/src/fiber.ts:19-36`：`ValidationError` 聚合 issues。
+- `REPO/vendor/cordis/src/fiber.ts:80-92`：`resolveConfig` 走 `Config['~standard'].validate`；`:84-86` 异步校验直接抛（注意这是 `fiber.ts` 的自由函数，不是已改名的 `Service.resolveConfig`）。
+- `REPO/vendor/cordis/src/fiber.ts:19-66`：`ValidationError` 聚合 issues。
 - `REPO/vendor/cordis/src/fiber.ts:693-701`：启动/配置异常置 `FAILED`，不冒泡。
 - `REPO/docs/cordis-tutorial/05-config.md:34-36,51,53-68`：schema/默认值/大声失败。
 - `REPO/packages/core/agent-loop/src/index.ts:296`：`.default(...).volatile()` 的模范。
@@ -264,7 +264,7 @@ export function apply(ctx: Context, config: ReturnType<typeof Config>) {
 - `REPO/vendor/cordis/src/events.ts:334-371`：内置事件清单与 `@mode`。
 - `REPO/docs/cordis-primer.md:19-27`：dispatch mode 是事件公开契约的一部分。
 - `REPO/docs/cordis-tutorial/04-events.md:12-21,44,138`：声明合并/命名/waterfall 纪律。
-- `REPO/docs/event-producer-consumer.md:11`：生成的 mode/声明/派发/监听矩阵。
+- `REPO/docs/architecture.md:75`：生成事件矩阵的命令说明（`pnpm gen-doc-graphs --print=event-producer-consumer`）；0.3.0 标签中已无 `docs/event-producer-consumer.md`。
 
 **正面示例**：
 
@@ -763,8 +763,8 @@ for (const listener of ctx.events.dispatch('emit', ['greet/changed', value])) {
 | 6 | `REPO/docs/cordis-tutorial/02-lifecycle-and-effects.md:9-27,84-94` | timer effect/清理顺序 | 已核验 |
 | 7 | `REPO/packages/llm/llm/src/index.ts:408-417` | generator effect 注册 adapter | 已核验 |
 | 8 | `REPO/vendor/cordis/src/reflect.ts:311-325` | provide disposer 等 dependents | 已核验 |
-| 9 | `REPO/vendor/cordis/src/fiber.ts:50-62` | resolveConfig/异步校验 | 已核验 |
-| 10 | `REPO/vendor/cordis/src/fiber.ts:19-36` | ValidationError | 已核验 |
+| 9 | `REPO/vendor/cordis/src/fiber.ts:80-92` | resolveConfig/异步校验（自由函数） | 已核验（0.3.0-rc.3 重取） |
+| 10 | `REPO/vendor/cordis/src/fiber.ts:19-66` | ValidationError | 已核验（0.3.0-rc.3 重取） |
 | 11 | `REPO/vendor/cordis/src/fiber.ts:693-701` | 启动异常置 FAILED | 已核验 |
 | 12 | `REPO/docs/cordis-tutorial/05-config.md:34-36,51,53-68` | Config/默认值/大声失败 | 已核验 |
 | 13 | `REPO/packages/core/agent-loop/src/index.ts:296` | `.default().volatile()` | 已核验 |
@@ -772,7 +772,7 @@ for (const listener of ctx.events.dispatch('emit', ['greet/changed', value])) {
 | 15 | `REPO/vendor/cordis/src/events.ts:334-371` | 内置事件 + @mode | 已核验 |
 | 16 | `REPO/docs/cordis-primer.md:19-27` | dispatch mode 是契约 | 已核验 |
 | 17 | `REPO/docs/cordis-tutorial/04-events.md:12-21,44,138` | 事件声明/命名/waterfall | 已核验 |
-| 18 | `REPO/docs/event-producer-consumer.md:11` | 生成的事件矩阵 | 已核验 |
+| 18 | `REPO/docs/architecture.md:75` | 生成事件矩阵的命令 | 已核验（0.3.0-rc.3 重取） |
 | 19 | `REPO/vendor/cordis/src/events.ts:246-261` | waterfall/next 语义 | 已核验 |
 | 20 | `REPO/packages/compaction/compaction/src/index.ts:88-104` | 拥有决策才短路 | 已核验 |
 | 21 | `REPO/docs/user/develop/practice/index.md:50-56` | Provider/Consumer 不互依赖 | 已核验 |

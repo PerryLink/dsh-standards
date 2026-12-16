@@ -58,14 +58,14 @@
   "C-2.1": {
     "title": "必须声明 engines.dsh 或 dsh peer 范围",
     "why": "两者皆无时宿主无法阻止不兼容安装；只有 peer 时是较弱的替代声明。",
-    "fix": "加 \"engines\": { \"dsh\": \">=0.2.2-0 <0.3.0\" }；若只能用 peer，至少写 \"@deepseek-ai/dsh-tools\": \">=0.2.2-0 <0.3.0\"，不要留空。",
+    "fix": "加 \"engines\": { \"dsh\": \"^0.3.0-rc.3\" }；若只能用 peer，至少写 \"@deepseek-ai/dsh-tools\": \"^0.3.0-rc.3\"，不要留空。",
     "docs": "docs/entry.md#package-shape",
     "severityHint": "fail"
   },
   "C-2.2": {
     "title": "声明的范围必须满足当前运行时",
     "why": "范围不覆盖 --runtime-version 时，宿主会跳过或装上一个跑不起来的插件。",
-    "fix": "把 engines.dsh/peer 范围放宽到包含目标运行时（如 >=0.2.2-0 <0.3.0），并用 --runtime-version 复跑 C-2。",
+    "fix": "把 engines.dsh/peer 范围放宽到包含目标运行时（如 ^0.3.0-rc.3），并用 --runtime-version 复跑 C-2。",
     "docs": "docs/entry.md#package-shape",
     "severityHint": "fail"
   },
@@ -205,7 +205,7 @@
   "C-7.5": {
     "title": "dispose 必须 await 到 quiescence",
     "why": "只发 dispose 请求不等完成，测试会假绿而资源仍在释放中。",
-    "fix": "await fiber.dispose()，必要时再 await ctx.root.fiber.await()；不要用 fire-and-forget。",
+    "fix": "await fiber.dispose()，必要时再 await ctx[Context.root].fiber.await()；不要用 fire-and-forget。",
     "docs": "docs/entry.md#runtime-surface",
     "severityHint": "fail"
   },

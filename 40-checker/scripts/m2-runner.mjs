@@ -11,8 +11,8 @@
  *   node scripts/m2-runner.mjs \
  *     --package /tmp/dsh-host/plugins/ci-diet \
  *     --runtime <dsh-checkout>/vendor/cordis/lib/index.js \
- *     --runtime-version 0.2.2-rc.3 \
- *     --cordis-version 4.1.0 \
+ *     --runtime-version 0.3.0-rc.3 \
+ *     --cordis-version 4.2.1 \
  *     --out results/m2/ci-diet.json
  */
 import fs from 'node:fs'

@@ -11,8 +11,8 @@
       "dsh-entry:runtime": {
         "title": "ENTRY runtime checked"
       },
-      "dsh-entry:unavailable": {
-        "title": "ENTRY unavailable"
+      "dsh-entry:not-run": {
+        "title": "ENTRY not run"
       },
       "dsh-flow:manual": {
         "title": "FLOW manual; J1 install/remove recorded"
@@ -43,7 +43,7 @@
             "type": "npm"
           },
           "engines": {
-            "dsh": ">=0.2.2-0 <0.3.0"
+            "dsh": "^0.3.0-rc.3"
           }
         }
       ]

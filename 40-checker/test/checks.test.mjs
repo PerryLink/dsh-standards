@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { runManifestChecks } from '../src/manifest.mjs'
-import { checkCapabilities, checkCredentials, checkImportTimeAdvisory, checkLabels } from '../src/declarations.mjs'
+import { KNOWN_CAPABILITIES, checkCapabilities, checkCredentials, checkImportTimeAdvisory, checkLabels } from '../src/declarations.mjs'
 import { readSources } from '../src/util.mjs'
 import { buildReport } from '../src/report.mjs'
 import { parseInstallSpec } from '../src/install-spec.mjs'
@@ -57,6 +57,33 @@ test('DSC-11: session.append requires sessions:write, not sessions:read', () => 
     undeclared.details.some((detail) => detail.item === 'C-11.2' && /sessions:write/.test(detail.reason)),
     JSON.stringify(undeclared.details),
   )
+})
+
+test('DSC-11: 0.3.0 sessionData/report-plugin writes trigger the session capabilities', () => {
+  const readSources = [{ relative: 'index.mjs', text: 'const events = await ctx.sessionData.readEvents(agent.session)\n' }]
+  const declaredRead = checkCapabilities({ dsh: { capabilities: ['sessions:read'] } }, readSources)
+  assert.equal(declaredRead.result, 'PASS', declaredRead.reason)
+  const undeclaredRead = checkCapabilities({ dsh: { capabilities: [] } }, readSources)
+  assert.equal(undeclaredRead.result, 'FAIL', undeclaredRead.reason)
+  assert.ok(undeclaredRead.details.some(detail => detail.item === 'C-11.2' && /sessions:read/.test(detail.reason)))
+
+  const writeSources = [{ relative: 'index.mjs', text: "appendPluginRecord(session, 'plugin:demo/state', { n: 1 })\n" }]
+  const declaredWrite = checkCapabilities({ dsh: { capabilities: ['sessions:write'] } }, writeSources)
+  assert.equal(declaredWrite.result, 'PASS', declaredWrite.reason)
+  const undeclaredWrite = checkCapabilities({ dsh: { capabilities: ['sessions:read'] } }, writeSources)
+  assert.equal(undeclaredWrite.result, 'FAIL', undeclaredWrite.reason)
+  assert.ok(undeclaredWrite.details.some(detail => detail.item === 'C-11.2' && /sessions:write/.test(detail.reason)))
+})
+
+test('DSC-11: 0.3.0 reserved capability ids are accepted but not judged', () => {
+  for (const id of ['agents:control', 'agent-presets:manage', 'skills:provide', 'commands:register', 'exec-host:connect', 'im:control', 'auth:account', 'dynamic-plugin:run', 'model:select']) {
+    assert.equal(KNOWN_CAPABILITIES.has(id), true, id)
+  }
+  const accepted = checkCapabilities({ dsh: { capabilities: ['agents:control'] } }, [])
+  assert.notEqual(accepted.result, 'FAIL', accepted.reason)
+  assert.ok(!accepted.details.some(detail => detail.item === 'C-11.1' && /unknown/.test(detail.reason)))
+  const unknown = checkCapabilities({ dsh: { capabilities: ['not:a:cap'] } }, [])
+  assert.ok(unknown.details.some(detail => detail.item === 'C-11.1' && /unknown/.test(detail.reason)))
 })
 
 test('bad fixture rejects official label and unknown capability', () => {

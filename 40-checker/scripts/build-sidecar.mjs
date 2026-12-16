@@ -17,7 +17,7 @@
  *                        declarations (dsh.engines / npm engines / cordis
  *                        peerDependencies+dependencies); null when the package
  *                        declares nothing. A check anchor is never copied in:
- *                        "checked at 0.2.2-rc.3" is not "requires 0.2.2-rc.3".
+ *                        "checked at 0.3.0-rc.3" is not "requires 0.3.0-rc.3".
  *   anchor               {dsh, cordis, commit, source, suspect}: the five-element
  *                        anchor the audit actually ran under (from
  *                        audit.checker.anchor), kept separate from scope so a
@@ -273,7 +273,7 @@ function platformFromPackage(meta) {
  * `scope` answers "what does this package declare it runs on?" — it is built
  * only from the package's own manifest fields. A missing declaration stays
  * null; the checker's own anchor must never be presented as a package
- * requirement (that made 28 of 50 entries claim a 0.2.2-rc.3 range they never
+ * requirement (that made 28 of 50 entries claim a 0.3.0-rc.3 range they never
  * wrote, and leaked the old 4.0.6-alpha.1 default into 14 cordis scopes).
  */
 function inferScope(meta) {

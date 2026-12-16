@@ -15,14 +15,14 @@ DSH के तीन अपनाव-स्तरों (ENTRY / FLOW / BOOST) �
 
 [![License](https://img.shields.io/badge/license-Apache--2.0%20%2B%20CC--BY--4.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
 [![npm](https://img.shields.io/npm/v/dsh-standards?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-standards)
-[![Node](https://img.shields.io/badge/node-%3E%3D24.9.0-339933?style=flat-square&labelColor=2B3245)](#तीन-चरणों-में-शुरुआत)
+[![Node](https://img.shields.io/badge/node-%5E24.22.3%20%7C%7C%20%3E%3D26.13.1-339933?style=flat-square&labelColor=2B3245)](#तीन-चरणों-में-शुरुआत)
 
 [![Stars](https://img.shields.io/github/stars/PerryLink/dsh-standards?style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-standards/stargazers)
 [![npm downloads](https://img.shields.io/npm/dm/dsh-standards?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-standards)
 [![Gitee](https://img.shields.io/badge/Gitee-mirror-C71D23?style=flat-square&labelColor=2B3245&logo=gitee)](https://gitee.com/perrylink/dsh-standards)
 
 ```sh
-npm i -g dsh-standards                                        # ग्लोबल: dsh-standards + dsh-levels
+npm i -g dsh-standards                                        # ग्लोबल: dsh-standards + dsh-levels + dsh-craft
 npx dsh-standards <plugin-dir> --scope entry --entry-claim static   # या बिना इंस्टॉल किए चलाएँ
 ```
 
@@ -34,21 +34,32 @@ npx dsh-standards <plugin-dir> --scope entry --entry-claim static   # या ब
 
 यह रिपॉज़िटरी प्लगइन नहीं बनाती। यह मापने की लकीर बनाती है, और फिर उससे मापती है।
 
-DSH अपनाव की गहराई के तीन स्तर हैं, हर स्तर का अपना प्रश्न और साक्ष्य-शब्दावली है, और वे **कभी एक अंक में नहीं मिलाए जाते**:
+DSH अपनाव की गहराई के तीन स्तर हैं, हर स्तर का अपना प्रश्न और साक्ष्य-शब्दावली है, और वे **कभी एक अंक में नहीं मिलाए जाते**। इसके अतिरिक्त एक **ऑर्थोगोनल** DSH-CRAFT इंजीनियरिंग-शिल्प ट्रैक है, जो चौथा अपनाव स्तर नहीं है:
 
 | स्तर | मानक / अभ्यास | कौन-सा प्रश्न | वर्तमान स्थिति |
 |---|---|---|---|
 | 1 | **DSH-ENTRY, संगतता आधार** | क्या मौजूदा प्लगइन को कोड बदले बिना पहचाना, इंस्टॉल और बूट किया जा सकता है? | 18/18 `recognized`; base-only 10/18 के पास रनटाइम साक्ष्य (8 clean + 2 reject); वास्तविक web प्रोफ़ाइल 16/18 बिना चेतावनी और 2 host-gate reject (स्व-आकलन, स्वतंत्र समीक्षा नहीं); client 15/15 loaded; 18/18 clean अभी नहीं |
 | 2 | **DSH-FLOW, उपयोग की सहजता** | क्या उपयोगकर्ता बिना किसी अप्रत्याशित बात के इंस्टॉल, कॉन्फ़िगर, उपयोग, रिकवर, अपग्रेड और अनइंस्टॉल कर सकता है? | draft; fixture पर J1/J2/J4/J6 **12 PASS**; J3/J7 fixture runtime; J5/J8 static preflight; 10 वास्तविक पैकेज **78 PASS / 4 FAIL / 2 blocked / 66 not-run** |
 | 3 | **DSH-BOOST, त्वरण** | क्या प्लगइन Cordis के मूल तत्वों (effect, inject, volatile, इवेंट, seam, job, सीमित समानांतरता) से विकास और उपयोग को मापने योग्य रूप से सस्ता बनाता है? | draft; LEV-1–8 **8/8 measured** (loader / context / provider-capture / synthetic timer; उत्पादन आधार-रेखा नहीं) |
+| 4 | **DSH-CRAFT, इंजीनियरिंग शिल्प** (ऑर्थोगोनल ट्रैक) | क्या रिपॉज़िटरी/पैकेज दीर्घकाल तक बना रह सकता है (AGENTS, परीक्षण, कवरेज, रिलीज़, स्व-निहित निर्भरताएँ, UI शिल्प)? | v0.1-draft; 5 tiers में CR-01–CR-37; `bin/dsh-craft.mjs` स्थिर जाँच चलाता है और runtime मदों को `not-run` बताता है |
 
-यहाँ तीन चीज़ें हैं: `40-checker/` (DS-C जाँचकर्ता और सभी साक्ष्य-स्क्रिप्ट), `bin/` (दो सार्वजनिक प्रवेश बिंदु, `dsh-standards` और `dsh-levels`), और `spec/` के साथ संख्यांकित `31`–`35` दस्तावेज़ों का मानक पाठ। उपकरण लक्ष्य पैकेज को केवल पढ़ते हैं, उसे बदलते नहीं; निर्णय केवल साक्ष्य स्वीकार करता है, इसलिए `not-run`, `NA` और `static` कभी PASS के रूप में नहीं लिखे जाते।
+यहाँ तीन चीज़ें हैं: `40-checker/` (DS-C जाँचकर्ता और सभी साक्ष्य-स्क्रिप्ट), `bin/` (सार्वजनिक प्रवेश बिंदु `dsh-standards`, `dsh-levels` और `dsh-craft`), और `spec/` के साथ संख्यांकित `30`–`35` दस्तावेज़ों का मानक पाठ। उपकरण लक्ष्य पैकेज को केवल पढ़ते हैं, उसे बदलते नहीं; निर्णय केवल साक्ष्य स्वीकार करता है, इसलिए `not-run`, `NA` और `static` कभी PASS के रूप में नहीं लिखे जाते। `dsh-craft <repo>` DSH-CRAFT का स्थिर प्रवेश है (`dsh-craft/1`; v0.1 draft)।
 
-npm पर पुराना आरक्षण `dsh-standards@0.0.3` केवल नाम रखता था; यह 1.x श्रृंखला उसकी जगह लेती है (अभी `1.7.0`), और दोनों bin `dsh-standards` तथा `dsh-levels` हैं।
+npm पर पुराना आरक्षण `dsh-standards@0.0.3` केवल नाम रखता था; यह 1.x श्रृंखला उसकी जगह लेती है (अभी `1.8.0`), और दोनों bin `dsh-standards` तथा `dsh-levels` हैं।
 
-एंकर हर रिपोर्ट में दर्ज होता है, `spec/levels.json` में नहीं (checker इसे रनटाइम पर तय करता है: CLI फ़्लैग, फिर होस्ट जाँच, अंत में अंतर्निहित डिफ़ॉल्ट): `repo=deepseek-ai/deepseek-harness`, `commit=38a6a5c965aa`, `dsh=0.2.2-rc.3`, `cordis=4.1.0`। अलग रनटाइम संस्करण दें तो रिपोर्ट लिख देती है कि आपने किस लकीर से मापा।
+एंकर हर रिपोर्ट में दर्ज होता है, `spec/levels.json` में नहीं (checker इसे रनटाइम पर तय करता है: CLI फ़्लैग, फिर होस्ट जाँच, अंत में अंतर्निहित डिफ़ॉल्ट): `repo=deepseek-ai/deepseek-harness`, `commit=181d6850adc0`, `dsh=0.3.0-rc.3`, `cordis=4.2.1`। अलग रनटाइम संस्करण दें तो रिपोर्ट लिख देती है कि आपने किस लकीर से मापा।
+
+### 1.8.0 की क्षमताएँ (2026-12-16)
+
+- **वर्तमान एंकर**: DSH `0.3.0-rc.3` (tag `181d6850`) / vendored Cordis `4.2.1` (upstream `4.0.0-rc.12`) / Node `^24.22.3 || >=26.13.1`। 0.3.0-rc.3 का runtime अभी फिर से नहीं चलाया गया; पुराने आँकड़ों की तारीख बनी रहती है।
+- **`dsh-standards compat <dir>`** `engines.dsh`/DSH peers से स्वीकृत जारी होस्ट दिखाता है और पैकेज-घोषित साक्ष्य को स्वीकृति से अलग रखता है। `<0.3.0` `0.3.0-rc.*` को स्वीकार करता है; केवल 0.2 बैंड के लिए `<0.3.0-0` चाहिए। स्रोत: `spec/releases.json`।
+- **`dsh-standards migrate <dir>`** पहले tag के आधार पर हटाए/अप्रचलित API और पैकेज नाम खोजता है (advisory, `check` का विकल्प नहीं); कोष `spec/deprecations.json` में है।
+- **DSH-CRAFT 1.8.0 के साथ आता है**: `dsh-craft` bin और 37 CR जाँचें (v0.1 draft)। G4 अब `dsh.client` को 0.3.0 ऑब्जेक्ट, self-external और React 19 peer के रूप में जाँचता है।
+- **गाइड डायरेक्टरी नाम लैंडिंग संस्करण नहीं हैं**: पहला tag स्रोत में जाँचें; CUA रिटायरमेंट गाइड `v0.3.0-rc.1/` में है पर लैंडिंग `0.3.0-rc.2` है। सेवा वर्गीकरण `spec/capability-watchlist.json` और बदलाव `docs/what-changed-0.3.0-rc.3.md` में हैं।
 
 ### वर्तमान ठोस आँकड़े
+
+> ये आँकड़े 2026-11-14 को DSH `0.2.2-rc.3` पर एकत्र किए गए थे; `0.3.0-rc.3` का runtime अभी फिर से नहीं चलाया गया, इसलिए ये वर्तमान आधार-रेखा के साक्ष्य नहीं हैं।
 
 - 18 पैकेज, entry static: **18/18 recognized, 0 clean**;
 - 18 पैकेज, DS-C static: **0 PASS / 9 WARN / 9 FAIL**;
@@ -88,10 +99,10 @@ npm पर पुराना आरक्षण `dsh-standards@0.0.3` केव
 
 ## तीन चरणों में शुरुआत
 
-**1. इंस्टॉल** (दो में से कोई भी; Node `>=24.9.0`):
+**1. इंस्टॉल** (दो में से कोई भी; Node `^24.22.3 || >=26.13.1`):
 
 ```sh
-# ग्लोबल इंस्टॉल: dsh-standards और dsh-levels दोनों PATH पर आ जाते हैं
+# ग्लोबल इंस्टॉल: dsh-standards, dsh-levels और dsh-craft PATH पर आ जाते हैं
 npm i -g dsh-standards
 # या बिना कुछ इंस्टॉल किए सीधे चलाएँ
 npx dsh-standards --version
@@ -112,6 +123,15 @@ dsh-standards ./my-plugin --format sarif --out report.sarif
 
 # तीन-स्तरीय ऑडिट: ENTRY अपने आप चलता है; FLOW / BOOST साक्ष्य फ़ाइल के बिना not-run / not-measured रहते हैं
 dsh-levels ./my-plugin --format json --out audit.json
+
+# रेंज × जारी होस्ट × पैकेज-घोषित साक्ष्य (होस्ट इंस्टॉल या प्लगइन निष्पादन के बिना)
+dsh-standards compat ./my-plugin --json
+
+# हटाए/अप्रचलित API और पैकेज नामों की सलाहकारी जाँच
+dsh-standards migrate ./my-plugin
+
+# DSH-CRAFT स्थिर इंजीनियरिंग-शिल्प जाँचें (v0.1 draft; अलग ऑर्थोगोनल ट्रैक)
+npx -p dsh-standards dsh-craft <repo-dir>
 ```
 
 **3. निर्णय पढ़ें** — पहले exit code, फिर `status`:
@@ -202,9 +222,9 @@ coverage: mandatory=5 pass=5 warn=0 fail=0 na=0 notRun=0
 | `--scope` | `ds-c` | जाँच दायरा: `mvp` / `ds-c` / `entry` |
 | `--profile` | `package` | मूल्यांकन प्रोफ़ाइल: `package` / `listing` / `both` |
 | `--runtime` | — | बने हुए `@deepseek-ai/cordis` के `lib/index.js` का पथ; L1–L3 चालू करता है |
-| `--runtime-version` | `0.2.2-rc.3` | anchor में दर्ज dsh रनटाइम संस्करण, C-2 के लिए (अंतर्निहित; `check` होस्ट संस्करण को प्राथमिकता देता है) |
-| `--cordis-version` | `4.1.0` | anchor में दर्ज cordis संस्करण |
-| `--commit` | `38a6a5c965aa` | anchor में दर्ज harness commit |
+| `--runtime-version` | `0.3.0-rc.3` | anchor में दर्ज dsh रनटाइम संस्करण, C-2 के लिए (अंतर्निहित; `check` होस्ट संस्करण को प्राथमिकता देता है) |
+| `--cordis-version` | `4.2.1` | anchor में दर्ज cordis संस्करण |
+| `--commit` | `181d6850adc0` | anchor में दर्ज harness commit |
 | `--install-spec` | — | C-3 के लिए सुझाया गया इंस्टॉल spec |
 | `--market-index` | — | फ़ॉर्मैट-1 मार्केट इंडेक्स JSON; listing मोड चालू करता है |
 | `--plugin-name` | — | मार्केट इंडेक्स के भीतर प्लगइन का नाम |
@@ -321,7 +341,7 @@ README की छवियाँ [`scripts/gen-readme-assets.py`](scripts/gen-re
 
 ```text
 00-99*.md         मानक / शोध / प्रोफ़ाइल / संचार दस्तावेज़
-bin/              दो सार्वजनिक प्रवेश बिंदु: dsh-standards, dsh-levels
+bin/              सार्वजनिक प्रवेश बिंदु: dsh-standards, dsh-levels, dsh-craft
 40-checker/       जाँचकर्ता, J1 सफ़र, bundle smoke, नमूने, परिणाम
 governance/       भूमिकाएँ, योगदान शर्तें, चिह्न नीति, अपील, COI, निर्णय-लॉग
 adoption/         official / market / developer अपनाव पैक

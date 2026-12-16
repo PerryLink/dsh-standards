@@ -13,13 +13,13 @@ import { sanitizedEnv } from './sandbox-env.mjs'
 import { readSourcesWithStats } from './util.mjs'
 import { buildReport, writeReport } from './report.mjs'
 
-const VERSION = '0.1.0'
-// The released anchor the standards are calibrated against (DSH 0.2.2-rc.3,
-// released 2026-11-13, tag dsh-v0.2.2-rc.3). These are recorded in every report
+const VERSION = '0.2.0'
+// The released anchor the standards are calibrated against (DSH 0.3.0-rc.3,
+// released 2026-12-16, tag dsh-v0.3.0-rc.3). These are recorded in every report
 // when the caller does not pass --commit/--cordis-version; use --host-version
 // to judge C-2 against the actually installed host.
-export const DEFAULT_COMMIT = '38a6a5c965aa99ab525161efb7cc5cf1fe62fced'
-export const DEFAULT_CORDIS = '4.1.0'
+export const DEFAULT_COMMIT = '181d6850adc0aee018af2e4d66def7f42f23e3be'
+export const DEFAULT_CORDIS = '4.2.1'
 const HOST_RUNTIME_TIMEOUT_MS = 5000
 
 function binName() {
@@ -101,6 +101,8 @@ function parseArgs(argv) {
     registryDir: null,
     cordisVersion: DEFAULT_CORDIS,
     commit: DEFAULT_COMMIT,
+    commitExplicit: false,
+    cordisExplicit: false,
     installSpec: null,
     marketIndex: null,
     pluginName: null,
@@ -154,8 +156,8 @@ function parseArgs(argv) {
       case '--runtime-version': options.runtimeVersion = value(); break
       case '--host-version': options.hostVersion = value(); break
       case '--registry-dir': options.registryDir = value(); break
-      case '--cordis-version': options.cordisVersion = value(); break
-      case '--commit': options.commit = value(); break
+      case '--cordis-version': options.cordisVersion = value(); options.cordisExplicit = true; break
+      case '--commit': options.commit = value(); options.commitExplicit = true; break
       case '--install-spec': options.installSpec = value(); break
       case '--market-index': options.marketIndex = value(); break
       case '--plugin-name': options.pluginName = value(); break
@@ -519,18 +521,29 @@ export function detectHostRuntime({ bin = process.env.DSH_BIN || (process.platfo
  *   default   no host version is available: the constant is only a placeholder, so
  *             `suspect` is true and C-2 must be reported as not judged (NA/partial)
  */
-export function resolveRuntimeAnchor(requestedVersion = null, hostVersion = null) {
+export function resolveRuntimeAnchor(requestedVersion = null, hostVersion = null, context = {}) {
+  const commitExplicit = context.commitExplicit === true
+  const cordisExplicit = context.cordisExplicit === true
+  const committedAnchorMismatch = (version) => (
+    version !== DEFAULT_RUNTIME_VERSION && (!commitExplicit || !cordisExplicit)
+  )
   if (typeof requestedVersion === 'string' && requestedVersion.trim() !== '') {
     const requested = requestedVersion.trim()
     return {
       dsh: requested,
       runtimeSource: 'cli',
       hostVersion: hostVersion ?? null,
-      suspect: typeof hostVersion === 'string' && hostVersion !== '' && hostVersion !== requested,
+      suspect: (typeof hostVersion === 'string' && hostVersion !== '' && hostVersion !== requested)
+        || committedAnchorMismatch(requested),
     }
   }
   if (typeof hostVersion === 'string' && hostVersion !== '') {
-    return { dsh: hostVersion, runtimeSource: 'host', hostVersion, suspect: false }
+    return {
+      dsh: hostVersion,
+      runtimeSource: 'host',
+      hostVersion,
+      suspect: committedAnchorMismatch(hostVersion),
+    }
   }
   return { dsh: DEFAULT_RUNTIME_VERSION, runtimeSource: 'default', hostVersion: null, suspect: true }
 }
@@ -650,7 +663,10 @@ export async function main(argv = process.argv.slice(2)) {
   const host = options.hostVersion !== null
     ? { version: options.hostVersion, bin: '--host-version', error: null }
     : detectHostRuntime()
-  const runtimeInfo = resolveRuntimeAnchor(options.runtimeVersion, host.version)
+  const runtimeInfo = resolveRuntimeAnchor(options.runtimeVersion, host.version, {
+    commitExplicit: options.commitExplicit,
+    cordisExplicit: options.cordisExplicit,
+  })
   const compatibilityKnown = runtimeInfo.runtimeSource !== 'default'
 
   // `--runtime auto` / `--host auto` resolve from the installed dsh. A value

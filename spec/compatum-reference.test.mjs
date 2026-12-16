@@ -29,7 +29,7 @@ function packageJson(overrides = {}) {
     name: 'dsh-fixture',
     version: '0.1.0',
     repository: { type: 'git', url: 'git+https://github.com/PerryLink/dsh-fixture.git' },
-    engines: { dsh: '>=0.2.2-0 <0.3.0', node: '>=24.9.0' },
+    engines: { dsh: '^0.3.0-rc.3', node: '^24.22.3 || >=26.13.1' },
     dsh: { capabilities: [] },
     ...overrides,
   };
@@ -55,8 +55,8 @@ test('pure documentation package: explicit [] stays empty and validates as WARN,
   assert.deepEqual(profile.capabilities, []);
   assert.equal(profile.schema, 'compatum/1');
   assert.equal(profile.requires.portable, '1.0');
-  assert.equal(profile.requires.dsh, '>=0.2.2-0 <0.3.0');
-  assert.equal(profile.requires.node, '>=24.9.0');
+  assert.equal(profile.requires.dsh, '^0.3.0-rc.3');
+  assert.equal(profile.requires.node, '^24.22.3 || >=26.13.1');
   assert.equal(profile.requires.install.unit, 'package');
   assert.equal(profile.requires.install.activation, 'restart');
   assert.equal(profile.requires.install.data, 'none');

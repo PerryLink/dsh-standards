@@ -8,7 +8,7 @@ name: entry18-runtime
 # sample with --ignore-scripts, and runs bundle-smoke with dsh-base as the only
 # base layer. This is BASE-ONLY: it does not boot the web profile, so packages
 # that need the web-app bundle (connection / webServer) may stay `partial`.
-# Method, table and limitations: 40-checker/results/entry/18/fullbase/REPORT.md
+# Method, table and limitations: 40-checker/results/entry/18/fullbase-0.3.0-rc.3/REPORT.md
 #
 # Denominator: 18 ENTRY rows = 17 executed + 1 blocked. `YuJunZhiXue__dsh-purge`
 # is NOT a shard: its upstream GitHub repository was deleted (404 on 2026-11-14)
@@ -69,26 +69,26 @@ jobs:
       - name: Set up Node 24
         uses: actions/setup-node@v4
         with:
-          node-version: 24
+          node-version: 24.22.3
 
-      - name: Install DSH 0.2.2-rc.3
-        run: npm install -g @deepseek-ai/dsh@0.2.2-rc.3
+      - name: Install DSH 0.3.0-rc.3
+        run: npm install -g @deepseek-ai/dsh@0.3.0-rc.3
 
       # Committed local rows are inputs to the checkout, not CI evidence. Remove
       # this shard's pair before the run so a preflight failure uploads nothing
       # rather than a stale local row.
       - name: Remove stale row for this shard
         run: |
-          rm -f "40-checker/results/entry/18/fullbase/${{ matrix.id }}.json"
-          rm -f "40-checker/results/entry/18/fullbase/${{ matrix.id }}.log"
+          rm -f "40-checker/results/entry/18/fullbase-0.3.0-rc.3/${{ matrix.id }}.json"
+          rm -f "40-checker/results/entry/18/fullbase-0.3.0-rc.3/${{ matrix.id }}.log"
 
       - name: Run base-profile G0–G3 shard
-        run: node 40-checker/scripts/entry18-ci.mjs --only "${{ matrix.id }}" --expected-dsh-version 0.2.2-rc.3
+        run: node 40-checker/scripts/entry18-ci.mjs --only "${{ matrix.id }}" --expected-dsh-version 0.3.0-rc.3
 
       - name: Show shard row
         if: always()
         run: |
-          ROW="40-checker/results/entry/18/fullbase/${{ matrix.id }}.json"
+          ROW="40-checker/results/entry/18/fullbase-0.3.0-rc.3/${{ matrix.id }}.json"
           if [ -f "$ROW" ]; then
             node -e 'const r=require(process.argv[1].startsWith("/")?process.argv[1]:"./"+process.argv[1]); console.log(JSON.stringify({id:r.id,status:r.status,fixture:r.fixture,dshVersion:r.dshVersion,g3:r.g3State,rows:r.g3Active+" / "+r.g3Rows,elapsedMs:r.elapsedMs,error:r.error},null,2))' "$ROW"
           else
@@ -101,8 +101,8 @@ jobs:
         with:
           name: entry18-fullbase-${{ matrix.id }}
           path: |
-            40-checker/results/entry/18/fullbase/${{ matrix.id }}.json
-            40-checker/results/entry/18/fullbase/${{ matrix.id }}.log
+            40-checker/results/entry/18/fullbase-0.3.0-rc.3/${{ matrix.id }}.json
+            40-checker/results/entry/18/fullbase-0.3.0-rc.3/${{ matrix.id }}.log
           if-no-files-found: warn
           retention-days: 14
 
@@ -119,19 +119,19 @@ jobs:
       - name: Set up Node 24
         uses: actions/setup-node@v4
         with:
-          node-version: 24
+          node-version: 24.22.3
 
       - name: Reset result directory
         run: |
-          rm -rf 40-checker/results/entry/18/fullbase
-          mkdir -p 40-checker/results/entry/18/fullbase
+          rm -rf 40-checker/results/entry/18/fullbase-0.3.0-rc.3
+          mkdir -p 40-checker/results/entry/18/fullbase-0.3.0-rc.3
 
       - name: Download shard evidence
         continue-on-error: true
         uses: actions/download-artifact@v4
         with:
           pattern: entry18-fullbase-*
-          path: 40-checker/results/entry/18/fullbase
+          path: 40-checker/results/entry/18/fullbase-0.3.0-rc.3
           merge-multiple: true
 
       # The 18th ENTRY row is externally blocked: its upstream repository was
@@ -217,7 +217,7 @@ jobs:
           set -euo pipefail
           node <<'NODE'
           const fs = require('node:fs')
-          const file = '40-checker/results/entry/18/fullbase/summary.json'
+          const file = '40-checker/results/entry/18/fullbase-0.3.0-rc.3/summary.json'
           const summary = JSON.parse(fs.readFileSync(file, 'utf8'))
           const blockedRows = summary.rows.filter((row) => row.status === 'blocked')
           const executed = summary.rows.filter((row) => row.status !== 'blocked' && row.status !== 'missing')
@@ -227,7 +227,7 @@ jobs:
             present: summary.present,
             executed: executed.length,
             blocked: blockedRows.length,
-            note: 'the 18 ENTRY rows are 17 executed shards + 1 externally blocked row; the blocked row is not a pass and not a dsh 0.2.2-rc.3 failure',
+            note: 'the 18 ENTRY rows are 17 executed shards + 1 externally blocked row; the blocked row is not a pass and not a dsh 0.3.0-rc.3 failure',
             blockedRows: blockedRows.map((row) => ({ id: row.id, reason: row.error?.message ?? null })),
           }
           fs.writeFileSync(file, `${JSON.stringify(summary, null, 2)}\n`)
@@ -261,8 +261,8 @@ jobs:
         with:
           name: entry18-fullbase-${{ env.BLOCKED_ID }}
           path: |
-            40-checker/results/entry/18/fullbase/${{ env.BLOCKED_ID }}.json
-            40-checker/results/entry/18/fullbase/${{ env.BLOCKED_ID }}.log
+            40-checker/results/entry/18/fullbase-0.3.0-rc.3/${{ env.BLOCKED_ID }}.json
+            40-checker/results/entry/18/fullbase-0.3.0-rc.3/${{ env.BLOCKED_ID }}.log
           if-no-files-found: error
           retention-days: 14
 
@@ -272,6 +272,6 @@ jobs:
         with:
           name: entry18-fullbase-summary
           path: |
-            40-checker/results/entry/18/fullbase/summary.json
+            40-checker/results/entry/18/fullbase-0.3.0-rc.3/summary.json
           if-no-files-found: warn
           retention-days: 14

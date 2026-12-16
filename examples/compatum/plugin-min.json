@@ -10,7 +10,7 @@
   ],
   "requires": {
     "portable": "1.0",
-    "dsh": ">=0.2.1-0 <0.3.0",
+    "dsh": "^0.3.0-rc.3",
     "install": {
       "unit": "bundle",
       "entry": "dsh.bundle.patch",
@@ -35,12 +35,12 @@
       },
       "host": {
         "name": "dsh",
-        "version": "0.2.2-rc.3"
+        "version": "0.3.0-rc.3"
       },
       "checker": "author@0.1.0",
       "result": "NOT-RUN",
       "scope": "capability",
-      "checkedAt": "2026-11-14T09:00:00Z",
+      "checkedAt": "2026-12-16T09:00:00Z",
       "reportPath": "examples/compatum/plugin-min.json",
       "stale": false
     }

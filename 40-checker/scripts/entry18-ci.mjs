@@ -32,7 +32,7 @@
  *   --only <id>                  run one shard (id from samples/entry18.json)
  *   --all                        run every shard sequentially
  *   --summary                    do not boot; aggregate existing rows
- *   --out <dir>                  result directory (default: 40-checker/results/entry/18/fullbase)
+ *   --out <dir>                  result directory (default: 40-checker/results/entry/18/fullbase-<targetDshVersion>)
  *   --farm <dir>                 farm directory (default: <tmp>/dsh-entry18-farm-<pid>)
  *   --dsh-root <dir>             installed @deepseek-ai/dsh package root
  *                                (default: `<npm root -g>/@deepseek-ai/dsh`)
@@ -65,7 +65,6 @@ const HERE = path.dirname(fileURLToPath(import.meta.url))
 const STD = path.resolve(HERE, '..', '..')
 const MANIFEST_PATH = path.join(STD, '40-checker', 'samples', 'entry18.json')
 const SMOKE_SCRIPT = path.join(STD, '40-checker', 'scripts', 'bundle-smoke.mjs')
-const DEFAULT_OUT = path.join(STD, '40-checker', 'results', 'entry', '18', 'fullbase')
 const HOST_ENTRY = path.join('@deepseek-ai', 'dsh-app-boot', 'lib', 'index.js')
 const BASE_PATCH = path.join('@deepseek-ai', 'dsh-base', 'cordis.patch.yml')
 const WEB_PATCH = path.join('@deepseek-ai', 'dsh-web-app', 'cordis.patch.yml')
@@ -79,7 +78,7 @@ function usage() {
   --only <id>                  run one shard from 40-checker/samples/entry18.json
   --all                        run every shard sequentially
   --summary                    aggregate existing <id>.json rows (no boot)
-  --out <dir>                  result dir (default: 40-checker/results/entry/18/fullbase)
+  --out <dir>                  result dir (default: 40-checker/results/entry/18/fullbase-<targetDshVersion>)
   --farm <dir>                 farm dir (default: <tmp>/dsh-entry18-farm-<pid>)
   --dsh-root <dir>             @deepseek-ai/dsh package root (default: <npm root -g>/@deepseek-ai/dsh)
   --web [patch]                also apply the web layer (default: @deepseek-ai/dsh-web-app/cordis.patch.yml)
@@ -95,7 +94,7 @@ function usage() {
 function parseArgs(argv) {
   const options = {
     only: null, all: false, summary: false,
-    out: DEFAULT_OUT, farm: null, dshRoot: null,
+    out: null, farm: null, dshRoot: null,
     expectedDshVersion: null, fixture: 'auto', web: null,
     smokeTimeout: 150_000, installTimeout: 300_000, fetchTimeout: 300_000,
     keepFarm: false, verbose: false,
@@ -634,6 +633,7 @@ async function main() {
   const options = parseArgs(process.argv.slice(2))
   const manifest = readJson(MANIFEST_PATH)
   if (manifest.rows.length !== 18) throw new Error(`manifest has ${manifest.rows.length} rows, expected 18`)
+  if (!options.out) options.out = path.join(STD, '40-checker', 'results', 'entry', '18', `fullbase-${manifest.targetDshVersion}`)
   if (options.summary) {
     fs.mkdirSync(options.out, { recursive: true })
     const summary = summarize(manifest, options.out, manifest.targetDshVersion, options.web ? 'web' : 'base')

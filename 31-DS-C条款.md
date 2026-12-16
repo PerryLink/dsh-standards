@@ -2,9 +2,9 @@
 
 > **v1 历史命名**：v2 以 `89-三套标准命名决定.md` 为准（DSH-ENTRY / DSH-FLOW / DSH-BOOST）；本文件保留旧码作历史，不在新文档引用。
 
-> **版本**：v1.0.0-rc.3（T1 定稿候选；2026-11-07 增补 C-15～C-22 安全扩展；2026-11-14 rc3 锚与 REPO 行号复核）
-> **日期**：2026-11-07（rc3 复核 2026-11-14）
-> **依据**：`01-项目纲领.md`、`03-可行性与条款草案.md`、`10-输入/源码取证索引.md`、`00-索引.md`、`20-研究底稿/B-Cordis契约可判定性矩阵.md`、`20-研究底稿/C-安全基线与权限面.md`、`20-研究底稿/E-一致性检查器可行性.md`，以及 `deepseek-harness` 源码实测（**rc3 commit `38a6a5c965aa99ab525161efb7cc5cf1fe62fced`，2026-11-13，DSH `0.2.2-rc.3`**；2026-10-30 的 `ce7073d5…` / `0.2.2-alpha.2` 一组见 §1.5 历史锚）与 2026-11-07 安全审计（宿主 `0.2.2-rc.1`；**security scope 证据仅到 rc.1，rc3 未复跑**）。
+> **版本**：v1.0.0-rc.4（T1 定稿候选；2026-11-07 增补 C-15～C-22 安全扩展；2026-12-16 0.3.0-rc.3 锚与 REPO 行号复核）
+> **日期**：2026-11-07（0.3.0-rc.3 复核 2026-12-16）
+> **依据**：`01-项目纲领.md`、`03-可行性与条款草案.md`、`10-输入/源码取证索引.md`、`00-索引.md`、`20-研究底稿/B-Cordis契约可判定性矩阵.md`、`20-研究底稿/C-安全基线与权限面.md`、`20-研究底稿/E-一致性检查器可行性.md`，以及 `deepseek-harness` 源码实测（**tag `dsh-v0.3.0-rc.3` commit `181d6850adc0aee018af2e4d66def7f42f23e3be`，2026-12-16，DSH `0.3.0-rc.3`**；2026-11-13 的 rc3 锚 `38a6a5c965aa99ab525161efb7cc5cf1fe62fced` / `0.2.2-rc.3` 与 2026-10-30 的 `ce7073d5…` / `0.2.2-alpha.2` 见 §1.5 历史锚）与 2026-11-07 安全审计（宿主 `0.2.2-rc.1`；**security scope 证据仅到 rc.1；0.3.0-rc.3 未复跑**）。
 > **覆盖条款**：C-1 ～ C-22（22 条编号）。C-1～C-14 是基线/入口面；C-15～C-22 是 2026-11-07 新增的 **security scope** 扩展，默认 DS-C package/listing 判定不变。C-10/C-18/C-19/C-20/C-22 为 advisory；C-3 仅 listing profile；C-21 是 security 强制项但 **WARN-only、不阻断**（listing 同）。
 > **已知未完成项**：
 > 1. 检查器已实现（T2）：16 tests；10 个 GitHub 样本 + 4 个 npm bundle 的 L0；L1–L3 13/14 真实包（`41`/`81`）。本文件仍只定义检查项 ID、判定方式与覆盖门。
@@ -83,25 +83,30 @@ DS-C 的符合性绑定五元锚，缺一不可：
 ```json
 {
   "repo": "deepseek-ai/deepseek-harness",
-  "commit": "38a6a5c965aa99ab525161efb7cc5cf1fe62fced",
+  "commit": "181d6850adc0aee018af2e4d66def7f42f23e3be",
   "scanner": "dsh-plugin-verify@<semver>",
-  "dsh": "0.2.2-rc.3",
-  "cordis": "4.1.0"
+  "dsh": "0.3.0-rc.3",
+  "cordis": "4.2.1"
 }
 ```
 
 本 commit 的三个版本轴必须分开记录，不能合并成一个"DSH 版本"：
 
-| 轴 | rc3 实测 | 证据 |
+| 轴 | 0.3.0-rc.3 实测 | 证据 |
 |---|---|---|
-| Harness 根包版本 | `0.2.2-rc.3` | `REPO/package.json` 的 `version`；`getDshRuntimeVersion()` 实际读的是 `packages/boot/app-boot/package.json`（rc3 同为 `0.2.2-rc.3`，见 `REPO/packages/boot/app-boot/src/plugin-compatibility.ts:44-49`） |
-| vendored Cordis 包版本 | `4.1.0` | `REPO/vendor/cordis/package.json` 的 `version` |
-| Cordis 上游基线 | `4.0.0-rc.11` | `REPO/vendor/README.md:15` |
-| Node 引擎线（附加轴，不是五元锚之一） | `>=24.9.0` | `REPO/package.json` 的 `engines.node` |
+| Harness 根包版本 | `0.3.0-rc.3` | `REPO/package.json` 的 `version`；`getDshRuntimeVersion()` 实际读的是 `packages/boot/app-boot/package.json`（同为 `0.3.0-rc.3`，见 `REPO/packages/boot/app-boot/src/plugin-compatibility.ts`） |
+| vendored Cordis 包版本 | `4.2.1` | `REPO/vendor/cordis/package.json` 的 `version` |
+| Cordis 上游基线 | `4.0.0-rc.12` | `REPO/vendor/README.md`（manifest 表） |
+| Node 引擎线（附加轴，不是五元锚之一） | `^24.22.3 \|\| >=26.13.1` | `REPO/package.json` 的 `engines.node` |
 
-**历史锚（2026-10-30，`0.2.2-alpha.2`）**：commit `ce7073d51254c26cd63b22a60835b8f948deb447`、dsh `0.2.2-alpha.2`、cordis `4.0.6-alpha.1`。这一组只用于阅读 2026-10-30～11-01 产出的旧结果（`40-checker/results/**`），**不得**再用作当前符合性绑定。
+**历史锚**：
 
-**任何条款在 `cordis` 轴跨 minor 后必须重跑适配层**；rc3 的 cordis 由 `4.0.6-alpha.1` 变为 `4.1.0` 仅是 vendored 包版本号变化（rc3 审计实测该目录源码与 alpha.2 逐字节相同），不构成 minor 跨版，但仍要求以新锚重跑后才可引用。徽章必须带 `reviewedAt` 与 `expiresAt`。宿主 minor bump 后旧徽章标记 `stale`，不得继续展示为有效。
+- 2026-11-14（rc3）：commit `38a6a5c965aa99ab525161efb7cc5cf1fe62fced`、dsh `0.2.2-rc.3`、cordis `4.1.0`、上游 `4.0.0-rc.11`、Node `>=24.9.0`。只用于阅读 2026-11-14 产出的旧结果。
+- 2026-10-30：commit `ce7073d51254c26cd63b22a60835b8f948deb447`、dsh `0.2.2-alpha.2`、cordis `4.0.6-alpha.1`。只用于阅读 2026-10-30～11-01 产出的旧结果（`40-checker/results/**`）。
+
+这些历史锚**不得**再用作当前符合性绑定。
+
+**任何条款在 `cordis` 轴跨 minor 后必须重跑适配层**；0.3.0-rc.3 的 cordis 已到 `4.2.1`（上游基线仍为 `4.0.0-rc.12`），且 0.2.3-alpha.1 起 `ctx.root`、`Service.config`、`Service.resolveConfig` 等 API 已变化——这是实质性内核变更，旧证据必须重跑。徽章必须带 `reviewedAt` 与 `expiresAt`。宿主 minor bump 后旧徽章标记 `stale`，不得继续展示为有效。
 
 ### 1.6 本标准不做什么
 
@@ -170,8 +175,8 @@ DS-C 的符合性绑定五元锚，缺一不可：
   "type": "module",
   "exports": { ".": "./lib/index.js" },
   "files": ["lib", "locale"],
-  "engines": { "dsh": ">=0.2.2-0 <0.3.0" },
-  "peerDependencies": { "@deepseek-ai/cordis": ">=4.1.0 <5" },
+  "engines": { "dsh": "^0.3.0-rc.3" },
+  "peerDependencies": { "@deepseek-ai/cordis": ">=4.2.1 <5" },
   "dsh": { "manifestVersion": 1, "kind": "plugin" }
 }
 ```
@@ -207,25 +212,25 @@ DS-C 的符合性绑定五元锚，缺一不可：
 **实现对齐（1.6.11）**：`40-checker/src/manifest.mjs` 的 C-2 分支与 `40-checker/test/c2-exports.test.mjs` 的 peer-only 用例都产出 C-2.1/C-2.2 PASS（`DSC-02 = PASS`），与本表一致；报告须在 reason/peer 说明里注明「peer 替代声明，较弱」。
 
 **已知反例**：
-- `dsh-purge-plus` 适配到 `0.2.1-rc.2`，宿主（2026-10 当时）已到 `0.2.2-alpha.2`，装上去就坏（`01-项目纲领.md:34` P0-3；`10-输入/生态调研报告.md:91`）。rc3 下宿主是 `0.2.2-rc.3`，同类漂移仍成立。
+- `dsh-purge-plus` 适配到 `0.2.1-rc.2`，宿主（2026-10 当时）已到 `0.2.2-alpha.2`，装上去就坏（`01-项目纲领.md:34` P0-3；`10-输入/生态调研报告.md:91`）。当前宿主已是 `0.3.0-rc.3`，同类漂移仍成立。
 - 宿主 `plugin-compatibility.ts:62` 在"既无 `engines.dsh` 又无 `peerDependencies`"时 `return {}`，即**无声明 = 兼容**；这是本条款要堵的洞。
 - 构造反例：`engines.dsh: ">=0.2.1-rc.2"` 在 prerelease 语义下可能满足，但插件实际用了 0.2.2 才有的 API；版本声明正确不等于行为正确，C-4 只补一半。
 
 **证据锚点**：
 - `REPO/packages/boot/app-boot/src/plugin-compatibility.ts:55-74`：`unmetRequirements`；`:62` 无 peer 即返回空对象；`:69-71` 只看 `@deepseek-ai/dsh*` peer；`:87-102` `evaluatePluginCompatibility(manifest, exemptions, runtimeVersion)`。
 - `REPO/packages/boot/app-boot/src/plugin-compatibility.ts:110-117`：`pluginCompatibilityWarning` 给出精确版本豁免通道（`--accept-risk` / `allow-version`）。
-- `REPO/vendor/README.md:15`：Cordis 上游基线 `4.0.0-rc.11`；`REPO/vendor/cordis/package.json` 的 `4.1.0` 是 Harness 发布版本，不是上游基线。
+- `REPO/vendor/README.md`：Cordis 上游基线 `4.0.0-rc.12`；`REPO/vendor/cordis/package.json` 的 `4.2.1` 是 Harness 发布版本，不是上游基线。
 
 **正面示例**：
 
 ```json
-{ "engines": { "dsh": ">=0.2.2-0 <0.3.0" } }
+{ "engines": { "dsh": "^0.3.0-rc.3" } }
 ```
 
 或（无 `engines.dsh` 时）：
 
 ```json
-{ "peerDependencies": { "@deepseek-ai/dsh-tools": ">=0.2.2-0 <0.3.0" } }
+{ "peerDependencies": { "@deepseek-ai/dsh-tools": ">=0.3.0-rc.3 <0.4.0-0" } }
 ```
 
 **建议分级**：DS-C 强制。**本条款比宿主更严**：宿主允许"无声明即兼容"，DS-C 不允许；这是有意为之，因为无声明的插件无法被五元锚约束。
@@ -278,7 +283,7 @@ DS-C 的符合性绑定五元锚，缺一不可：
     "version": "1.2.3",
     "publishTimestamp": 1760000000,
     "source": { "type": "npm" },
-    "engines": { "dsh": ">=0.2.2-0 <0.3.0" }
+    "engines": { "dsh": "^0.3.0-rc.3" }
   }]
 }
 ```
@@ -482,16 +487,18 @@ export function apply(ctx: Context) {
 **正面示例**（测试夹具）：
 
 ```ts
+import { Context } from '@deepseek-ai/cordis'
+
 const before = snapshot(ctx)          // registry.size / reflect keys / hooks
 const fiber = await ctx.plugin(entry)
 await fiber.dispose()
-await ctx.root.fiber.await()
+await ctx[Context.root].fiber.await()
 assert.equal(fiber.getEffects().length, 0)
 assert.deepEqual(keys(ctx.reflect.store), before.reflectKeys)
 assert.equal(ctx.registry.size, before.registrySize)
 ```
 
-> **rc3 有效（future-only 注）**：`ctx.root` 与 `await ctx.root.fiber.await()` 在 DSH `0.2.2-rc.3`（vendored cordis `4.1.0`）里仍然存在——`Context.root` / `Service.resolveConfig` 均未移除，本示例**不是 rc3 错误**。下一版（rc3 之后的 `v0.2.2-rc.2` 指南 `cordis-root-and-intercept-metadata`）才会改为 `ctx[Context.root]` / `resolveIntercept`；届时再迁移，现在不要提前改。
+> **0.3.0-rc.3 迁移注**：`ctx.root` 已移除；根上下文是 `ctx[Context.root]`，`Context.root` 是 `@deepseek-ai/cordis` 导出的 symbol。`Service.config` 已改为 `Service.metadata`，`Service.resolveConfig` 已改为 `Service.resolveIntercept`。在 0.3.0-rc.3（vendored cordis `4.2.1`）上不要再写 `ctx.root`。
 
 **建议分级**：DS-C 强制。这是"不破坏宿主"的唯一机械证据。
 
@@ -630,7 +637,7 @@ export const provide = ['greet']      // 并在 apply 里 ctx.provide('greet', .
 | NA | 没有扫描到任何源文件 |
 
 **已知反例**：
-- 旧实现用行首正则扫"顶层 await"，会在模板字符串里的 `await` 上假阳性：`REPO/packages/workflow/workflow-ptc/src/host.ts:27`（X-3）。AST 实现不再受模板字符串与注释干扰。
+- 旧实现用行首正则扫"顶层 await"，会在模板字符串里的 `await` 上假阳性：`REPO/packages/workflow/workflow-ptc/src/host.ts:26`（X-3）。AST 实现不再受模板字符串与注释干扰。
 - 跨包副作用（`import 'some-package'` 后由包自己执行 `process.on`）仍不可判；记为 `C-10.3 not-run`，不冒充已分析。
 - TypeScript 源码（类型注解、装饰器等）超出 acorn 语法范围；当前记 `ERROR`/`not-run`，这是已知边界，不当作 PASS。
 
@@ -701,13 +708,13 @@ export function apply(ctx: Context) {
 
 **已知反例**：
 - `@deepseek-ai/dsh-plugin-manager/tools` 在 base 层默认 `disabled: true`（`REPO/packages/bundle/base/cordis.patch.yml:16-18`）；某个 bundle 把它打开，等于把"模型自安装"能力放给所有会话。
-- `plugin_manager` 工具的风险提示自己写着 "installed Host code runs outside the workspace sandbox"（`REPO/packages/boot/plugin-manager/src/tools.ts:109`）；`installBundle` 在 `plugin-manager/src/index.ts:969`，工具入口在 `tools.ts:150`。
+- `plugin_manager` 工具的风险提示自己写着 "installed Host code runs outside the workspace sandbox"（`REPO/packages/boot/plugin-manager/src/tools.ts:109`）；`installBundle` 在 `plugin-manager/src/index.ts:1048`，工具入口在 `tools.ts:150`。
 - `@Remote` 未标注的方法"cannot be called"，但标注了就进入 Client 面（`REPO/docs/api-gateway.md:9`）；一个插件可能无意中把内部方法暴露出去。
 
 **证据锚点**：
 - `REPO/packages/util/package-manifest/src/types.ts:32-41`：`dsh` 字段当前只有 `manifestVersion`/`bundle`/`profile`/`client`，**没有** `capabilities`/`labels`/`upstream`。本条款字段是标准扩展，宿主本 commit 不读取。
 - `REPO/packages/boot/plugin-manager/src/tools.ts:109,150`：安装工具的风险与 `installBundle` 调用。
-- `REPO/packages/boot/plugin-manager/src/index.ts:969`：`installBundle` 的公开方法。
+- `REPO/packages/boot/plugin-manager/src/index.ts:1048`：`installBundle` 的公开方法。
 - `REPO/packages/bundle/base/cordis.patch.yml:16-18`：`tool-plugin-manager` 默认 disabled。
 - `REPO/docs/api-gateway.md:9`：`@Remote`/`@RemoteScope` 的暴露语义。
 - `REPO/packages/boot/app-boot/src/profile-plugins.ts:65-83`：只读 manifest 的天然检查点。
@@ -1156,10 +1163,10 @@ E 路的 MVP 13 项（L0-1/2/3 + L1-1/3/4/5 + L2-1/2/4 + L3-1/3/5）只覆盖 C-
   "standard": { "id": "DS-C", "version": "1.0.0" },
   "anchor": {
     "repo": "deepseek-ai/deepseek-harness",
-    "commit": "38a6a5c965aa99ab525161efb7cc5cf1fe62fced",
-    "scanner": "dsh-plugin-verify@0.1.0",
-    "dsh": "0.2.2-rc.3",
-    "cordis": "4.1.0"
+    "commit": "181d6850adc0aee018af2e4d66def7f42f23e3be",
+    "scanner": "dsh-plugin-verify@0.2.0",
+    "dsh": "0.3.0-rc.3",
+    "cordis": "4.2.1"
   },
   "subject": { "mode": "package", "profile": "package", "kind": "plugin", "name": "@acme/dsh-greet", "version": "1.2.3" },
   "checks": [
@@ -1325,7 +1332,7 @@ E 路的 MVP 13 项（L0-1/2/3 + L1-1/3/4/5 + L2-1/2/4 + L3-1/3/5）只覆盖 C-
 | 24 | `REPO/vendor/cordis/src/events.ts:203-206,246-261,263-270` | emit/waterfall/on 的 effect | 已核验 |
 | 25 | `REPO/vendor/cordis/src/service.ts:42-57` | Service 构造器注册 | 已核验 |
 | 26 | `REPO/vendor/cordis/src/context.ts:121-125` | `isolate` | 已核验 |
-| 27 | `REPO/packages/core/tools/src/index.ts:69,162-171` | 重名/作用域限制错误 | 已核验 |
+| 27 | `REPO/packages/core/tools/src/index.ts:61-63,273-276` | 重名/作用域限制错误 | 已核验 |
 | 28 | `REPO/packages/core/tools/src/events.ts:10-13,32-36` | signal 契约 | 已核验 |
 | 29 | `REPO/packages/core/tools/src/batch.ts:50-88` | `executeToolBatch` | 已核验 |
 | 30 | `REPO/packages/llm/llm/src/index.ts:367-391,408-417` | per-listener 容错/adapter effect | 已核验 |
@@ -1338,7 +1345,7 @@ E 路的 MVP 13 项（L0-1/2/3 + L1-1/3/4/5 + L2-1/2/4 + L3-1/3/5）只覆盖 C-
 | 37 | `REPO/packages/credentials/credentials-local/src/index.ts:61,687,703` | backing file/权限 | 已核验 |
 | 38 | `REPO/packages/credentials/credentials/src/index.ts:234` | `listRecords()` | 已核验 |
 | 39 | `REPO/packages/boot/plugin-manager/src/tools.ts:109,150` | sandbox 之外/installBundle | 已核验 |
-| 40 | `REPO/packages/boot/plugin-manager/src/index.ts:969` | `installBundle` | 已核验 |
+| 40 | `REPO/packages/boot/plugin-manager/src/index.ts:1048` | `installBundle` | 已核验 |
 | 41 | `REPO/packages/bundle/base/cordis.patch.yml:16-18` | plugin-manager/tools 默认 disabled | 已核验 |
 | 42 | `REPO/docs/api-gateway.md:9` | `@Remote` 暴露语义 | 已核验 |
 | 43 | `REPO/packages/fs/fs-sandbox/src/index.ts:10-16` | NOT a kernel boundary | 已核验 |
@@ -1351,9 +1358,9 @@ E 路的 MVP 13 项（L0-1/2/3 + L1-1/3/4/5 + L2-1/2/4 + L3-1/3/5）只覆盖 C-
 | 50 | `REPO/docs/cordis-tutorial/06-composition-and-hmr.md:23-59,61-63` | HMR/PENDING 诊断 | 已核验 |
 | 51 | `REPO/docs/cordis-primer.md:19-35` | dispatch mode/waterfall 语义 | 已核验 |
 | 52 | `REPO/scripts/verify-no-top-level-await.ts:29` | AST gate | 已核验 |
-| 53 | `REPO/AGENTS.md:133,136,140` | 注册即 effect/waterfall/缝三层 | 已核验 |
+| 53 | `REPO/AGENTS.md:76,79,83` | 注册即 effect/waterfall/缝三层 | 已核验 |
 | 54 | `REPO/docs/capability-seams.md:733,741,743,748` | shell/fs/subagents/jobs 缝 | 已核验 |
-| 55 | `REPO/packages/core/agent-loop/README.md:164` | KV cache 前缀 | 已核验 |
+| 55 | `REPO/packages/core/agent-loop/README.md:153-155` | KV cache 前缀 | 已核验 |
 | 56 | `REPO/docs/tool-catalog.md:8` | schema 不可静态知 | 已核验 |
 | 57 | `REPO/packages/boot/app-boot/src/config-schema/projector.ts:124-134` | volatile containment | 已核验 |
 | 58 | `REPO/packages/core/agent-loop/src/index.ts:292,296` | inject/volatile 模范 | 已核验 |
@@ -1378,16 +1385,16 @@ E 路的 MVP 13 项（L0-1/2/3 + L1-1/3/4/5 + L2-1/2/4 + L3-1/3/5）只覆盖 C-
 | `credentials:list` | `ctx.credentials.listRecords` | 枚举全部凭据 |
 | `credentials:provider` | 实现 credentials seam / 读 backing file | 凭据提供方 |
 | `llm:adapter` | `ctx.llm` 注册 adapter | 模型 adapter |
-| `sessions:read` | `ctx.sessions`/`sessionQuery` | 读会话内容 |
-| `sessions:write` | `session.append`（如 `agent.session.append`） | 写会话日志（追加/改写） |
+| `sessions:read` | `ctx.sessions`/`sessionQuery`/`ctx.sessionData` | 读会话内容 |
+| `sessions:write` | `session.append`/`appendPluginRecord`/`ctx.sessionData.create\|open\|fork\|write\|append` | 写会话日志（追加/改写）或创建/fork 会话 |
 | `system-prompt:write` | `ctx.systemPrompt` 注册 section/context/投影 | 改系统提示 |
 | `tools:register` | `ctx.tools.register` | 注册工具 |
 | `remote:expose` | `@Remote`/`@RemoteScope` | 对外 Remote 方法 |
 | `plugin:install` | `ctx.pluginManager.installBundle/removeBundle` | 自安装/卸载插件 |
 
-**保留 ID（本版不参与判定，允许声明）**：以下 ID 在 DSH 0.2.2-rc.3 宿主里有对应 seam，但本版的静态触发映射 / FAIL 策略未定。C-11.1 **接受**保留 ID（不记非法），C-11.5 对它们记 **NA（not-run）** 而不是 WARN；C-11.2 的 FAIL 面**不扩大**——保留 ID 不能替代任何判定闭集里的 ID（例如声明 `computer:control` 不等于声明 `shell`）。保留表的增删是标准的破坏性变更；把某项升入判定闭集，必须同时补 C-11.2 触发映射、观测面与测试。
+**保留 ID（本版不参与判定，允许声明）**：以下 ID 在 DSH 0.3.0-rc.3 宿主里有对应 seam，但本版的静态触发映射 / FAIL 策略未定。C-11.1 **接受**保留 ID（不记非法），C-11.5 对它们记 **NA（not-run）** 而不是 WARN；C-11.2 的 FAIL 面**不扩大**——保留 ID 不能替代任何判定闭集里的 ID（例如声明 `computer:control` 不等于声明 `shell`）。保留表的增删是标准的破坏性变更；把某项升入判定闭集，必须同时补 C-11.2 触发映射、观测面与测试。`spec/capability-watchlist.json` 记录 0.3.0-rc.3 的服务级分类（judged/reserved/watch）；保留 ID 与 watch 条目都不是 compatum/1 的判定能力。
 
-| 保留 ID | rc3 宿主 seam（`super(ctx, '<name>')`） | 说明 |
+| 保留 ID | 0.3.0-rc.3 宿主 seam（`super(ctx, '<name>')`） | 说明 |
 |---|---|---|
 | `mcp:client` | `mcpManager`（客户端侧） | MCP 客户端连接 |
 | `mcp:manage` | `mcpManager`（注册/管理） | 管理 MCP server 配置 |
@@ -1405,6 +1412,15 @@ E 路的 MVP 13 项（L0-1/2/3 + L1-1/3/4/5 + L2-1/2/4 + L3-1/3/5）只覆盖 C-
 | `webhook:rule` | Webhook 规则面 | 保留（原有） |
 | `theme:ui` | 主题 / UI 面 | 保留（原有） |
 | `client:ui` | Client UI 面 | 保留（原有） |
+| `agents:control` | `agents` | 创建/恢复 agent（新增保留，勿替代 `sessions:write` 等判定 ID） |
+| `agent-presets:manage` | `agentPresets` | agent preset 注册/选择 |
+| `skills:provide` | `skills`、`upstreamSkills` | 注册/提供 skill |
+| `commands:register` | `commands` | 注册用户可见命令 |
+| `exec-host:connect` | `execHosts`、`execHostOption`、`toolExecHosts` | 连接/选择远程执行宿主 |
+| `im:control` | `im`、`imConnector`、`imConnectorController` | IM 自动回复/机器人控制 |
+| `auth:account` | `deepseekAuth`、`cliAccounts`、`connectorAccounts` | 账号/认证面 |
+| `dynamic-plugin:run` | `dynamicCordisRunner` | 动态 Host/Client 插件生命周期 |
+| `model:select` | `modelController`、`piAiProviders`、`agentDefaultModel` | 模型/路由选择 |
 
 ### 8.2 `dsh.labels` 最小闭集（5 项）
 

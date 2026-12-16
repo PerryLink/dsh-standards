@@ -15,15 +15,16 @@
 
 [![License](https://img.shields.io/badge/license-Apache--2.0%20%2B%20CC--BY--4.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
 [![npm](https://img.shields.io/npm/v/dsh-standards?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-standards)
-[![Node](https://img.shields.io/badge/node-%3E%3D24.9.0-339933?style=flat-square&labelColor=2B3245)](#三步上手)
+[![Node](https://img.shields.io/badge/node-%5E24.22.3%20%7C%7C%20%3E%3D26.13.1-339933?style=flat-square&labelColor=2B3245)](#三步上手)
 
 [![Stars](https://img.shields.io/github/stars/PerryLink/dsh-standards?style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-standards/stargazers)
 [![npm downloads](https://img.shields.io/npm/dm/dsh-standards?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-standards)
 [![Gitee](https://img.shields.io/badge/Gitee-mirror-C71D23?style=flat-square&labelColor=2B3245&logo=gitee)](https://gitee.com/perrylink/dsh-standards)
 
 ```sh
-npm i -g dsh-standards                                        # 全局：dsh-standards + dsh-levels
+npm i -g dsh-standards                                        # 全局：dsh-standards + dsh-levels + dsh-craft
 npx dsh-standards check <plugin-dir>                          # 安全默认：静态检查，不执行插件代码
+npx -p dsh-standards dsh-craft <repo-dir>                     # DSH-CRAFT 静态工程工艺检查
 ```
 
 </div>
@@ -34,15 +35,24 @@ npx dsh-standards check <plugin-dir>                          # 安全默认：�
 
 这个仓不写插件。它给插件定尺子，然后替你去量。
 
-DSH 插件的采用深度分三层，每层一个问题、一套证据状态，**不合并成一个分数**：
+DSH 插件的采用深度分三层，每层一个问题、一套证据状态，**不合并成一个分数**；另有一条与三层正交的 **DSH-CRAFT** 工程工艺 track（不是第四层采用深度）：
 
 | 层 | 规范/实践 | 回答什么问题 | 当前状态 |
 |---|---|---|---|
 | 1 | **DSH-ENTRY 入门规范** | 现有插件能否不改代码就被识别、安装、启动？ | 18/18 `recognized`；base-only 10/18 有 runtime 证据（8 clean + 2 reject）；real web profile 16/18 无告警、2 个 host-gate reject（自评，无独立复核）；client 15/15 loaded；18/18 clean 未达成 |
 | 2 | **DSH-FLOW 顺畅规范** | 用户能否安装、配置、使用、恢复、升级、卸载而不出意外？ | draft；fixture 上 J1/J2/J4/J6 **12 PASS**；J3/J7 fixture runtime；J5/J8 static preflight；10 个真实包 **78 PASS / 4 FAIL / 2 blocked / 66 not-run** |
 | 3 | **DSH-BOOST 加速实践** | 插件是否用 Cordis 原语（effect、inject、volatile、事件、seam、job、有界并行）让开发和使用可测量地更省？ | draft；LEV-1–8 **8/8 measured**（loader / context / provider-capture / synthetic timer；非生产基线） |
+| 4 | **DSH-CRAFT 工程工艺规范**（正交 track） | 这个仓/包本身能否长期维护（AGENTS、测试、覆盖率、发布、依赖自包含、UI 工艺等）？ | v0.1-draft；CR-01–CR-37、5 个 tier；`bin/dsh-craft.mjs` 静态检查，运行类项 `not-run` |
 
 **Compatum/1 (draft)** —— 面向插件清单的兼容性 / 能力 / 证据 profile（`capabilities[]` / `requires` / `evidence[]`），非官方标准。文本见 [docs/COMPATUM.md](docs/COMPATUM.md)，JSON Schema 见 [spec/compatum.schema.json](spec/compatum.schema.json)，示例见 [examples/compatum/](examples/compatum/)，校验器见 [spec/compatum-validate.mjs](spec/compatum-validate.mjs)，公开 RFC 见 [issue](https://github.com/PerryLink/dsh-standards/issues)。
+
+### 1.8.0 新能力（2026-12-16）
+
+- **当前基线**：DSH `0.3.0-rc.3`（tag `181d6850`）/ vendored Cordis `4.2.1`（上游 `4.0.0-rc.12`）/ Node `^24.22.3 || >=26.13.1`。0.3.0-rc.3 的 runtime 证据尚未重跑；旧数字按日期标注。
+- **`dsh-standards compat <dir>`**：列出 `engines.dsh`/DSH peer 范围放行的已发行宿主，并把 package-declared evidence 与放行分开。`<0.3.0` 会放行 `0.3.0-rc.*`；只支持 0.2 线要写 `<0.3.0-0`。数据源是 `spec/releases.json`（27 个 0.2/0.3 版本，含首见 tag/commit/Cordis/Node）。
+- **`dsh-standards migrate <dir>`**：按首见 tag 扫描已移除/弃用的 API 与包名（advisory，不替代 `check`）；语料在 `spec/deprecations.json`。
+- **DSH-CRAFT 随 1.8.0 发布**：`dsh-craft` bin、37 条 CR 检查（v0.1 draft）。manifest 里的 `dsh.client` 形状检查升级为 0.3.0 对象语义（platform/inject/external/immediately、self-external、React 19 peer）。
+- **指南目录名不是落地版本**：例如 CUA bundle 退役指南在 `v0.3.0-rc.1/`，首次落地是 `0.3.0-rc.2`；0.3.0-rc.3 的 3 条新指南都挂在 `v0.3.0-rc.2/`。首见版本以 tag 源码为准。0.3.0-rc.3 的服务级分类见 `spec/capability-watchlist.json`，首见变更见 `docs/what-changed-0.3.0-rc.3.md`。
 
 ### 上游与使用（事实，2026-11）
 
@@ -50,13 +60,15 @@ DSH 插件的采用深度分三层，每层一个问题、一套证据状态，*
 - **使用量**（npm registry，2026-11）：`dsh-plugin-guide` ≈12.6k/月、`dsh-standards` ≈4.4k/月、`dsh-plugin-start` ≈1.65k/月。下载量不是独立用户数，也不构成排名、认证或安全结论。
 - **工具链**：`dsh-plugin-guide`（指南 / skill）、`dsh-plugin-start`（生成器，产物自带检查与 advisory CI）、`dsh-check-action`（只读 ENTRY 的 Action）、`dsh-plugin-spec`（条款原文）、`dsh-primer`（旧版开发 skill / CLI）。
 
-仓里就三样东西：`40-checker/`（DS-C 一致性检查器与全部证据脚本）、`bin/`（两个公开入口 `dsh-standards` 与 `dsh-levels`），以及 `spec/` 与 `31`–`35` 号规范正文。工具只读目标包，不改被检对象；结论只认证据，`not-run`、`NA`、`static` 都不会被写成 PASS。
+仓里就三样东西：`40-checker/`（DS-C 一致性检查器与全部证据脚本）、`bin/`（公开入口 `dsh-standards`、`dsh-levels` 与 `dsh-craft`），以及 `spec/` 与 `30`–`35` 号规范正文。工具只读目标包，不改被检对象；结论只认证据，`not-run`、`NA`、`static` 都不会被写成 PASS。`dsh-craft <repo>` 是 DSH-CRAFT 的静态检查入口（`dsh-craft/1`；v0.1 draft）。
 
-npm 上的旧占位 `dsh-standards@0.0.3` 只是名字预留，这条 1.x 线取代了它（当前 `1.7.0`）；两个 bin 分别叫 `dsh-standards` 与 `dsh-levels`。
+npm 上的旧占位 `dsh-standards@0.0.3` 只是名字预留，这条 1.x 线取代了它（当前 `1.8.0`）；两个 bin 分别叫 `dsh-standards` 与 `dsh-levels`。
 
 锚点不是硬编码的通行证：`repo` / `commit` / `cordis` 记在报告里，`dsh` 由 `--host-version`、`DSH_HOST_VERSION` 或显式 `--allow-host-probe` 解析；都没有时报告写「host 版本未知」，并标 `source=default, suspect=true`。换一次版本就是另一把尺子，旧报告不能直接当新版本的证据。
 
 ### 当前硬数据
+
+> 以下数字是 2026-11-14 在 DSH `0.2.2-rc.3` 上采集的证据；`0.3.0-rc.3` 的 runtime 尚未重跑，不能把这些当成当前版本的结论。
 
 - 18 包 entry static：**18/18 recognized，0 clean**；
 - 18 包 DS-C static：**0 PASS / 9 WARN / 9 FAIL**；
@@ -115,10 +127,10 @@ npm 上的旧占位 `dsh-standards@0.0.3` 只是名字预留，这条 1.x 线取
 
 *本仓库真实运行的动图回放（2026-11-21）。*
 
-**1. 安装**（二选一，Node 需 `>=24.9.0`）：
+**1. 安装**（二选一，Node 需 `^24.22.3 || >=26.13.1`）：
 
 ```sh
-# npm 全局安装：之后 dsh-standards 与 dsh-levels 都在 PATH 上
+# npm 全局安装：之后 dsh-standards、dsh-levels 与 dsh-craft 都在 PATH 上
 npm i -g dsh-standards
 # 或者完全不装，直接用 npx 跑
 npx dsh-standards --version
@@ -142,6 +154,12 @@ dsh-standards ./my-plugin --format sarif --out report.sarif
 
 # 三层自检：ENTRY 自动跑；FLOW / BOOST 没证据文件就如实记 not-run / not-measured
 dsh-levels ./my-plugin --format json --out audit.json
+
+# 范围 × 已发行宿主 × 声明证据（不安装宿主、不执行插件）
+dsh-standards compat ./my-plugin --json
+
+# 已移除/弃用 API 与包名的迁移提示（advisory）
+dsh-standards migrate ./my-plugin
 ```
 
 `check` 是面向作者的安全入口：**默认 `--entry-claim static --no-exec`，不执行插件代码**；Markdown 报告顶部会写明「本次未执行插件代码」。要跑 L1–L3，必须显式给 `--runtime <cordis lib/index.js>`（bundle 用 `--host`）或 `--entry-claim runtime`，否则运行时项一律记 `not-run`，绝不写成 PASS。它也不会无条件执行 PATH 里的 `dsh`：anchor 依次取 `--host-version`、`$DSH_HOST_VERSION`，再次才是显式 `--allow-host-probe`；三者都没有时报告写「host 版本未知」，并标 `source=default, suspect=true`。
@@ -237,8 +255,8 @@ coverage: mandatory=5 pass=5 warn=0 fail=0 na=0 notRun=0
 | `--profile` | `package` | 评估 profile：`package` / `listing` / `both` |
 | `--runtime` | — | 指向构建好的 `@deepseek-ai/cordis` `lib/index.js`，开启 L1–L3 |
 | `--runtime-version` | 宿主版本（`check`）；否则内置常量 | 写进 anchor 的 dsh 运行时版本，供 C-2 判定；报告用 `anchor.runtimeSource` 说明来源 |
-| `--cordis-version` | `4.1.0` | 写进 anchor 的 cordis 版本 |
-| `--commit` | `38a6a5c965aa` | 写进 anchor 的 harness commit |
+| `--cordis-version` | `4.2.1` | 写进 anchor 的 cordis 版本 |
+| `--commit` | `181d6850adc0` | 写进 anchor 的 harness commit |
 | `--install-spec` | — | 给 C-3 用的推荐安装 spec |
 | `--market-index` | — | 格式 1 的市场索引 JSON，开启 listing 模式 |
 | `--plugin-name` | — | 市场索引里的插件名 |
@@ -359,7 +377,7 @@ cd examples/boost && node lev7-bench.mjs 64 20              # LEV-7 有界并行
 
 ```text
 00-99*.md         规范/研究/画像/沟通包
-bin/              两个公开入口：dsh-standards、dsh-levels
+bin/              公开入口：dsh-standards、dsh-levels、dsh-craft
 40-checker/       检查器、J1 旅程、bundle smoke、样本框、结果
 governance/       角色/贡献条款/标志/申诉/COI/决策日志 + 机器检查
 adoption/         official / market / developer 三套采用包

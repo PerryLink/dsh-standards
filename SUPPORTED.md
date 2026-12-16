@@ -6,6 +6,8 @@
 
 **今天仍是 0 格 `runtime`，但 rc3 有了可归属、可复现的 `partial` 证据。** 398 条旧静态结果保持原样（**asOf 2026-11-14 14:40 复算**：`anchor.dsh=0.2.2-alpha.2` **241** 条、无锚 **157** 条；A12 记录的 243/155 是 05:23 前口径，差 2，以本段命令为准；`anchor.dsh` 为 `0.2.2-rc.1`/`rc.2`/`rc.3` 的各 **0** 条）。2026-11-14 14:40 新落库 **67 条 rc3 runtime raw JSON**（ENTRY 19 + web 48；raw schema 无 `anchor` 字段，逐条 `dshVersion=0.2.2-rc.3`），见 **A13（第一跑，含 1 error）**：ENTRY 18/18 行（10 verified / 7 partial / 1 error）、web 17/18 行（14/15 client-bearing 加载，1 个私有 fixture 无法安装）。2026-11-14 15:30 重跑并落库 **67 条 r2 raw JSON**（ENTRY 19 + web 48），见 **A14**：ENTRY 18/18 = **17 executed + 1 blocked**（10 verified / 7 partial / 0 failed / 0 error / 1 blocked），web 18 行 = **14 measured client + 3 measured shell-only + 1 blocked**（14/14 measured client rows `client-module-loaded`、4/4 webapp），两次 run 均 **run-level success**。r2 起 rc3 runtime 是**确定性**的「17 执行 + 1 外部 blocked」，不再是 r1 的 1 error。归因：r1 由 1.6.11-era tree（`e73b77f9`）产出、提交在 v1.6.12 发布 commit 上；r2 直接跑在 v1.6.12 之后的 main 提交 `943e67e4`（package.json 仍 1.6.12）上。两者在 `checker 1.6.12` 列都记 **`partial`**（不是 `runtime`：`YuJunZhiXue__dsh-purge` 这个 client 行外部不可得，web 15/15 不可能达成；且旧 398 条静态结果仍全在 alpha.2 锚）。
 
+> **0.3.0-rc.3 baseline note (2026-12-16).** The current host is DSH `0.3.0-rc.3` / vendored Cordis `4.2.1` / Node `^24.22.3 || >=26.13.1`. **No committed result carries this anchor yet.** Every row below is 0.2.2-rc.3-era history, and a new runtime run must write to `fullbase-0.3.0-rc.3/` or `webruntime-0.3.0-rc.3/` instead of overwriting the historical directories. Do not read the old rows as current-host evidence.
+
 ## 0 值域（只允许这五个值）
 
 | 值 | 含义 | 判定门槛 |

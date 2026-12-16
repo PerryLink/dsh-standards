@@ -2,10 +2,10 @@
 
 > **v1 历史命名**：v2 以 `89-三套标准命名决定.md` 为准（DSH-ENTRY / DSH-FLOW / DSH-BOOST）；本文件保留旧码作历史，不在新文档引用。
 
-> **版本**：v1.0.0-rc.1（T1 定稿候选，待工作组确认）
-> **日期**：2026-10-31
-> **依据**：`01-项目纲领.md`、`03-可行性与条款草案.md`、`20-研究底稿/F-GBZ级Cordis效能实践.md`、`20-研究底稿/E-一致性检查器可行性.md`、`10-输入/源码取证索引.md`，以及 `deepseek-harness` 源码实测（历史 commit `ce7073d51254c26cd63b22a60835b8f948deb447`，2026-10-30）。
-> **rc3 锚注（2026-11-14）**：现行五元锚改 `dsh=0.2.2-rc.3` / `cordis=4.1.0` / commit `38a6a5c9…` / upstream `4.0.0-rc.11` / Node `>=24.9.0`；DS-G 的实践/判定语义未变，`resolveConfig`/`ctx.root` 在 rc3 仍有效。
+> **版本**：v1.0.0-rc.2（T1 定稿候选，待工作组确认）
+> **日期**：2026-10-31（0.3.0-rc.3 复核 2026-12-16）
+> **依据**：`01-项目纲领.md`、`03-可行性与条款草案.md`、`20-研究底稿/F-GBZ级Cordis效能实践.md`、`20-研究底稿/E-一致性检查器可行性.md`、`10-输入/源码取证索引.md`，以及 `deepseek-harness` 源码实测（tag `dsh-v0.3.0-rc.3`，commit `181d6850adc0aee018af2e4d66def7f42f23e3be`，2026-12-16）。
+> **0.3.0-rc.3 锚注（2026-12-16）**：现行五元锚为 `dsh=0.3.0-rc.3` / `cordis=4.2.1` / commit `181d6850…` / upstream `4.0.0-rc.12` / Node `^24.22.3 || >=26.13.1`；DS-G 的实践语义不变，但 `ctx.root`/`Service.resolveConfig` 已移除、`ctx.emit` 会隔离错误并汇总 `AggregateError`，相关条目按新内核重写/重测。
 > **覆盖条款**：G-1 ～ G-10 + 16 个陷阱（T1～T16）。
 > **已知未完成项**：
 > 1. DS-G 是**登记制**，不是强制门禁；本文件定义实践、判定方式、登记模板与复审出口，不提供自动发证。
@@ -51,7 +51,7 @@ DS-G 指导级回答：**这个插件用足 Cordis 了吗？更快、更好吗�
 
 ### 1.4 版本锚与复审
 
-五元锚同 DS-C：`(repo, commit, scanner, dsh, cordis)`；rc3（2026-11-14 复核）为 `dsh=0.2.2-rc.3`、`cordis=4.1.0`（上游基线 `4.0.0-rc.11`，`REPO/vendor/README.md:15`）。2026-10-30 的 `dsh=0.2.2-alpha.2`/`cordis=4.0.6-alpha.1` 降为历史锚。
+五元锚同 DS-C：`(repo, commit, scanner, dsh, cordis)`；0.3.0-rc.3（2026-12-16 复核）为 `dsh=0.3.0-rc.3`、`cordis=4.2.1`（上游基线 `4.0.0-rc.12`，`REPO/vendor/README.md`）。2026-11-14 的 `0.2.2-rc.3`/`cordis=4.1.0` 与 2026-10-30 的 `0.2.2-alpha.2`/`4.0.6-alpha.1` 降为历史锚。
 
 - **复审周期 3 个月**；到期未复审 → `expired`。
 - 复审输入：新锚、采用者证据、收益数据、反例、API 变更。
@@ -131,7 +131,7 @@ export function apply(ctx: Context, config: ReturnType<typeof Config>) {
 
 | 子项 | 检查 | 结果 |
 |---|---|---|
-| G-2.1 | 两次同配置 boot 的 `ctx.tools.schemas()` 逐字节相同 | 不同 → FAIL |
+| G-2.1 | 两次同配置 boot 的 `ctx.tools.getAll()` 中每个 tool definition 的 name/description/parameters 逐字节相同 | 不同 → FAIL |
 | G-2.2 | system section 不含 `Date.now()`/cwd/PID/端口等每次变化的值 | 命中 → FAIL |
 | G-2.3 | 易变信息在 `systemPrompt.context`，不在 section | 放错 → WARN/FAIL |
 | G-2.4 | 没有"每次调用重建 schema/提示段"的代码 | 命中 → FAIL |
@@ -148,12 +148,12 @@ export function apply(ctx: Context, config: ReturnType<typeof Config>) {
 **收益（可验证）**：provider prefix cache 命中；每一步不必重付 system+tools token；延迟与成本下降。验证：连续两步的 system 段与 tools 声明逐字节相同；`packages/core/agent-loop/tests/request-cache.e2e.ts` 这类 e2e 断言 cache 命中。
 
 **已知反例**：
-- 每次调用把 `Date.now()` 拼进工具描述：从第一个变化的 token 起 cache 全失效（`REPO/packages/core/agent-loop/README.md:164`；`20/F` T12）。
+- 每次调用把 `Date.now()` 拼进工具描述：从第一个变化的 token 起 cache 全失效（`REPO/packages/core/agent-loop/README.md:153-155`；`20/F` T12）。
 - 把"当前策略"写进 system section 而不是 runtime context：切换策略就重写稳定前缀（`20/F` F6.2 的反例）。
 
 **证据锚点**：
-- `REPO/packages/core/agent-loop/README.md:164`：prefix reuse 要求逐字节相同；改一个 retained tool definition 就从第一个变化 token 起失效。
-- `REPO/docs/tool-catalog.md:8`：tool schema **不是静态可知**的；只能 boot 后读 `ctx.tools.schemas()`。
+- `REPO/packages/core/agent-loop/README.md:153-155`：prefix reuse 要求逐字节相同；改一个 retained tool definition 就从第一个变化 token 起失效。
+- `REPO/docs/tool-catalog.md:8`：tool schema **不是静态可知**的；只能 boot 后读 `ctx.tools.getAll()`。
 - `REPO/packages/core/system-prompt/src/index.ts:589-609`：`refreshContext()` 不重跑 section provider/waterfall。
 - `REPO/packages/core/system-prompt/src/index.ts:78-90,177-189`：runtime context 与 CONTEXT_ORDERS 的语义。
 - `REPO/packages/core/agent-loop/tests/request-cache.e2e.ts`：真实 API 的 cache 命中 e2e。
@@ -205,7 +205,7 @@ ctx.systemPrompt.context({ name: 'greet-now', order: 200, text: `now=${new Date(
 - `REPO/docs/user/develop/practice/index.md:50-56`：Provider/Consumer 互不依赖。
 - `REPO/packages/sandbox/sandbox/src/index.ts:174-193`：`abstract SandboxProvider` 只定义契约。
 - `REPO/packages/jobs/jobs/src/index.ts:57,88`：`JobRegistry` 的语义清单与抽象类。
-- `REPO/AGENTS.md:140`：seam 三角色的仓库约定。
+- `REPO/AGENTS.md:83`：seam 三角色的仓库约定。
 
 **正面示例**：
 
@@ -460,7 +460,7 @@ class GreetService extends Service {
 | FAIL | HMR 替换失败/停旧插件；顶层副作用；重挂累积 |
 | NA | 插件不支持热重载（明确声明） |
 
-**收益（可验证）**：开发迭代从"重启进程"到"保存即生效"；配置编辑/HMR 不泄漏。验证：连续 restart 后 `getEffects().length`、`ctx.tools.definitions()` 数量、监听器数与首次一致。
+**收益（可验证）**：开发迭代从"重启进程"到"保存即生效"；配置编辑/HMR 不泄漏。验证：连续 restart 后 `getEffects().length`、`ctx.tools.getAll().length`、监听器数与首次一致。
 
 **已知反例**：
 - 模块顶层 `setInterval`/`process.on`：HMR 后旧实例继续跑，无法卸载（`20/F` T9）。
@@ -604,16 +604,16 @@ export function apply(ctx: Context) {
 |---|---|---|---|---|
 | T1 | 过度 `isolate` | 服务只在同 realm 可见，别人找不到；preset 又强制 provider 进 realm，容易矫枉过正 | `REPO/vendor/cordis/src/reflect.ts:160-180`；`REPO/packages/preset/agent-preset-registry/src/mount.ts:213` | 只在多实例时 isolate；其余用全局 + `agent.ctx`（G-4/R-7） |
 | T2 | 过度 `waterfall` | 监听者一多就无法预测谁 veto；观察型漏 `next()` 会静默吞默认行为 | `REPO/docs/cordis-tutorial/04-events.md:138`；`REPO/docs/cordis-primer.md:31-35` | 单一决策用 `serial`/`bail`；需要包住下游才 waterfall（R-5） |
-| T3 | 全局 vs agent 作用域选错 | 全局注册所有 agent 可见；同名直接抛错；变体应走 `agent.ctx` | `REPO/packages/core/tools/src/index.ts:69,162-171`；`REPO/packages/core/system-prompt/src/index.ts:415-422` | 公共→全局；变体→`agent.ctx`；restrict 只在作用域（R-7） |
-| T4 | 动态事件名 | 失去类型/`@mode`；进不了生成矩阵；无法审计 | `REPO/docs/event-producer-consumer.md:11`；`REPO/docs/cordis-tutorial/04-events.md:44` | 事件名用字面量；可变部分进 payload（R-4） |
+| T3 | 全局 vs agent 作用域选错 | 全局注册所有 agent 可见；同名直接抛错；变体应走 `agent.ctx` | `REPO/packages/core/tools/src/index.ts:61-63,273-276`；`REPO/packages/core/system-prompt/src/index.ts:415-422` | 公共→全局；变体→`agent.ctx`；restrict 只在作用域（R-7） |
+| T4 | 动态事件名 | 失去类型/`@mode`；进不了生成矩阵；无法审计 | `REPO/docs/architecture.md:75`；`REPO/docs/cordis-tutorial/04-events.md:44` | 事件名用字面量；可变部分进 payload（R-4） |
 | T5 | 在 effect 里做重活 | effect body 在加载/重挂时同步执行，阻塞 ACTIVE；重挂会重做 | `REPO/vendor/cordis/src/fiber.ts:528,681-710` | effect 只做注册/短同步准备；重活放 `Service.init`/job（G-8） |
-| T6 | 用 `emit` 做需要等待的事 | emit 同步、不 await、不收集返回值；async rejection 可能 unhandled | `REPO/vendor/cordis/src/events.ts:203-206`；`REPO/packages/llm/llm/src/index.ts:367-391` | 需要等待用 `parallel`；需要返回值用 `serial`/`bail`（R-10） |
-| T7 | 用 `parallel` 做纯观察 | 任一 listener reject 会向派发方抛 `AggregateError`，把观察失败升级成业务失败 | `REPO/vendor/cordis/src/events.ts:191-196` | 观察型广播用 emit + 容错派发；全部完成才算完成才 parallel（R-10） |
+| T6 | 用 `emit` 做需要等待的事 | emit 同步、不 await、不收集返回值；0.2.3-alpha.3 起会隔离监听器错误：同步 throw 汇总为 `AggregateError`，返回的 promise rejection 只由该 listener 的 logger 记录；它仍不提供等待/返回值 | `REPO/vendor/cordis/src/events.ts`；`REPO/vendor/README.md` U4；`REPO/packages/llm/llm/src/index.ts:367-391` | 需要等待用 `parallel`；需要返回值用 `serial`/`bail`（R-10） |
+| T7 | 用 `parallel` 做纯观察 | 任一 listener reject 会向派发方抛 `AggregateError`，把观察失败升级成业务失败 | `REPO/vendor/cordis/src/events.ts` | 观察型广播用 emit（其错误已隔离）；全部完成才算完成才 parallel（R-10） |
 | T8 | 模块级 Map/`globalThis.__x` 当缓存 | 无 owner → 跨实例串味、卸载后存活、测试泄漏 | `REPO/docs/defensive-patterns/general.md:104-122`；`REPO/.agents/skills/cordis-styling-nitpicking/SKILL.md:25-29` | 挂服务实例/有失效/上限/disposer（G-7） |
 | T9 | import 期副作用/顶层 await | 不可卸载、不可热重载、阻塞所有 importer | `REPO/docs/defensive-patterns/package-surface.md:227-233` | 一切从 apply/Service.init 开始（G-8/C-10 advisory） |
 | T10 | 以为"逆序注册"能保证清理顺序 | 异步 disposer 是并发的（`Promise.all`）；服务撤回与兄弟资源关闭有竞态 | `REPO/vendor/cordis/src/fiber.ts:720`；`REPO/docs/cordis-tutorial/02-lifecycle-and-effects.md:94` | 顺序敏感清理放同一 generator effect；provider 最后 yield provide（G-10/R-2） |
 | T11 | 把 PENDING 当"还没到时间" | PENDING 无日志、无错误、不占事件循环 | `REPO/docs/cordis-tutorial/06-composition-and-hmr.md:61-63` | 启动审计 PENDING 并打印缺失服务（G-9） |
-| T12 | 每次调用重建工具 schema/提示段 | 击穿 provider prefix cache，每步重付 system+tools | `REPO/packages/core/agent-loop/README.md:164` | 稳定声明；易变信息走 runtime context（G-2） |
+| T12 | 每次调用重建工具 schema/提示段 | 击穿 provider prefix cache，每步重付 system+tools | `REPO/packages/core/agent-loop/README.md:153-155` | 稳定声明；易变信息走 runtime context（G-2） |
 | T13 | 频繁变更的配置当普通字段 | 改一次配置 → fiber 重挂 → 依赖方级联重启 → 工具/prompt 抖动 | `REPO/docs/cordis-tutorial/05-config.md:70-95`；`REPO/vendor/cordis/src/fiber.ts:783-819` | 标 `.volatile()`，用 `.get()` 读（G-1） |
 | T14 | 为"启动顺序" inject 不真正依赖的服务 | epoch 含 `impl.uid`；该服务每次热替换都带着你一起重挂 | `REPO/vendor/cordis/src/fiber.ts:617-628` | 只为真正会调用的能力声明 inject（R-1） |
 | T15 | 长期持有 `ctx.get()` 取到的值 | 服务被替换/撤回后手里是僵尸引用 | `REPO/vendor/cordis/src/reflect.ts:247-257` | 每次用时经 `ctx.<service>` 读，或持有服务本身并保持在 fiber 生命周期内（G-6） |
@@ -637,9 +637,9 @@ subject:
   version: "1.2.3"
   commit: "<40hex>"
 anchor:
-  scanner: "dsh-plugin-verify@0.1.0"
-  dsh: "0.2.2-rc.3"
-  cordis: "4.1.0"
+  scanner: "dsh-plugin-verify@0.2.0"
+  dsh: "0.3.0-rc.3"
+  cordis: "4.2.1"
 evidence:
   - "src/index.ts:42-58"
   - "benchmarks/volatile-change.md#before-after"
@@ -708,7 +708,7 @@ outcome: null             # 废止 | 继续有效 | 升为 DS-R
 | 2 | `REPO/packages/boot/app-boot/src/config-schema/projector.ts:124-134` | volatile containment | 已核验 |
 | 3 | `REPO/packages/core/agent-loop/src/index.ts:296` | `.default().volatile()` 模范 | 已核验 |
 | 4 | `REPO/vendor/cordis/src/fiber.ts:783-819` | update/veto | 已核验 |
-| 5 | `REPO/packages/core/agent-loop/README.md:164` | KV cache 前缀 | 已核验 |
+| 5 | `REPO/packages/core/agent-loop/README.md:153-155` | KV cache 前缀 | 已核验 |
 | 6 | `REPO/docs/tool-catalog.md:8` | schema 不可静态知 | 已核验 |
 | 7 | `REPO/packages/core/system-prompt/src/index.ts:78-90,177-189,589-609` | runtime context/refreshContext | 已核验 |
 | 8 | `REPO/packages/core/agent-loop/tests/request-cache.e2e.ts` | cache 命中 e2e | 已核验（存在） |
@@ -716,7 +716,7 @@ outcome: null             # 废止 | 继续有效 | 升为 DS-R
 | 10 | `REPO/docs/user/develop/practice/index.md:50-56` | Provider/Consumer 不互依赖 | 已核验 |
 | 11 | `REPO/packages/sandbox/sandbox/src/index.ts:174-193` | 抽象 SandboxProvider | 已核验 |
 | 12 | `REPO/packages/jobs/jobs/src/index.ts:57,88` | JobRegistry 语义 | 已核验 |
-| 13 | `REPO/AGENTS.md:140` | seam 三角色约定 | 已核验 |
+| 13 | `REPO/AGENTS.md:83` | seam 三角色约定 | 已核验 |
 | 14 | `REPO/vendor/cordis/src/context.ts:121-125` | isolate | 已核验 |
 | 15 | `REPO/vendor/cordis/src/reflect.ts:160-180` | isolate 查找 | 已核验 |
 | 16 | `REPO/packages/boot/app-boot/README.md:138` | group isolate realm | 已核验 |
@@ -739,7 +739,7 @@ outcome: null             # 废止 | 继续有效 | 升为 DS-R
 | 33 | `REPO/vendor/cordis/src/reflect.ts:311-325` | provide disposer 等 dependents | 已核验 |
 | 34 | `REPO/.agents/skills/cordis-styling-nitpicking/SKILL.md:25-29,45-55` | 模块级单例/provider 清理 | 已核验 |
 | 35 | `REPO/vendor/cordis/src/fiber.ts:720` | 异步 disposer 并发 | 已核验 |
-| 36 | `REPO/docs/event-producer-consumer.md:11` | 事件矩阵 | 已核验 |
+| 36 | `REPO/docs/architecture.md:75` | 事件矩阵 | 已核验 |
 | 37 | `REPO/docs/cordis-primer.md:31-35` | waterfall 语义 | 已核验 |
 | 38 | `REPO/packages/core/tools/src/index.ts:69,162-171` | 重名/restrict | 已核验 |
 | 39 | `REPO/packages/core/system-prompt/src/index.ts:415-422` | section 重名 | 已核验 |

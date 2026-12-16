@@ -1,3 +1,31 @@
+## 1.8.0 — 2026-12-16
+
+### Added
+
+- **0.3.0-rc.3 baseline (E5).** `spec/releases.json` is the new release/anchor SSOT: 27 released 0.2/0.3 versions with tag, commit, npm publish time, vendored Cordis, upstream Cordis pin, Node engine, and upgrade-guide count. The built-in defaults in `40-checker/src/manifest.mjs`, `40-checker/src/cli.mjs`, `40-checker/scripts/repo-anchor-check.mjs`, tests and docs moved to DSH `0.3.0-rc.3` (`181d6850adc0aee018af2e4d66def7f42f23e3be`) / Cordis `4.2.1` / Node `^24.22.3 || >=26.13.1`; the 0.2.2-rc.3 and 0.2.2-alpha.2 anchors remain as dated history. A test pins the default constants to the SSOT. `scripts/update-releases.mjs` regenerates the table; `scripts/release-watch.mjs` compares npm tags/versions without fetching or editing.
+- **`dsh-standards compat <dir>` (E1).** A read-only range × released-host × evidence matrix (`dsh-compat-matrix/1`): admission uses the host's `includePrerelease: true` semantics, package-declared evidence comes from `dsh.compatum.evidence` and `dshWorkshop.compatibility.dshVersions`, and admitted-without-evidence is listed separately from admission. It flags the `<0.3.0` trap (which admits `0.3.0-rc.*`) and suggests `<0.3.0-0`, `^0.3.0-rc.3`, or `<0.4.0-0` for a 0.3 band. It never installs a host or executes plugin code. Tests cover admission, peer fallback, evidence, and boundary warnings.
+- **`dsh-standards migrate <dir>` (E7).** Advisory scan of source, `package.json` and Cordis patches against `spec/deprecations.json` (20 entries, first-seen tags verified against DSH tags). Covers Cordis root/metadata/merge changes, tool registry/agent factories, session reads/session projections, office/document and environment/exec-host renames, CUA bundle retirement, and the `agent-loop.agents` deprecation. The corpus records that `agent-loop.agents` is ignored with a warning in 0.3.0-rc.2, not the guide's earlier "validation fails" wording. `docs/what-changed-0.3.0-rc.3.md` gives the author-facing map, including the three rc.3 guides filed under `v0.3.0-rc.2/`.
+- **0.3.0 capability classification (E6).** `spec/capability-watchlist.json` classifies 40 services as judged/reserved/watch. `ctx.sessionData` now triggers `sessions:read` (and its create/open/fork/write/append methods trigger `sessions:write`); `appendPluginRecord` triggers `sessions:write`. Nine new reserved IDs (`agents:control`, `agent-presets:manage`, `skills:provide`, `commands:register`, `exec-host:connect`, `im:control`, `auth:account`, `dynamic-plugin:run`, `model:select`) are accepted for disclosure but remain outside the judged set and outside the 16-ID `compatum/1` registry.
+- **G4 client shape v2 (E2).** `dsh.client` must be an object with a non-empty `platform`; `inject`/`external` are string arrays; `immediately` is boolean; `external` must not request the package itself; `exports["./client"]` must resolve. A `react`/`react-dom` range that excludes 19.3.1 is a WARN. The registry (`dsh.plugin.json`) adapter now normalizes its client entry with a platform so existing registry fixtures keep passing. CRAFT CR-20 also detects React 18-era APIs (`ReactDOM.render`, `findDOMNode`, `unmountComponentAtNode`, `react-dom/test-utils`, `defaultProps`, `propTypes`).
+- **DSH-CRAFT is shipped in 1.8.0.** `bin/dsh-craft.mjs` is a public bin; `30-DSH-CRAFT...md` joins the package files; all five READMEs and the 1.8.0 notes link the orthogonal 37-check track. The previous CRAFT commits were already on main but not packaged or listed in `bin`.
+- **Host fingerprint.** `compat` records the resolved installed host (`dsh`, `cordis`, Node, platform) when available, separate from the declared/assumed anchor.
+
+### Changed
+
+- README (five languages), README hard-number notes, `SUPPORTED.md`, `31`/`32`/`33`/`34`/`35`/`60`/`93`/`95`, `01`/`03`, `31-DSH-ENTRY`, `33-DSH-BOOST`, `docs/COMPATUM.md`, `docs/coverage.md`, `40-checker/README.md`, spec examples and Schemas, Compatum examples, publish examples, plugin template, and test fixtures now carry the 0.3.0-rc.3 anchors and new semantics. Historical data is explicitly dated rather than silently replaced.
+- Runtime/CI jobs install DSH 0.3.0-rc.3, pin Node 24.22.3, and write to versioned output directories (`results/entry/18/fullbase-0.3.0-rc.3/`, `results/webruntime-0.3.0-rc.3/`). `samples/entry18.json` targets 0.3.0-rc.3; old artifact directories are preserved. The 0.3.0-rc.3 runtime has **not** been re-run.
+- `publish/sidecar.json` is retained as the 2026-11-14 historical snapshot (checker 1.6.11); `publish/README.md` says so. Its anchors were not rewritten.
+- `publish/index.example.json` removes the non-emitted `dsh-entry:unavailable` label and uses `dsh-entry:not-run`; `publish/level-labels.example.json` is dated 2026-12-16.
+- `docs/COMPATUM.md` is Draft 0.11 and points to the new compat matrix; Compatum/1's 16-ID judged registry is unchanged.
+
+### Verified
+
+- `npm test`: **338 tests, 336 pass, 2 skipped, 0 fail** (Node 24.22.3, local). Includes new compat, migration, watchlist and G4 tests.
+- `node 40-checker/scripts/repo-anchor-check.mjs --host /home/yy/deepseek-harness --commit 181d6850...`: **361 anchors, 0 drift, 0 warnings**.
+- `node 40-checker/scripts/release-watch.mjs`: npm latest/next = 0.3.0-rc.3; no unknown 0.2/0.3 version.
+- `node bin/dsh-standards.mjs compat 40-checker/fixtures/good` and `migrate` were run locally; the fixture still exposes the expected `<0.3.0` admission trap.
+- Not verified here: no 0.3.0-rc.3 ENTRY/FLOW runtime run, no npm publish, no push. No old evidence was rewritten.
+
 ## 1.7.0 — 2026-11-14
 
 ### Added
