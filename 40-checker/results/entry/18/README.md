@@ -1,5 +1,9 @@
 # Entry results (18)
 
+> **Current baseline:** 0.3.0-rc.3 (2026-12-16) has **no committed runtime rows**.
+> The directories below are historical 0.2.2-era evidence; new runs use
+> `fullbase-0.3.0-rc.3/`. Don't cite old numbers as the current host result.
+
 Generated: 2026-10-31T13:24:19.371Z (static) · 2026-11-01 (runtime)
 
 - **Static** (`<id>.json`): 18/18 `recognized`; 0 clean pass; the warnings are expected

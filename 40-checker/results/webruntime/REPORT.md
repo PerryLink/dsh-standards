@@ -1,5 +1,10 @@
 # Web runtime evidence — real Chromium client-module probe
 
+> **Current baseline:** 0.3.0-rc.3 (2026-12-16) has **no committed web-runtime
+> rows**. The old `webruntime-rc3-20261114*` directories and this report are
+> historical 0.2.2-rc.3 evidence. New runs write to `webruntime-0.3.0-rc.3/`
+> (see `.github/workflows/web-runtime.yml`); do not cite old rows as current.
+
 Status: **measured in CI.** Run
 [41217382935](https://github.com/PerryLink/dsh-standards/actions/runs/41217382935)
 produced 18 row artifacts: **15/15 client-bearing rows `client-module-loaded`**,

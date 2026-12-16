@@ -1,6 +1,16 @@
 # Runtime G0–G3: run (base-only)
 
-## Current: rc3 r2 (2026-11-14, `dsh 0.2.2-rc.3`)
+## Current: 0.3.0-rc.3 (2026-12-16, not-run)
+
+Status: **not-run**. No committed row in this directory carries the
+`dsh=0.3.0-rc.3` anchor. The entry18 workflow now installs
+`@deepseek-ai/dsh@0.3.0-rc.3`, expects that version, and writes to
+`fullbase-0.3.0-rc.3/`; a future run must land there, not overwrite the old
+directories. Until then the 0.2.2-rc.3 rows below are **history** and are
+`stale` for the current anchor (`SUPPORTED.md` §4); do not cite them as current
+runtime.
+
+## History: rc3 r2 (2026-11-14, `dsh 0.2.2-rc.3`)
 
 Status: **run — 18/18 rows = 17 executed + 1 externally blocked**, deterministic
 on `@deepseek-ai/dsh@0.2.2-rc.3` (base-only, no web layer).
