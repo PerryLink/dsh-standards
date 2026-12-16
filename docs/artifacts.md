@@ -48,6 +48,31 @@ non-bundle directory is `unreadable`, not a pass. The scan is deliberately
 limited to the row shape; when it cannot find a config block it reports that
 as invalid rather than guessing.
 
+## `dsh-standards mcp <bundle-dir>`
+
+`mcp` writes `mcp-bundle/1` for `@deepseek-ai/dsh-mcp-client` rows. It checks
+the public rc.3 config shape: `serverName` (`[A-Za-z0-9_-]{1,32}`), `transport`
+(`stdio` or `streamable-http`), the required `command`/`url`, duplicate
+`serverName` values within a registration scope, and obvious inline secret
+literals (a line naming authorization/token/api-key/password/secret without
+`!!js` or `${credential:...}`). Connection, tool naming, auth, approvals and
+server behavior remain not-run; it never contacts a server.
+
+## `dsh-standards tool <package-dir>`
+
+`tool` writes `tool-shape/1` from the package's JS/TS sources. It finds
+`ctx.tools.register`, `defineTool` and `ctx.commands.register` calls and checks
+the visible object-literal keys:
+
+- tool: `name`, `description`, `parameters`, `output`, `execute`;
+- command: `name`, `description`, `handler`.
+
+It also warns when tools/commands are registered without the corresponding
+`tools:register` or reserved `commands:register` capability declaration.
+Non-literal arguments, spread objects and unparsable files are `not-checked`
+rather than guessed. It does not validate schemas, execute handlers, or prove
+output rendering.
+
 ## `dsh-standards skill <skills-root>`
 
 `skill` writes `skill-shape/1` for a DSH skills directory (for example a
@@ -104,6 +129,23 @@ dsh-standards readiness ./my-plugin --target-host 0.3.0-rc.3
 Queue membership is a **test plan**, not evidence. The long-running cohort
 (same subject across the queue with a real host boot per row, plus any
 manifest rewrite/exemption disclosure) remains future work.
+
+## Service watch (E6)
+
+`40-checker/scripts/service-watch.mjs --host <dsh-checkout> --commit <sha>`
+extracts the unique `ctx.*` names from `docs/capability-seams.md` at that tag
+and diffs them against `spec/service-baseline.json` (the rc.3 139-service
+baseline) and `spec/capability-watchlist.json`.
+
+- `added`: services present now but absent from the baseline;
+- `removed`: baseline services no longer present;
+- `newUntriaged`: added services with no watchlist entry;
+- `staleWatchlist`: watchlist entries no longer present.
+
+`--strict` exits 1 on `newUntriaged` or removals. The diff is a triage aid, not
+a capability verdict: baseline membership does not mean a service is judged,
+and a new service is not automatically a failure. A new DSH tag should be
+triaged into the watchlist before the baseline is updated.
 
 ## Boundaries
 

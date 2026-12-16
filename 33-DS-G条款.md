@@ -100,8 +100,8 @@ DS-G 指导级回答：**这个插件用足 Cordis 了吗？更快、更好吗�
 **证据锚点**：
 - `REPO/docs/cordis-tutorial/05-config.md:70-95`：volatile 语义、`.get()`、固定路径约束。
 - `REPO/packages/boot/app-boot/src/config-schema/projector.ts:124-134`：native volatile containment 检查。
-- `REPO/packages/core/agent-loop/src/index.ts:296`：`.default(10).volatile()` 的模范。
-- `REPO/vendor/cordis/src/fiber.ts:783-819`：`update()` 与 restart veto；volatile-only 变更绕过 `internal/update`。
+- `REPO/packages/core/agent-loop/src/index.ts:176`：`.default(10).volatile()` 的模范。
+- `REPO/vendor/cordis/src/fiber.ts:805-837`：`update()` 与 restart veto；volatile-only 变更绕过 `internal/update`。
 
 **正面示例**：
 
@@ -154,7 +154,7 @@ export function apply(ctx: Context, config: ReturnType<typeof Config>) {
 **证据锚点**：
 - `REPO/packages/core/agent-loop/README.md:153-155`：prefix reuse 要求逐字节相同；改一个 retained tool definition 就从第一个变化 token 起失效。
 - `REPO/docs/tool-catalog.md:8`：tool schema **不是静态可知**的；只能 boot 后读 `ctx.tools.getAll()`。
-- `REPO/packages/core/system-prompt/src/index.ts:589-609`：`refreshContext()` 不重跑 section provider/waterfall。
+- `REPO/packages/core/system-prompt/src/index.ts:664`：`refreshContext()` 不重跑 section provider/waterfall。
 - `REPO/packages/core/system-prompt/src/index.ts:78-90,177-189`：runtime context 与 CONTEXT_ORDERS 的语义。
 - `REPO/packages/core/agent-loop/tests/request-cache.e2e.ts`：真实 API 的 cache 命中 e2e。
 
@@ -316,9 +316,9 @@ ctx.greeter.hello('world')
 
 **证据锚点**：
 - `REPO/packages/core/tools/src/batch.ts:50-88`：`executeToolBatch` 的 bounded rolling pool / barrier / model-ordered 结果。
-- `REPO/packages/core/agent-loop/src/constants.ts:6`：`DEFAULT_MAX_PARALLEL_TOOL_CALLS = 10`；`REPO/packages/core/agent-loop/src/index.ts:296` 该字段 volatile。
+- `REPO/packages/core/agent-loop/src/constants.ts:6`：`DEFAULT_MAX_PARALLEL_TOOL_CALLS = 10`；`REPO/packages/core/agent-loop/src/index.ts:176` 该字段 volatile。
 - `REPO/packages/jobs/jobs/src/index.ts:57,88`：`JobRegistry` 的"注册 outlive producer/controller、owner 处置取消 live work"语义。
-- `REPO/docs/capability-seams.md:748`：`ctx.jobs` 的 provider/consumer。
+- `REPO/docs/capability-seams.md:938`：`ctx.jobs` 的 provider/consumer。
 
 **正面示例**：
 
@@ -359,13 +359,13 @@ const results = await mapBounded(independentCalls, limit, runCall)
 **收益（可验证）**：正确性不依赖时序；轻载/重载行为一致；依赖变化时自动卸载/重跑，而不是"等它自己好"。
 
 **已知反例**：
-- `setInterval` 检查 `ctx.get('x')`，直到出现才继续：轻载正常，忙时静默失败（`REPO/docs/defensive-patterns/general.md:19-23`；`20/F` T16）。
+- `setInterval` 检查 `ctx.get('x')`，直到出现才继续：轻载正常，忙时静默失败（`REPO/docs/defensive-patterns/general.md:26-33`；`20/F` T16）。
 - 用 `setTimeout` 决定"工作是否完成"：时序不是正确性（同上）。
 
 **证据锚点**：
 - `REPO/vendor/cordis/src/registry.ts:300-302`：`ctx.inject(deps, cb)` 是 `ctx.plugin({ inject, apply })` 的语法糖。
 - `REPO/vendor/cordis/src/reflect.ts:247-257`：`get(name, strict=true)` 只返回 ACTIVE 实现。
-- `REPO/docs/defensive-patterns/general.md:19-23`：timing does not carry correctness。
+- `REPO/docs/defensive-patterns/general.md:26-33`：timing does not carry correctness。
 - `REPO/docs/cordis-tutorial/03-services.md:80-90`：可选依赖的写法。
 
 **正面示例**：
@@ -386,7 +386,7 @@ export function apply(ctx: Context) {
 
 ### G-7 缓存有 owner、可失效、有界，复用 assembly
 
-**要求（祈使句）**：缓存必须挂在有生命周期的服务实例/fiber 上，必须有显式失效点、容量上限与 disposer；必须复用已接受的 assembly/已解析的能力（如 `refreshContext()`、`prepareCall()`），不得每步重算；不得用模块级 `Map`/`globalThis.__cache` 当缓存。
+**要求（祈使句）**：缓存必须挂在有生命周期的服务实例/fiber 上，必须有显式失效点、容量上限与 disposer；必须复用已接受的 assembly/已解析的能力（如 `refreshContext()`、`prepareCall()`），不得每步重算；不得用模块级 `Map`/`globalThis.__dshCache` 当缓存。
 
 **判定方式**：L0 AST + 人工（DSG-07，M+H）。
 
@@ -403,20 +403,20 @@ export function apply(ctx: Context) {
 |---|---|
 | PASS | G-7.1～G-7.4 满足；有失效/上限/清理证据 |
 | WARN | 有界但无显式失效；WeakMap 但无 owner；复用不明显 |
-| FAIL | `globalThis.__cache`/模块级 Map；无界缓存；无 disposer |
+| FAIL | `globalThis.__dshCache`/模块级 Map；无界缓存；无 disposer |
 | NA | 插件没有缓存/重计算热点 |
 
 **收益（可验证）**：避免重复解析/复制/冻结；避免跨实例串味与卸载后泄漏；热路径成本下降。验证：同一份数据在一条热路径上不被 clone/freeze 两次；卸载后缓存随 fiber 消失。
 
 **已知反例**：
-- `globalThis.__dshCache` / 模块级 `Map`：跨实例串味、卸载后仍存活、测试间泄漏；Weak/bounded/memoization 都不等于 Cordis ownership（`REPO/docs/defensive-patterns/general.md:104-122`；`REPO/.agents/skills/cordis-styling-nitpicking/SKILL.md:25-29`；`20/F` T8）。
+- `globalThis.__dshCache` / 模块级 `Map`：跨实例串味、卸载后仍存活、测试间泄漏；Weak/bounded/memoization 都不等于 Cordis ownership（`REPO/docs/defensive-patterns/general.md:110-119`；`REPO/.agents/skills/cordis-styling-nitpicking/SKILL.md:25-29`；`20/F` T8）。
 - 每步重新解析同一份元数据：热路径重复解析/克隆（`20/F` F7.2/F7.4）。
 
 **证据锚点**：
-- `REPO/packages/core/system-prompt/src/index.ts:589-609`：`refreshContext()` 复用已接受的 assembly，不重跑 provider/waterfall。
+- `REPO/packages/core/system-prompt/src/index.ts:664`：`refreshContext()` 复用已接受的 assembly，不重跑 provider/waterfall。
 - `REPO/packages/llm/llm/src/index.ts:951,960-1018`：`prepareCall()` 把能力解析与派发绑定到同一 adapter generation，避免 HMR 混用两代能力。
 - `REPO/docs/subsystems/attachment.md:176`：singleflight + independent waiter cancellation + instance-level limiter。
-- `REPO/docs/defensive-patterns/general.md:104-122`：共享状态必须有一个 owner。
+- `REPO/docs/defensive-patterns/general.md:110-119`：共享状态必须有一个 owner。
 - `REPO/.agents/skills/cordis-styling-nitpicking/SKILL.md:25-29`：模块级单例是 P0。
 
 **正面示例**：
@@ -468,7 +468,7 @@ class GreetService extends Service {
 
 **证据锚点**：
 - `REPO/packages/boot/hmr/README.md:49,113`：替换失败停旧插件、报 failed、不回滚。
-- `REPO/vendor/cordis/src/fiber.ts:768-774`：`restart()`。
+- `REPO/vendor/cordis/src/fiber.ts:790-795`：`restart()`。
 - `REPO/docs/cordis-tutorial/06-composition-and-hmr.md:23-59`：HMR 的卸载→重装语义。
 - `REPO/docs/defensive-patterns/package-surface.md:227-233`：模块顶层 await 的禁令。
 
@@ -519,8 +519,8 @@ export function apply(ctx: Context) {
 - 所有 effect 都是 `anonymous`：出问题时无法定位是谁注册的（`20/F` F2.6）。
 
 **证据锚点**：
-- `REPO/vendor/cordis/src/fiber.ts:574-578`：`getEffects()` 的 label/children 树。
-- `REPO/packages/boot/app-boot/src/index.ts:1074`：`Object.keys(fiber.inject).filter(service => fiber.ctx.get(service) === undefined)` 的缺失服务审计。
+- `REPO/vendor/cordis/src/fiber.ts:596-598`：`getEffects()` 的 label/children 树。
+- `REPO/packages/boot/app-boot/src/index.ts:1223`：`Object.keys(fiber.inject).filter(service => fiber.ctx.get(service) === undefined)` 的缺失服务审计。
 - `REPO/vendor/cordis/src/registry.ts:269-292`：`keys/values/entries/forEach`。
 - `REPO/docs/cordis-tutorial/06-composition-and-hmr.md:65-83`：诊断插件范式。
 - `REPO/vendor/cordis/src/events.ts:165-167,334-371`：`internal/dispatch` 与内置事件。
@@ -568,13 +568,13 @@ for (const runtime of ctx.registry.values()) {
 **收益（可验证）**：provider 卸载时，consumer 的 cleanup 仍能成功调用服务方法，不会"服务先死、清理踩空"。验证：暂停 consumer 于最后一次服务调用前 → 启动 provider 卸载 → 断言资源仍可用。
 
 **已知反例**：
-- 异步 disposer 并发：`fiber.ts:720` 的 `Promise.all`；provider 与兄弟资源同时撤，consumer cleanup 可能踩空（`20/F` T10）。
+- 异步 disposer 并发：`fiber.ts:734-742` 的 `Promise.all`；provider 与兄弟资源同时撤，consumer cleanup 可能踩空（`20/F` T10）。
 - 顶层 plugin yield 不够：必须放进组合 `ctx.effect()` generator；yield 已注册 effect 的包装器会保留独立 owner（`REPO/.agents/skills/cordis-styling-nitpicking/SKILL.md:45-55`）。
 
 **证据锚点**：
 - `REPO/vendor/cordis/src/reflect.ts:311-325`：provide disposer 等所有 dependents 释放后再删 store。
-- `REPO/vendor/cordis/src/fiber.ts:720`：异步 disposer 并发。
-- `REPO/packages/llm/llm/src/index.ts:408-417`：generator effect 注册 adapter 的模范。
+- `REPO/vendor/cordis/src/fiber.ts:734-742`：异步 disposer 并发。
+- `REPO/packages/llm/llm/src/index.ts:383-399`：generator effect 注册 adapter 的模范。
 - `REPO/docs/cordis-tutorial/02-lifecycle-and-effects.md:94`：异步 disposer 并发告警。
 - `REPO/.agents/skills/cordis-styling-nitpicking/SKILL.md:45-55`：provider 最后 yield provide 的 workaround。
 
@@ -604,20 +604,20 @@ export function apply(ctx: Context) {
 |---|---|---|---|---|
 | T1 | 过度 `isolate` | 服务只在同 realm 可见，别人找不到；preset 又强制 provider 进 realm，容易矫枉过正 | `REPO/vendor/cordis/src/reflect.ts:160-180`；`REPO/packages/preset/agent-preset-registry/src/mount.ts:213` | 只在多实例时 isolate；其余用全局 + `agent.ctx`（G-4/R-7） |
 | T2 | 过度 `waterfall` | 监听者一多就无法预测谁 veto；观察型漏 `next()` 会静默吞默认行为 | `REPO/docs/cordis-tutorial/04-events.md:138`；`REPO/docs/cordis-primer.md:31-35` | 单一决策用 `serial`/`bail`；需要包住下游才 waterfall（R-5） |
-| T3 | 全局 vs agent 作用域选错 | 全局注册所有 agent 可见；同名直接抛错；变体应走 `agent.ctx` | `REPO/packages/core/tools/src/index.ts:61-63,273-276`；`REPO/packages/core/system-prompt/src/index.ts:415-422` | 公共→全局；变体→`agent.ctx`；restrict 只在作用域（R-7） |
-| T4 | 动态事件名 | 失去类型/`@mode`；进不了生成矩阵；无法审计 | `REPO/docs/architecture.md:75`；`REPO/docs/cordis-tutorial/04-events.md:44` | 事件名用字面量；可变部分进 payload（R-4） |
-| T5 | 在 effect 里做重活 | effect body 在加载/重挂时同步执行，阻塞 ACTIVE；重挂会重做 | `REPO/vendor/cordis/src/fiber.ts:528,681-710` | effect 只做注册/短同步准备；重活放 `Service.init`/job（G-8） |
-| T6 | 用 `emit` 做需要等待的事 | emit 同步、不 await、不收集返回值；0.2.3-alpha.3 起会隔离监听器错误：同步 throw 汇总为 `AggregateError`，返回的 promise rejection 只由该 listener 的 logger 记录；它仍不提供等待/返回值 | `REPO/vendor/cordis/src/events.ts`；`REPO/vendor/README.md` U4；`REPO/packages/llm/llm/src/index.ts:367-391` | 需要等待用 `parallel`；需要返回值用 `serial`/`bail`（R-10） |
+| T3 | 全局 vs agent 作用域选错 | 全局注册所有 agent 可见；同名直接抛错；变体应走 `agent.ctx` | `REPO/packages/core/tools/src/index.ts:61-63,273-276`；`REPO/packages/core/system-prompt/src/index.ts:474-477` | 公共→全局；变体→`agent.ctx`；restrict 只在作用域（R-7） |
+| T4 | 动态事件名 | 失去类型/`@mode`；进不了生成矩阵；无法审计 | `REPO/docs/architecture.md:75`；`REPO/docs/cordis-tutorial/04-events.md:80-82` | 事件名用字面量；可变部分进 payload（R-4） |
+| T5 | 在 effect 里做重活 | effect body 在加载/重挂时同步执行，阻塞 ACTIVE；重挂会重做 | `REPO/vendor/cordis/src/fiber.ts:443-446,528` | effect 只做注册/短同步准备；重活放 `Service.init`/job（G-8） |
+| T6 | 用 `emit` 做需要等待的事 | emit 同步、不 await、不收集返回值；0.2.3-alpha.3 起会隔离监听器错误：同步 throw 汇总为 `AggregateError`，返回的 promise rejection 只由该 listener 的 logger 记录；它仍不提供等待/返回值 | `REPO/vendor/cordis/src/events.ts`；`REPO/vendor/README.md` U4；`REPO/packages/llm/llm/src/index.ts:349-365` | 需要等待用 `parallel`；需要返回值用 `serial`/`bail`（R-10） |
 | T7 | 用 `parallel` 做纯观察 | 任一 listener reject 会向派发方抛 `AggregateError`，把观察失败升级成业务失败 | `REPO/vendor/cordis/src/events.ts` | 观察型广播用 emit（其错误已隔离）；全部完成才算完成才 parallel（R-10） |
-| T8 | 模块级 Map/`globalThis.__x` 当缓存 | 无 owner → 跨实例串味、卸载后存活、测试泄漏 | `REPO/docs/defensive-patterns/general.md:104-122`；`REPO/.agents/skills/cordis-styling-nitpicking/SKILL.md:25-29` | 挂服务实例/有失效/上限/disposer（G-7） |
+| T8 | 模块级 Map/`globalThis.__dshCache` 当缓存 | 无 owner → 跨实例串味、卸载后存活、测试泄漏 | `REPO/docs/defensive-patterns/general.md:110-119`；`REPO/.agents/skills/cordis-styling-nitpicking/SKILL.md:25-29` | 挂服务实例/有失效/上限/disposer（G-7） |
 | T9 | import 期副作用/顶层 await | 不可卸载、不可热重载、阻塞所有 importer | `REPO/docs/defensive-patterns/package-surface.md:227-233` | 一切从 apply/Service.init 开始（G-8/C-10 advisory） |
-| T10 | 以为"逆序注册"能保证清理顺序 | 异步 disposer 是并发的（`Promise.all`）；服务撤回与兄弟资源关闭有竞态 | `REPO/vendor/cordis/src/fiber.ts:720`；`REPO/docs/cordis-tutorial/02-lifecycle-and-effects.md:94` | 顺序敏感清理放同一 generator effect；provider 最后 yield provide（G-10/R-2） |
+| T10 | 以为"逆序注册"能保证清理顺序 | 异步 disposer 是并发的（`Promise.all`）；服务撤回与兄弟资源关闭有竞态 | `REPO/vendor/cordis/src/fiber.ts:734-742`；`REPO/docs/cordis-tutorial/02-lifecycle-and-effects.md:94` | 顺序敏感清理放同一 generator effect；provider 最后 yield provide（G-10/R-2） |
 | T11 | 把 PENDING 当"还没到时间" | PENDING 无日志、无错误、不占事件循环 | `REPO/docs/cordis-tutorial/06-composition-and-hmr.md:61-63` | 启动审计 PENDING 并打印缺失服务（G-9） |
 | T12 | 每次调用重建工具 schema/提示段 | 击穿 provider prefix cache，每步重付 system+tools | `REPO/packages/core/agent-loop/README.md:153-155` | 稳定声明；易变信息走 runtime context（G-2） |
-| T13 | 频繁变更的配置当普通字段 | 改一次配置 → fiber 重挂 → 依赖方级联重启 → 工具/prompt 抖动 | `REPO/docs/cordis-tutorial/05-config.md:70-95`；`REPO/vendor/cordis/src/fiber.ts:783-819` | 标 `.volatile()`，用 `.get()` 读（G-1） |
-| T14 | 为"启动顺序" inject 不真正依赖的服务 | epoch 含 `impl.uid`；该服务每次热替换都带着你一起重挂 | `REPO/vendor/cordis/src/fiber.ts:617-628` | 只为真正会调用的能力声明 inject（R-1） |
+| T13 | 频繁变更的配置当普通字段 | 改一次配置 → fiber 重挂 → 依赖方级联重启 → 工具/prompt 抖动 | `REPO/docs/cordis-tutorial/05-config.md:70-95`；`REPO/vendor/cordis/src/fiber.ts:805-837` | 标 `.volatile()`，用 `.get()` 读（G-1） |
+| T14 | 为"启动顺序" inject 不真正依赖的服务 | epoch 含 `impl.uid`；该服务每次热替换都带着你一起重挂 | `REPO/vendor/cordis/src/fiber.ts:639-648` | 只为真正会调用的能力声明 inject（R-1） |
 | T15 | 长期持有 `ctx.get()` 取到的值 | 服务被替换/撤回后手里是僵尸引用 | `REPO/vendor/cordis/src/reflect.ts:247-257` | 每次用时经 `ctx.<service>` 读，或持有服务本身并保持在 fiber 生命周期内（G-6） |
-| T16 | 用定时器轮询代替 `ctx.inject()`/事件 | 正确性依赖时序；轻载正常、重载静默失败 | `REPO/docs/defensive-patterns/general.md:19-23` | 用 `ctx.inject()` 或监听 `internal/service`（G-6） |
+| T16 | 用定时器轮询代替 `ctx.inject()`/事件 | 正确性依赖时序；轻载正常、重载静默失败 | `REPO/docs/defensive-patterns/general.md:26-33` | 用 `ctx.inject()` 或监听 `internal/service`（G-6） |
 
 ---
 
@@ -706,8 +706,8 @@ outcome: null             # 废止 | 继续有效 | 升为 DS-R
 |---|---|---|---|
 | 1 | `REPO/docs/cordis-tutorial/05-config.md:70-95` | volatile 语义/`.get()`/固定路径 | 已核验 |
 | 2 | `REPO/packages/boot/app-boot/src/config-schema/projector.ts:124-134` | volatile containment | 已核验 |
-| 3 | `REPO/packages/core/agent-loop/src/index.ts:296` | `.default().volatile()` 模范 | 已核验 |
-| 4 | `REPO/vendor/cordis/src/fiber.ts:783-819` | update/veto | 已核验 |
+| 3 | `REPO/packages/core/agent-loop/src/index.ts:176` | `.default().volatile()` 模范 | 已核验 |
+| 4 | `REPO/vendor/cordis/src/fiber.ts:805-837` | update/veto | 已核验 |
 | 5 | `REPO/packages/core/agent-loop/README.md:153-155` | KV cache 前缀 | 已核验 |
 | 6 | `REPO/docs/tool-catalog.md:8` | schema 不可静态知 | 已核验 |
 | 7 | `REPO/packages/core/system-prompt/src/index.ts:78-90,177-189,589-609` | runtime context/refreshContext | 已核验 |
@@ -726,26 +726,26 @@ outcome: null             # 废止 | 继续有效 | 升为 DS-R
 | 20 | `REPO/packages/core/agent-loop/src/constants.ts:6` | maxParallel 默认 10 | 已核验 |
 | 21 | `REPO/vendor/cordis/src/registry.ts:300-302` | ctx.inject | 已核验 |
 | 22 | `REPO/vendor/cordis/src/reflect.ts:247-257` | get(strict) | 已核验 |
-| 23 | `REPO/docs/defensive-patterns/general.md:19-23,104-122,151-160,200-212` | timing/owner/性能证据/容错 | 已核验 |
+| 23 | `REPO/docs/defensive-patterns/general.md:26-33,104-122,151-160,200-212` | timing/owner/性能证据/容错 | 已核验 |
 | 24 | `REPO/docs/subsystems/attachment.md:176` | singleflight/owner | 已核验 |
 | 25 | `REPO/packages/llm/llm/src/index.ts:951,960-1018` | prepareCall/同代能力 | 已核验 |
 | 26 | `REPO/packages/boot/hmr/README.md:49,113` | HMR 替换失败语义 | 已核验 |
-| 27 | `REPO/vendor/cordis/src/fiber.ts:768-774` | restart | 已核验 |
+| 27 | `REPO/vendor/cordis/src/fiber.ts:790-795` | restart | 已核验 |
 | 28 | `REPO/docs/cordis-tutorial/06-composition-and-hmr.md:23-59,61-63,65-83` | HMR/PENDING 诊断 | 已核验 |
-| 29 | `REPO/vendor/cordis/src/fiber.ts:574-578` | getEffects | 已核验 |
-| 30 | `REPO/packages/boot/app-boot/src/index.ts:1074` | PENDING 缺失服务审计 | 已核验 |
+| 29 | `REPO/vendor/cordis/src/fiber.ts:596-598` | getEffects | 已核验 |
+| 30 | `REPO/packages/boot/app-boot/src/index.ts:1223` | PENDING 缺失服务审计 | 已核验 |
 | 31 | `REPO/vendor/cordis/src/registry.ts:269-292` | registry 遍历 | 已核验 |
 | 32 | `REPO/vendor/cordis/src/events.ts:165-167,334-371` | internal/dispatch/内置事件 | 已核验 |
 | 33 | `REPO/vendor/cordis/src/reflect.ts:311-325` | provide disposer 等 dependents | 已核验 |
 | 34 | `REPO/.agents/skills/cordis-styling-nitpicking/SKILL.md:25-29,45-55` | 模块级单例/provider 清理 | 已核验 |
-| 35 | `REPO/vendor/cordis/src/fiber.ts:720` | 异步 disposer 并发 | 已核验 |
+| 35 | `REPO/vendor/cordis/src/fiber.ts:734-742` | 异步 disposer 并发 | 已核验 |
 | 36 | `REPO/docs/architecture.md:75` | 事件矩阵 | 已核验 |
 | 37 | `REPO/docs/cordis-primer.md:31-35` | waterfall 语义 | 已核验 |
 | 38 | `REPO/packages/core/tools/src/index.ts:69,162-171` | 重名/restrict | 已核验 |
-| 39 | `REPO/packages/core/system-prompt/src/index.ts:415-422` | section 重名 | 已核验 |
+| 39 | `REPO/packages/core/system-prompt/src/index.ts:474-477` | section 重名 | 已核验 |
 | 40 | `REPO/vendor/cordis/src/fiber.ts:528,617-628` | effect 同步执行/epoch 含 uid | 已核验 |
-| 41 | `REPO/vendor/cordis/src/events.ts:191-196,203-206` | parallel/emit 失败语义 | 已核验 |
-| 42 | `REPO/packages/llm/llm/src/index.ts:367-391` | per-listener 容错 | 已核验 |
+| 41 | `REPO/vendor/cordis/src/events.ts:224-232,242-256` | parallel/emit 失败语义 | 已核验 |
+| 42 | `REPO/packages/llm/llm/src/index.ts:349-365` | per-listener 容错 | 已核验 |
 
 ---
 

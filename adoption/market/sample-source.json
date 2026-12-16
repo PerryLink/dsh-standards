@@ -10,8 +10,8 @@
     "status": "static",
     "claimLevel": "reference",
     "scope": {
-      "dsh": ">=0.2.2-alpha.2 <0.3.0",
-      "cordis": "4.0.6-alpha.1",
+      "dsh": "^0.3.0-rc.3",
+      "cordis": "4.2.1",
       "platform": "linux-x64"
     },
     "validity": {
@@ -27,6 +27,6 @@
     "disclaimer": "非官方 · 非认证 · 非安全审计 · 非背书 · 无担保",
     "verifyUrl": "https://example.invalid/verify/label",
     "issuer": "dsh-standards",
-    "recordHash": "sha256:97f040b2111c364aacb43066b2f58471c9ca507c26ee90749ff6d1af0b37402f"
+    "recordHash": "sha256:f1d85531af2005e748aa478ab537ca180feaee42a8504b36832f4d10c9e78814"
   }
 ]

@@ -101,7 +101,7 @@ DS-R 是条款集合（`package` 10 条 / `listing` 12 条），不是分数。�
 
 **已知反例**：
 - 消费方直接 `ctx.tools.xxx` 而不 `inject`：在依赖就绪的冒烟环境里 100% 通过；换一个组合就 PENDING 或 TypeError（`REPO/docs/cordis-tutorial/03-services.md:72`；`20/B` X-1）。
-- 反过来，为了"启动顺序" inject 一个并不真正依赖的服务：该服务每次热替换都会带着插件一起重挂（`REPO/vendor/cordis/src/fiber.ts:617-628`；`20/F` T14）。
+- 反过来，为了"启动顺序" inject 一个并不真正依赖的服务：该服务每次热替换都会带着插件一起重挂（`REPO/vendor/cordis/src/fiber.ts:639-648`；`20/F` T14）。
 
 **证据锚点**：
 - `REPO/vendor/cordis/src/registry.ts:37-60`：`@Inject` 装饰器；`:71-88` `Inject.resolve` 归一化；`:330` 构造 Fiber 时解析 `plugin.inject`。
@@ -150,15 +150,15 @@ export function apply(ctx: Context) {
 | NA | 插件不获取任何外部资源 |
 
 **已知反例**：
-- `fiber.ts:720` 对多个异步 disposer 做 `Promise.all`：逆序只是**启动顺序**，异步清理是并发的；"我先注册资源、后注册服务"不保证"服务先撤、资源后关"（`REPO/vendor/cordis/src/fiber.ts:720`；`REPO/docs/cordis-tutorial/02-lifecycle-and-effects.md:94`；`20/F` F2.4/T10）。
+- `fiber.ts:734-742` 对多个异步 disposer 做 `Promise.all`：逆序只是**启动顺序**，异步清理是并发的；"我先注册资源、后注册服务"不保证"服务先撤、资源后关"（`REPO/vendor/cordis/src/fiber.ts:734-742`；`REPO/docs/cordis-tutorial/02-lifecycle-and-effects.md:94`；`20/F` F2.4/T10）。
 - provider 把 `ctx.provide` 与资源放在不同 effect：provider 的 store 条目先被删，consumer 的 cleanup 还在跑，调用到已死服务（`REPO/vendor/cordis/src/reflect.ts:311-325`；`20/F` F2.5）。
 
 **证据锚点**：
 - `REPO/vendor/cordis/src/fiber.ts:421-567`：effect 接受函数/Promise/生成器；`:433-448` 逆序同步释放。
-- `REPO/vendor/cordis/src/fiber.ts:720`：卸载时 `Promise.all` 并发。
+- `REPO/vendor/cordis/src/fiber.ts:734-742`：卸载时 `Promise.all` 并发。
 - `REPO/vendor/cordis/src/reflect.ts:311-325`：provide disposer 等 dependents。
 - `REPO/docs/cordis-tutorial/02-lifecycle-and-effects.md:9-27,84-94`：timer effect 与并发告警。
-- `REPO/packages/llm/llm/src/index.ts:408-417`：generator effect 注册 adapter 的模范。
+- `REPO/packages/llm/llm/src/index.ts:383-399`：generator effect 注册 adapter 的模范。
 
 **正面示例**：
 
@@ -210,7 +210,7 @@ export function apply(ctx: Context) {
 - `REPO/vendor/cordis/src/fiber.ts:19-66`：`ValidationError` 聚合 issues。
 - `REPO/vendor/cordis/src/fiber.ts:693-701`：启动/配置异常置 `FAILED`，不冒泡。
 - `REPO/docs/cordis-tutorial/05-config.md:34-36,51,53-68`：schema/默认值/大声失败。
-- `REPO/packages/core/agent-loop/src/index.ts:296`：`.default(...).volatile()` 的模范。
+- `REPO/packages/core/agent-loop/src/index.ts:176`：`.default(...).volatile()` 的模范。
 
 **正面示例**：
 
@@ -261,9 +261,9 @@ export function apply(ctx: Context, config: ReturnType<typeof Config>) {
 
 **证据锚点**：
 - `REPO/packages/core/tools/src/events.ts:1-58`：完整的 `Events` 声明合并与 `@mode` 标注范本。
-- `REPO/vendor/cordis/src/events.ts:334-371`：内置事件清单与 `@mode`。
+- `REPO/vendor/cordis/src/events.ts:388-427`：内置事件清单与 `@mode`。
 - `REPO/docs/cordis-primer.md:19-27`：dispatch mode 是事件公开契约的一部分。
-- `REPO/docs/cordis-tutorial/04-events.md:12-21,44,138`：声明合并/命名/waterfall 纪律。
+- `REPO/docs/cordis-tutorial/04-events.md:12-21,80-82,138`：声明合并/命名/waterfall 纪律。
 - `REPO/docs/architecture.md:75`：生成事件矩阵的命令说明（`pnpm gen-doc-graphs --print=event-producer-consumer`）；0.3.0 标签中已无 `docs/event-producer-consumer.md`。
 
 **正面示例**：
@@ -311,11 +311,11 @@ ctx.emit('greet/done', name)
 | NA | 插件没有 waterfall 监听器 |
 
 **已知反例**：
-- 一个只做日志的 waterfall 监听器 `return` 而不 `next()`：整条链的默认行为被静默吞掉，插件"加载成功、事件也触发了"，极难定位（`REPO/docs/cordis-tutorial/04-events.md:138`；`REPO/vendor/cordis/src/events.ts:246-261`）。
+- 一个只做日志的 waterfall 监听器 `return` 而不 `next()`：整条链的默认行为被静默吞掉，插件"加载成功、事件也触发了"，极难定位（`REPO/docs/cordis-tutorial/04-events.md:138`；`REPO/vendor/cordis/src/events.ts:299-315`）。
 - 改写决策对象时直接 `return { messages }`，丢掉 `startsRequestSeries` 等字段（`20/F` F4.3）。
 
 **证据锚点**：
-- `REPO/vendor/cordis/src/events.ts:246-261`：waterfall 组合；`:253-256` 只防重复 `next()`，不防"提前 return 不调 next"。
+- `REPO/vendor/cordis/src/events.ts:299-315`：waterfall 组合；`:253-256` 只防重复 `next()`，不防"提前 return 不调 next"。
 - `REPO/docs/cordis-tutorial/04-events.md:138`：观察型监听器必须 `next()`。
 - `REPO/docs/cordis-primer.md:31-35`：waterfall 语义与"拥有决策才短路"。
 - `REPO/packages/compaction/compaction/src/index.ts:88-104`：拥有决策时才短路的范式。
@@ -403,13 +403,13 @@ import type {} from '@deepseek-ai/dsh-tools'   // 只为声明合并
 | NA | 插件不做 per-agent 注册 |
 
 **已知反例**：
-- 为了"某个 agent 不一样"而在全局做条件注册：所有 agent 都看到，同名注册直接抛错（`REPO/packages/core/tools/src/index.ts:69`；`REPO/packages/core/system-prompt/src/index.ts:415-422`）。
-- `restrict` 在全局 ctx 调用：错误信息明确 "a context-global restriction would mask every agent — deny the tool for the intended agent instead"（`REPO/packages/core/tools/src/index.ts:162-171`）。
+- 为了"某个 agent 不一样"而在全局做条件注册：所有 agent 都看到，同名注册直接抛错（`REPO/packages/core/tools/src/index.ts:69`；`REPO/packages/core/system-prompt/src/index.ts:474-477`）。
+- `restrict` 在全局 ctx 调用：错误信息明确 "a context-global restriction would mask every agent — deny the tool for the intended agent instead"（`REPO/packages/core/tools/src/index.ts:273-295`）。
 - per-agent 注册只挂 `agent.ctx.effect()`，插件卸载时 `agent.ctx` 不会自动 dispose 这些注册（`practices.md:19`）。
 
 **证据锚点**：
 - `REPO/packages/core/tools/src/index.ts:62-71`：重名错误与 `agent.ctx` 提示；`:162-171` `restrict` 的作用域约束。
-- `REPO/packages/core/system-prompt/src/index.ts:415-422`：section/variable 的同名错误。
+- `REPO/packages/core/system-prompt/src/index.ts:474-477`：section/variable 的同名错误。
 - `REPO/packages/core/scope/README.md:27`：`agent.ctx` 注册只对该 agent 可见。
 - `REPO/packages/core/agent/README.md:174`：`agent.ctx` 可遮蔽全局。
 - `REPO/packages/preset/agent-preset/skills/dsh-doc/references/practices.md:19`：双持有 disposer。（rc3 重取：旧路径 `cordis-plugin-development/references/practices.md` 已删；新路径内容与行号一致）
@@ -452,13 +452,13 @@ ctx.on('agent/created', (agent) => {
 | NA | 插件没有长耗时操作 |
 
 **已知反例**：
-- 用轮询/定时器等待，取消后循环继续跑：轻载正常，重载/批处理下静默失败（`REPO/docs/defensive-patterns/general.md:19-23`；`20/F` T16）。
+- 用轮询/定时器等待，取消后循环继续跑：轻载正常，重载/批处理下静默失败（`REPO/docs/defensive-patterns/general.md:26-33`；`20/F` T16）。
 - 只在入口检查一次 signal，`await` 之后不再复检：取消后仍写文件/发请求（X-10）。
 
 **证据锚点**：
 - `REPO/packages/core/tools/src/events.ts:10-13,32-36`：async gate 必须观察 `exec.signal`；wrapper 只能改 signal，registry 会 re-fuse 原 signal。
 - `REPO/packages/core/tools/src/batch.ts:50-88`：abort 时 stops starts / drains / commits。
-- `REPO/packages/core/tools/src/index.ts:264-297`：`resolve()` 中多处 `throwIfAborted()`。
+- `REPO/packages/core/tools/src/pipeline.ts:386-396`：dispatch 前与 body 后的 cancellation 复检（`isAborted(signal)`）；`REPO/packages/core/tools/src/batch.ts:131,199,216` 另在调度期间复检 signal。
 - `REPO/packages/core/agent-loop/src/index.ts:112-149`：`raceAbort`/`raceAbortCall` 与 `releaseAbandoned`。
 
 **正面示例**：
@@ -530,10 +530,10 @@ export function apply(ctx: Context) {
 
 | 子项 | 检查 | 结果 |
 |---|---|---|
-| R-10.1 | 通知型事件用 `ctx.events.dispatch('emit', args)` + per-listener try/catch | 用裸 `ctx.emit` 派发多 listener → WARN |
-| R-10.2 | 异步 listener 的返回 Promise 有 `.catch`/`then(undefined, ...)` | 未处理 → FAIL（unhandled rejection） |
+| R-10.1 | 通知型事件用 `ctx.events.dispatch('emit', args)` + per-listener try/catch，或显式捕获 `ctx.emit` 的 `AggregateError` | 裸 `ctx.emit` 且未处理失败 → WARN |
+| R-10.2 | 显式派发时异步 listener 的返回 Promise 有 `.catch`/`then(undefined, ...)`；Cordis 4.2 的 `ctx.emit` 自身为每个 listener 记录异步 rejection | 未处理 → FAIL（unhandled rejection） |
 | R-10.3 | 失败落到 `ctx.logger.warn/error` | 静默吞 → WARN |
-| R-10.4 | 行为断言：注册两个 listener，一个 throw，另一个仍被调用 | 失败 → FAIL |
+| R-10.4 | 行为断言：注册两个 listener，一个 throw，另一个仍被调用；若用 `ctx.emit`，同时断言派发方收到 `AggregateError` | 失败 → FAIL |
 
 **三值期望**：
 
@@ -544,15 +544,21 @@ export function apply(ctx: Context) {
 | FAIL | 显式循环无 try/catch；async rejection 未处理；一个 throw 饿死其余 |
 | NA | 插件不派发通知型事件 |
 
+> **0.3.0-rc.3 / Cordis 4.2.1（DSH vendor U4）**：`ctx.emit()` 会运行
+> 每个 listener，把同步 throw 汇总为 `AggregateError` 在全部 listener 跑完后抛出，
+> 异步 rejection 由该 listener 的 logger 记录，派发期间被移除的 listener 会被跳过。
+> 这与 stock `cordis@4.0.0-rc.12` 不同；旧的“一个 throw 直接中断后续
+> listener”反例只属于更早内核。`ctx.emit` 不再让后续 listener 被饿死，但通知
+> 失败仍可能以 `AggregateError` 升级为业务失败，因此需要不失败的调用方仍应显式派发。
+
 **已知反例**：
-- `ctx.emit` 的实现是 `for (const callback of callbacks) Reflect.apply(...)`：一个同步 throw 直接中断循环，后续 listener 收不到（`REPO/vendor/cordis/src/events.ts:203-206`）。`llm` 的注释写的是 "Array.map"，实际实现是 `for-of`，但结论相同：必须逐 callback 容错（`REPO/packages/llm/llm/src/index.ts:367-391`）。
-- `parallel` 用 `Promise.allSettled`，但会把所有 rejection 聚合成 `AggregateError` 抛给派发方（`REPO/vendor/cordis/src/events.ts:191-196`）；纯观察型广播不该用它（T7）。
+- 通知型方法直接调用 `ctx.emit` 而不处理 `AggregateError`：所有 listener 都会运行，但 observer 的同步失败仍会抛给业务调用方（`REPO/vendor/cordis/src/events.ts:242-256`）。`llm` 因此显式枚举 `ctx.events.dispatch('emit', ...)` 并逐 listener try/catch（`REPO/packages/llm/llm/src/index.ts:349-365`）。
+- `parallel` 用 `Promise.allSettled`，但会把所有 rejection 聚合成 `AggregateError` 抛给派发方（`REPO/vendor/cordis/src/events.ts:224-232`）；纯观察型广播不该用它（T7）。
 
 **证据锚点**：
-- `REPO/vendor/cordis/src/events.ts:191-196,203-206`：parallel/emit 的失败语义。
-- `REPO/packages/llm/llm/src/index.ts:367-391`：逐 listener try/catch + async rejection 处理。
-- `REPO/packages/core/agent-loop/src/index.ts:396-405`：同构的 per-callback 容错。
-- `REPO/docs/defensive-patterns/general.md:200-212`：dispatcher 的容错规则。
+- `REPO/vendor/cordis/src/events.ts:224-232,242-256`：parallel/emit 的失败语义。
+- `REPO/packages/llm/llm/src/index.ts:349-365`：逐 listener try/catch + async rejection 处理。
+- `REPO/docs/defensive-patterns/general.md:231-242`：自定义 dispatcher 的容错规则。
 
 **正面示例**：
 
@@ -759,41 +765,41 @@ for (const listener of ctx.events.dispatch('emit', ['greet/changed', value])) {
 | 2 | `REPO/vendor/cordis/src/reflect.ts:152,172-176` | 无 inject 的错误语义（X-1） | 已核验 |
 | 3 | `REPO/docs/cordis-tutorial/03-services.md:52-72` | PENDING 与 inject | 已核验 |
 | 4 | `REPO/vendor/cordis/src/fiber.ts:421-567` | effect 契约 | 已核验 |
-| 5 | `REPO/vendor/cordis/src/fiber.ts:720` | 异步 disposer 并发 | 已核验 |
+| 5 | `REPO/vendor/cordis/src/fiber.ts:734-742` | 异步 disposer 并发 | 已核验 |
 | 6 | `REPO/docs/cordis-tutorial/02-lifecycle-and-effects.md:9-27,84-94` | timer effect/清理顺序 | 已核验 |
-| 7 | `REPO/packages/llm/llm/src/index.ts:408-417` | generator effect 注册 adapter | 已核验 |
+| 7 | `REPO/packages/llm/llm/src/index.ts:383-399` | generator effect 注册 adapter | 已核验 |
 | 8 | `REPO/vendor/cordis/src/reflect.ts:311-325` | provide disposer 等 dependents | 已核验 |
 | 9 | `REPO/vendor/cordis/src/fiber.ts:80-92` | resolveConfig/异步校验（自由函数） | 已核验（0.3.0-rc.3 重取） |
 | 10 | `REPO/vendor/cordis/src/fiber.ts:19-66` | ValidationError | 已核验（0.3.0-rc.3 重取） |
 | 11 | `REPO/vendor/cordis/src/fiber.ts:693-701` | 启动异常置 FAILED | 已核验 |
 | 12 | `REPO/docs/cordis-tutorial/05-config.md:34-36,51,53-68` | Config/默认值/大声失败 | 已核验 |
-| 13 | `REPO/packages/core/agent-loop/src/index.ts:296` | `.default().volatile()` | 已核验 |
+| 13 | `REPO/packages/core/agent-loop/src/index.ts:176` | `.default().volatile()` | 已核验 |
 | 14 | `REPO/packages/core/tools/src/events.ts:1-58` | Events 声明合并 + @mode | 已核验 |
-| 15 | `REPO/vendor/cordis/src/events.ts:334-371` | 内置事件 + @mode | 已核验 |
+| 15 | `REPO/vendor/cordis/src/events.ts:388-427` | 内置事件 + @mode | 已核验 |
 | 16 | `REPO/docs/cordis-primer.md:19-27` | dispatch mode 是契约 | 已核验 |
-| 17 | `REPO/docs/cordis-tutorial/04-events.md:12-21,44,138` | 事件声明/命名/waterfall | 已核验 |
+| 17 | `REPO/docs/cordis-tutorial/04-events.md:12-21,80-82,138` | 事件声明/命名/waterfall | 已核验 |
 | 18 | `REPO/docs/architecture.md:75` | 生成事件矩阵的命令 | 已核验（0.3.0-rc.3 重取） |
-| 19 | `REPO/vendor/cordis/src/events.ts:246-261` | waterfall/next 语义 | 已核验 |
+| 19 | `REPO/vendor/cordis/src/events.ts:299-315` | waterfall/next 语义 | 已核验 |
 | 20 | `REPO/packages/compaction/compaction/src/index.ts:88-104` | 拥有决策才短路 | 已核验 |
 | 21 | `REPO/docs/user/develop/practice/index.md:50-56` | Provider/Consumer 不互依赖 | 已核验 |
 | 22 | `REPO/docs/defensive-patterns/package-surface.md:7-43` | 包边界/导出形态 | 已核验 |
 | 23 | `REPO/docs/cordis-tutorial/07-into-the-harness.md:96` | 插件互不知道对方 | 已核验 |
 | 24 | `REPO/docs/capability-seams.md:733,741,743` | 定义/实现/消费方 | 已核验 |
-| 25 | `REPO/packages/core/tools/src/index.ts:62-71,162-171` | 重名/restrict 作用域 | 已核验 |
-| 26 | `REPO/packages/core/system-prompt/src/index.ts:415-422` | section/variable 重名 | 已核验 |
+| 25 | `REPO/packages/core/tools/src/index.ts:62-71,273-295` | 重名/restrict 作用域 | 已核验 |
+| 26 | `REPO/packages/core/system-prompt/src/index.ts:474-477` | section/variable 重名 | 已核验 |
 | 27 | `REPO/packages/core/scope/README.md:27` | agent.ctx 可见性 | 已核验 |
 | 28 | `REPO/packages/core/agent/README.md:174` | agent.ctx 遮蔽 | 已核验 |
 | 29 | `REPO/packages/preset/agent-preset/skills/dsh-doc/references/practices.md:19` | 双持有 disposer | 已核验（rc3 重取路径，行号不变） |
 | 30 | `REPO/packages/core/tools/src/events.ts:10-13,32-36` | signal 契约 | 已核验 |
 | 31 | `REPO/packages/core/tools/src/batch.ts:50-88` | abort 批处理 | 已核验 |
-| 32 | `REPO/packages/core/tools/src/index.ts:264-297` | `throwIfAborted` 复检 | 已核验 |
+| 32 | `REPO/packages/core/tools/src/pipeline.ts:386-396` | `isAborted` 复检 | 已核验 |
 | 33 | `REPO/packages/core/agent-loop/src/index.ts:112-149` | raceAbort | 已核验 |
 | 34 | `REPO/vendor/cordis/src/logger.ts:29-38,83,194` | Message/Logger/LoggerService | 已核验 |
 | 35 | `REPO/packages/acp/acp/src/index.ts:100,129` | ctx.logger 模范 | 已核验 |
-| 36 | `REPO/vendor/cordis/src/events.ts:191-196,203-206` | parallel/emit 失败语义 | 已核验 |
-| 37 | `REPO/packages/llm/llm/src/index.ts:367-391` | per-listener 容错 | 已核验 |
-| 38 | `REPO/packages/core/agent-loop/src/index.ts:396-405` | per-callback 容错 | 已核验 |
-| 39 | `REPO/docs/defensive-patterns/general.md:200-212` | dispatcher 容错 | 已核验 |
+| 36 | `REPO/vendor/cordis/src/events.ts:224-232,242-256` | parallel/emit 失败语义 | 已核验 |
+| 37 | `REPO/packages/llm/llm/src/index.ts:349-365` | per-listener 容错 | 已核验 |
+| 38 | `REPO/docs/defensive-patterns/general.md:231-242` | per-callback 容错 | 已核验 |
+| 39 | `REPO/docs/defensive-patterns/general.md:231-242` | dispatcher 容错 | 已核验 |
 | 40 | `REPO/packages/util/plugin-market-index/src/types.ts:67-96` | 无 status/upstream 字段 | 已核验（缺失） |
 | 41 | `REPO/packages/util/plugin-market-index/src/index.ts:292` | 未定义成员被 drop | 已核验 |
 | 42 | `10-输入/生态调研报告.md:36-59,264` | 生态实例/数字 | 输入（未重抓） |

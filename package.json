@@ -49,6 +49,7 @@
     "verify:repo-anchors": "node 40-checker/scripts/repo-anchor-check.mjs",
     "update:releases": "node 40-checker/scripts/update-releases.mjs",
     "watch:releases": "node 40-checker/scripts/release-watch.mjs",
+    "watch:services": "node 40-checker/scripts/service-watch.mjs",
     "test:compatum-reference": "node --test spec/compatum-reference.test.mjs"
   },
   "engines": {

@@ -55,6 +55,7 @@ The anchor is recorded in every report, not in `spec/levels.json` (the checker r
 - **`dsh-standards compat <dir>`** lists the released hosts admitted by the `engines.dsh`/DSH peer range, keeping package-declared evidence separate from admission. `<0.3.0` admits `0.3.0-rc.*`; only a 0.2 support band needs `<0.3.0-0`. Source data: `spec/releases.json` (27 0.2/0.3 versions with tags, commits, Cordis and Node).
 - **`dsh-standards compat --target-host <v>` / `profile` / `preset` / `skill`**: `target-host` evaluates one specific target (it may be outside the releases table); `profile` statically checks a profile/bundle manifest and patch shape (`profile-conformance/1`; host composition remains `not-run`); `preset` checks `@deepseek-ai/dsh-agent-preset` `config.id`/`plugins` (`preset-shape/1`); `skill` checks top-level skill frontmatter/name/invocation (`skill-shape/1`). See `docs/artifacts.md`.
 - **`dsh-standards readiness <dir>`** combines the `spec/upgrade-queue.json` host queue, range admission, package-declared evidence and the migration scan into `upgrade-readiness/1`; it distinguishes `admitted-unverified` / `admitted-with-evidence` / `not-admitted`. It is still not a runtime conclusion.
+- **`dsh-standards mcp <bundle>` / `tool <plugin>`**: `mcp` checks `@deepseek-ai/dsh-mcp-client` `serverName`/`transport`/`command`/`url`, duplicates and inline credentials; `tool` checks visible fields and capability declarations for `ctx.tools.register`/`defineTool`/`ctx.commands.register`. Both are static shapes; they do not connect to an MCP server or execute tools.
 - **`dsh-standards migrate <dir>`** scans for removed/deprecated APIs and package names using first-seen tags (advisory, not a substitute for `check`); the corpus is `spec/deprecations.json`.
 - **DSH-CRAFT ships with 1.8.0**: the `dsh-craft` bin and 37 CR checks (v0.1 draft). The manifest-level `dsh.client` G4 shape check now enforces 0.3.0 object semantics (platform/inject/external/immediately, self-external, React 19 peer).
 - **Guide directory names are not landing versions**: for example the CUA bundle retirement guide lives under `v0.3.0-rc.1/` while the first tag is `0.3.0-rc.2`. The three guides added in 0.3.0-rc.3 are filed under `v0.3.0-rc.2/`. Verify first-seen tags in source. Service classification is in `spec/capability-watchlist.json`; first-seen changes are in `docs/what-changed-0.3.0-rc.3.md`.
@@ -145,6 +146,10 @@ dsh-standards migrate ./my-plugin
 dsh-standards profile ~/.dsh/profiles/demo --target-host 0.3.0-rc.3
 dsh-standards preset ./my-bundle
 dsh-standards skill ./my-package/skills
+
+# MCP config-bundle / tool-and-command registration shape (static; no connect/execute)
+dsh-standards mcp ./my-mcp-bundle
+dsh-standards tool ./my-plugin
 
 # DSH-CRAFT static engineering-craft checks (v0.1 draft; separate orthogonal track)
 npx -p dsh-standards dsh-craft <repo-dir>

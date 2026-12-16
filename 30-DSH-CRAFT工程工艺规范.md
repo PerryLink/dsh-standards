@@ -65,7 +65,7 @@
 | | CR-17 | git 纪律：一事一提交、英文、无混杂 diff（静态不可证，advisory） | P2 |
 | UI | CR-18 | 用 container query / 面板宽度，不用 viewport media query；fold 不 crush；390px 无横向滚动 | P1 |
 | | CR-19 | 全屏 overlay portal 到 document.body；containment 副作用有记录/测试 | P1 |
-| | CR-20 | client bundle 纯净：react/react-dom/primitive 保持 external；禁止非白名单值导入；`dsh.client` 为对象（platform/inject/external/immediately）；识别 React 18 遗留 API | P0 |
+| | CR-20 | client bundle 纯净：react/react-dom/primitive 保持 external；禁止非白名单值导入；`dsh.client` 为对象（platform/inject/external/immediately）；识别 React 19 移除项（ReactDOM.render/findDOMNode/unmountComponentAtNode/react-dom test-utils/字符串 ref/legacy context/函数组件 defaultProps·propTypes） | P0 |
 | | CR-21 | 能力走 optional seam：服务缺失时降级不抛错；每页最多挂载一次 | P1 |
 | | CR-22 | UI 文案来自统一字典（en+zh）或 DSH client locale seam，JSX 无硬编码 | P1 |
 | | CR-23 | 视觉证据：390px + 桌面、两种语言截图（docs/assets 或 PR 附件） | P2 |

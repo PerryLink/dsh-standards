@@ -197,7 +197,7 @@ if (isUI) {
   const portals = (clientSrc.match(/createPortal\s*\(/g) || []).length;
   if (portals === 0) na('CR-19', 'overlay portals', 'P1', 'no portal usage found'); else if (/createPortal\([^,]+,\s*document\.body/.test(clientSrc)) pass('CR-19', 'overlay portals', 'P1', portals + ' portal(s), body target'); else warn('CR-19', 'overlay portals', 'P1', portals + ' portal(s); target not document.body');
   const craftPkg = readJson(join(target, 'package.json'));
-  const reactRemoved = (clientSrc.match(/ReactDOM\.render\s*\(|findDOMNode\s*\(|unmountComponentAtNode\s*\(|react-dom\/test-utils|\.defaultProps\b|\bpropTypes\b/g) || []).length;
+  const reactRemoved = (clientSrc.match(/ReactDOM\.render\s*\(|findDOMNode\s*\(|unmountComponentAtNode\s*\(|react-dom\/test-utils|\.defaultProps\b|\bpropTypes\b|\bref\s*=\s*["'][A-Za-z_$]|\b(?:contextTypes|childContextTypes|getChildContext)\b/g) || []).length;
   let clientShapeProblem = '';
   if (craftPkg?.dsh?.client !== undefined) {
     const c = craftPkg.dsh.client;

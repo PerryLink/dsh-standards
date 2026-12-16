@@ -47,7 +47,7 @@ C3 is **flow-only**: without `--host-evidence` it is `not-applicable` and does n
 {
   "status": "pass|fail|blocked|not-run|not-applicable",
   "command": "dsh plugin --profile test add <pkg>",
-  "host": "dsh 0.2.2-alpha.2 / cordis 4.0.6-alpha.1",
+  "host": "dsh 0.3.0-rc.3 / cordis 4.2.1",
   "evidence": "https://example.invalid/host-install/1",
   "generatedAt": "2026-11-02"
 }

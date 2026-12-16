@@ -3,9 +3,11 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { spawnSync } from 'node:child_process'
+import { DEFAULT_RUNTIME_VERSION } from '../src/manifest.mjs'
 const STD = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..', '..')
 const frame = JSON.parse(fs.readFileSync(path.join(STD, '40-checker/samples/frame.json'), 'utf8'))
-const out = path.join(STD, 'results/sample60-ci')
+const targetVersion = process.env.DSH_SAMPLE_VERSION || DEFAULT_RUNTIME_VERSION
+const out = path.join(STD, 'results', `sample60-ci-${targetVersion}`)
 fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(out, { recursive: true })
 const rows = []
 for (const repo of frame.sample) {

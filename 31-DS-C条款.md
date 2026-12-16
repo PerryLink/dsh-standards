@@ -42,6 +42,10 @@ DS-C 基线级只回答一个问题：**这个插件能装、能跑、不破坏�
 
 `dsh.kind` 缺失时按以下顺序推断，并在报告中写 `kindInferred: true`：有 `dsh.bundle.patch` → `bundle`（可同时带 `dsh.client`，按 bundle 评打包/声明面）；否则有 `dsh.client` → `client`；否则有可装载入口 → `plugin`；否则 `unknown`。**推断结果不得覆盖作者显式声明；推断与声明冲突时以声明为准并记 WARN。**
 
+> **双面客户端包**：同时有 Host 入口和 `dsh.client`、但没有 `dsh.bundle.patch` 的包会被推断为 `client`；报告不得因此偷偷跑 Host L1–L3。作者要接受 Host 检查时显式声明 `dsh.kind: plugin`，或使用 `--treat-as-plugin` 并接受相应的 L1 证据要求。
+
+> **标准扩展边界**：`dsh.kind` 是 DS-C 的标注扩展，宿主 `DshManifest` 只定义 `manifestVersion`/`bundle`/`profile`/`client`，不读取也不校验 `kind`。`preset`/`skill`/`theme`/`mcp-config` 在本标准里表示“输出 NA 的工件形态”，不是宿主可安装的 manifest kind；不要把它写成 0.3.0 宿主字段。
+
 ### 1.3 两种评估上下文
 
 同一条款在不同上下文下的可判性不同，报告必须写明 `mode`：
@@ -322,9 +326,9 @@ DS-C 的符合性绑定五元锚，缺一不可：
 - 构造反例：入口 `import` 一个未声明的 peer，抛出 `ERR_MODULE_NOT_FOUND`；C-4.1 直接 FAIL。
 
 **证据锚点**：
-- `REPO/vendor/cordis/src/fiber.ts:147-154`：`FiberState` 六个状态；**const enum**，跨包 transpile-only 下取值有失效风险，检查器必须做运行时自检。
+- `REPO/vendor/cordis/src/fiber.ts:177-184`：`FiberState` 六个状态；**const enum**，跨包 transpile-only 下取值有失效风险，检查器必须做运行时自检。
 - `REPO/vendor/cordis/src/fiber.ts:603-646`：`_checkImpl` / `_refresh` / `_setEpoch`；`:693-701` 启动异常只 `logger.error` 并置 `FAILED`，不冒泡。
-- `REPO/vendor/cordis/src/fiber.ts:754-760`：`await()` 会重抛 `_error`。
+- `REPO/vendor/cordis/src/fiber.ts:776-781`：`await()` 会重抛 `_error`。
 - `REPO/vendor/cordis/src/registry.ts:316-336`：`ctx.plugin()` 建 Fiber 并返回 thenable。
 
 **正面示例**：
@@ -423,14 +427,14 @@ export function apply(ctx: Context) {
 | NA | 没有任何注册（纯函数插件） |
 
 **已知反例**：
-- 裸 `setInterval` 不在任何 fiber 的 `_disposables` 里；`_unload()` 只 await 已登记的 disposer，Cordis 根本不知道它存在（`REPO/vendor/cordis/src/fiber.ts:720`；`20/B` X-2）。
-- 直接 `ctx.events._hooks[name].push(...)` 绕过 `ctx.on` 的 effect 包装，卸载后监听器仍在（`REPO/vendor/cordis/src/events.ts:263-270` 才是正确注册路径）。
+- 裸 `setInterval` 不在任何 fiber 的 `_disposables` 里；`_unload()` 只 await 已登记的 disposer，Cordis 根本不知道它存在（`REPO/vendor/cordis/src/fiber.ts:734-742`；`20/B` X-2）。
+- 直接 `ctx.events._hooks[name].push(...)` 绕过 `ctx.on` 的 effect 包装，卸载后监听器仍在（`REPO/vendor/cordis/src/events.ts:352-365` 才是正确注册路径）。
 
 **证据锚点**：
 - `REPO/vendor/cordis/src/fiber.ts:421-567`：`effect()` 接受函数/Promise/生成器，非法形状抛 `TypeError('Invalid effect')`。
-- `REPO/vendor/cordis/src/fiber.ts:574-578`：`getEffects()` 只返回已登记 effect 的元数据。
-- `REPO/vendor/cordis/src/fiber.ts:720`：`_unload()` 对 `_disposables.clear()` 做 `Promise.all`，未登记的资源不在其中。
-- `REPO/vendor/cordis/src/events.ts:263-270`：`ctx.on` 的注册本身包在 `ctx.fiber.effect` 里。
+- `REPO/vendor/cordis/src/fiber.ts:596-598`：`getEffects()` 只返回已登记 effect 的元数据。
+- `REPO/vendor/cordis/src/fiber.ts:734-742`：`_unload()` 对 `_disposables.clear()` 做 `Promise.all`，未登记的资源不在其中。
+- `REPO/vendor/cordis/src/events.ts:352-365`：`ctx.on` 的注册本身包在 `ctx.fiber.effect` 里。
 - `REPO/vendor/cordis/src/reflect.ts:291-327`：`ctx.provide` 本身是 effect。
 
 **正面示例**：
@@ -474,13 +478,13 @@ export function apply(ctx: Context) {
 | NA | C-4 未到 ACTIVE（blocked；不得 PASS） |
 
 **已知反例**：
-- 已登记 effect 的 disposer 抛错：`_unload` 逐个 catch 并 `logger.error`，**不会**让 `getEffects()` 归零失败（因为 `_disposables.clear()` 已清空）——但资源可能没释放；C-7.1 的 PASS 不代表清理成功，必须同时看 disposer 错误日志（`fiber.ts:720-730`）。
+- 已登记 effect 的 disposer 抛错：`_unload` 逐个 catch 并 `logger.error`，**不会**让 `getEffects()` 归零失败（因为 `_disposables.clear()` 已清空）——但资源可能没释放；C-7.1 的 PASS 不代表清理成功，必须同时看 disposer 错误日志（`fiber.ts:734-744`）。
 - 裸 `setInterval` 泄漏在 `getEffects()` 里不留痕（X-2）。
 - 服务 `provide` 的 disposer 会等 dependents 释放后再删 store（`reflect.ts:311-325`）；如果依赖方卡住，C-7.2 会超时，这是真实信号，不是噪声。
 
 **证据锚点**：
-- `REPO/vendor/cordis/src/fiber.ts:712-746`：`_unload()`；`:720` 逆序清空并 `Promise.all`；`:716-718` 等 dependents 释放。
-- `REPO/vendor/cordis/src/fiber.ts:574-578`：`getEffects()`。
+- `REPO/vendor/cordis/src/fiber.ts:734-742`：`_unload()`；`:735-739` 等 dependents 释放；`:742` 逆序清空并 `Promise.all`。
+- `REPO/vendor/cordis/src/fiber.ts:596-598`：`getEffects()`。
 - `REPO/vendor/cordis/src/reflect.ts:311-325`：provide disposer 删 store、notify、等 dependents。
 - `REPO/vendor/cordis/src/registry.ts:212-214`：`registry.size`。
 
@@ -529,14 +533,14 @@ assert.equal(ctx.registry.size, before.registrySize)
 | NA | C-4 未到 ACTIVE |
 
 **已知反例**：
-- 模块级 `Map` / `globalThis.__cache` 跨重挂累积（`REPO/docs/defensive-patterns/general.md:104-122`；`20/F` T8）。
+- 模块级 `Map` / `globalThis.__dshCache` 跨重挂累积（`REPO/docs/defensive-patterns/general.md:110-119`；`20/F` T8）。
 - `update()` 走 `internal/update` waterfall，监听者可以 veto 重启（`fiber.ts:805-812`）；X-12 明确"只比 registry.size 会把'没重挂'看成'幂等'"。C-8.2 必须断言 revision/epoch 推进，不能只看 size。
 - 同进程冷重装不会重置 ESM 模块缓存；真正的"跨进程干净"是 L3-4，不在 MVP。
 
 **证据锚点**：
-- `REPO/vendor/cordis/src/fiber.ts:768-774`：`restart()` 递增 `_revision` → `_refresh` → `await()`。
-- `REPO/vendor/cordis/src/fiber.ts:783-819`：`update()` 与 veto；`:805-812` "a listener may veto the restart"。
-- `REPO/vendor/cordis/src/fiber.ts:754-760`：`await()` 重抛启动错误。
+- `REPO/vendor/cordis/src/fiber.ts:790-795`：`restart()` 递增 `_revision` → `_refresh` → `await()`。
+- `REPO/vendor/cordis/src/fiber.ts:805-837`：`update()` 与 veto；`:805-812` "a listener may veto the restart"。
+- `REPO/vendor/cordis/src/fiber.ts:776-781`：`await()` 重抛启动错误。
 - `REPO/vendor/cordis/src/registry.ts:258-267`：`delete()` 移除 runtime 并 dispose fiber。
 - `REPO/docs/cordis-tutorial/06-composition-and-hmr.md:23-59`：HMR 的卸载→重装语义。
 
@@ -582,13 +586,13 @@ assert.deepEqual(normalize(snapshot(ctx)), normalize(s1))
 
 **已知反例**：
 - 假 `provide` 声明（C-5 构造反例）。
-- 为了"启动顺序" inject 一个并不真正依赖的服务：该服务每次热替换都会带着插件一起重挂（`REPO/vendor/cordis/src/fiber.ts:617-628`；`20/F` T14）。
+- 为了"启动顺序" inject 一个并不真正依赖的服务：该服务每次热替换都会带着插件一起重挂（`REPO/vendor/cordis/src/fiber.ts:639-648`；`20/F` T14）。
 - 只声明 `inject` 却从不读该服务：运行没问题，但依赖变化会无谓重启；C-9.3 记 WARN。
 
 **证据锚点**：
 - `REPO/vendor/cordis/src/registry.ts:100-111`：`Plugin.Base` 的 `provide`/`inject` 字段。
 - `REPO/vendor/cordis/src/reflect.ts:291-327`：provide 的真实注册与注销。
-- `REPO/vendor/cordis/src/fiber.ts:617-628`：`_refresh()` 的 epoch 含 `impl.uid`，依赖替换会驱动重挂。
+- `REPO/vendor/cordis/src/fiber.ts:639-648`：`_refresh()` 的 epoch 含 `impl.uid`，依赖替换会驱动重挂。
 - `REPO/vendor/cordis/src/registry.ts:71-88`：`Inject.resolve` 的数组/对象/原型归一化。
 
 **正面示例**：
@@ -645,8 +649,8 @@ export const provide = ['greet']      // 并在 apply 里 ctx.provide('greet', .
 - `40-checker/vendor/acorn.mjs`：vendored acorn 8.19.0（MIT，见 `40-checker/vendor/LICENSE`）。
 - `40-checker/src/declarations.mjs`：最小递归 walker、module-scope 过滤、本地 import 闭包解析与 C-10.3 coverage note。
 - `REPO/docs/defensive-patterns/package-surface.md:227-233`："Package modules do not await at module scope… a module-scope wait makes every importer's evaluation wait."
-- `REPO/scripts/verify-no-top-level-await.ts:29`：机械 gate 的实现；`REPO/scripts/run-gates.ts:423` 注册为 `no-top-level-await`。
-- `REPO/docs/defensive-patterns/general.md:104-122`：模块级共享状态的 owner 规则。
+- `REPO/scripts/verify-no-top-level-await.ts:29`：机械 gate 的实现；`REPO/scripts/run-gates.ts:464` 注册为 `no-top-level-await`。
+- `REPO/docs/defensive-patterns/general.md:110-119`：模块级共享状态的 owner 规则。
 
 **正面示例**：
 
@@ -767,12 +771,12 @@ export function apply(ctx: Context) {
 
 **已知反例**：
 - `credentials-local` 的文件名常量是 `.credentials.yaml`（`REPO/packages/credentials/credentials-local/src/index.ts:61`），写入用 `0o600`/`0o700`（`:687,703`）；直接读这个文件就是绕过 `ctx.credentials`。
-- `listRecords()` 是 API 一等方法（`REPO/packages/credentials/credentials/src/index.ts:234`）；它能列出全部 record，调用方没有额外鉴权（`20/C` B3）。
+- `listRecords()` 是 API 一等方法（`REPO/packages/credentials/credentials/src/index.ts:268`）；它能列出全部 record，调用方没有额外鉴权（`20/C` B3）。
 - 全局 shell provider 的替换会改变所有随后 bash/pwsh 调用的执行器（`20/C` A6/A7）；这是"换一个 provider 改变整个产品"的根级 seam。
 
 **证据锚点**：
 - `REPO/packages/credentials/credentials-local/src/index.ts:2-6`：文件头声明 backing file 路径；`:61` `CREDENTIALS_FILENAME`；`:687,703` 权限模式。
-- `REPO/packages/credentials/credentials/src/index.ts:234`：`listRecords()` 抽象方法。
+- `REPO/packages/credentials/credentials/src/index.ts:268`：`listRecords()` 抽象方法。
 - `REPO/packages/boot/plugin-manager/src/tools.ts:109`：安装的 Host code 在 workspace sandbox 之外。
 - `REPO/packages/fs/fs-sandbox/src/index.ts:10-16`："NOT a kernel boundary"。
 
@@ -1316,34 +1320,34 @@ E 路的 MVP 13 项（L0-1/2/3 + L1-1/3/4/5 + L2-1/2/4 + L3-1/3/5）只覆盖 C-
 | 8 | `REPO/packages/boot/plugin-manager/src/install-spec.ts:70-93` | `parseInstallSpec` | 已核验 |
 | 9 | `REPO/packages/boot/plugin-manager/src/build-approval.ts:63-83` | `blockedBuildNames`/`pendingBuilds` | 已核验 |
 | 10 | `REPO/apps/cli/src/plugin.ts:92-98` | args 原样转 pnpm | 已核验 |
-| 11 | `REPO/vendor/cordis/src/fiber.ts:147-154` | FiberState 六态；const enum | 已核验 |
+| 11 | `REPO/vendor/cordis/src/fiber.ts:177-184` | FiberState 六态；const enum | 已核验 |
 | 12 | `REPO/vendor/cordis/src/fiber.ts:421-567` | effect 契约/逆序释放 | 已核验 |
-| 13 | `REPO/vendor/cordis/src/fiber.ts:574-578` | `getEffects()` | 已核验 |
+| 13 | `REPO/vendor/cordis/src/fiber.ts:596-598` | `getEffects()` | 已核验 |
 | 14 | `REPO/vendor/cordis/src/fiber.ts:603-646` | `_checkImpl`/`_refresh`/`_setEpoch` | 已核验 |
 | 15 | `REPO/vendor/cordis/src/fiber.ts:693-701` | 启动异常置 FAILED，不冒泡 | 已核验 |
 | 16 | `REPO/vendor/cordis/src/fiber.ts:712-746` | `_unload`/并发 disposer | 已核验 |
-| 17 | `REPO/vendor/cordis/src/fiber.ts:754-774` | `await()`/`restart()` | 已核验 |
-| 18 | `REPO/vendor/cordis/src/fiber.ts:783-819` | `update()`/veto | 已核验 |
+| 17 | `REPO/vendor/cordis/src/fiber.ts:776-795` | `await()`/`restart()` | 已核验 |
+| 18 | `REPO/vendor/cordis/src/fiber.ts:805-837` | `update()`/veto | 已核验 |
 | 19 | `REPO/vendor/cordis/src/reflect.ts:152,163-180` | 无 inject 的错误语义 | 已核验 |
 | 20 | `REPO/vendor/cordis/src/reflect.ts:291-327` | `provide()`/disposer | 已核验 |
 | 21 | `REPO/vendor/cordis/src/registry.ts:100-111` | `Plugin.Base` 的 provide/inject | 已核验 |
 | 22 | `REPO/vendor/cordis/src/registry.ts:316-336` | `ctx.plugin()`/Inject.resolve | 已核验 |
 | 23 | `REPO/vendor/cordis/src/registry.ts:258-267` | `delete()` | 已核验 |
-| 24 | `REPO/vendor/cordis/src/events.ts:203-206,246-261,263-270` | emit/waterfall/on 的 effect | 已核验 |
+| 24 | `REPO/vendor/cordis/src/events.ts:242-256,299-315,352-365` | emit/waterfall/on 的 effect | 已核验 |
 | 25 | `REPO/vendor/cordis/src/service.ts:42-57` | Service 构造器注册 | 已核验 |
 | 26 | `REPO/vendor/cordis/src/context.ts:121-125` | `isolate` | 已核验 |
 | 27 | `REPO/packages/core/tools/src/index.ts:61-63,273-276` | 重名/作用域限制错误 | 已核验 |
 | 28 | `REPO/packages/core/tools/src/events.ts:10-13,32-36` | signal 契约 | 已核验 |
 | 29 | `REPO/packages/core/tools/src/batch.ts:50-88` | `executeToolBatch` | 已核验 |
-| 30 | `REPO/packages/llm/llm/src/index.ts:367-391,408-417` | per-listener 容错/adapter effect | 已核验 |
-| 31 | `REPO/packages/core/system-prompt/src/index.ts:589-609` | `refreshContext` 复用 assembly | 已核验 |
-| 32 | `REPO/packages/boot/app-boot/src/index.ts:1074` | PENDING 缺失服务审计 | 已核验 |
+| 30 | `REPO/packages/llm/llm/src/index.ts:349-365,383-399` | per-listener 容错/adapter effect | 已核验 |
+| 31 | `REPO/packages/core/system-prompt/src/index.ts:664` | `refreshContext` 复用 assembly | 已核验 |
+| 32 | `REPO/packages/boot/app-boot/src/index.ts:1223` | PENDING 缺失服务审计 | 已核验 |
 | 33 | `REPO/packages/boot/hmr/README.md:49,113` | 替换失败停旧插件 | 已核验 |
 | 34 | `REPO/packages/boot/app-boot/README.md:138` | group 的 isolate realm | 已核验 |
 | 35 | `REPO/packages/bundle/web-app/presets/standard.patch.yml:50,71,88` | 三个 group 隔离域 | 已核验 |
 | 36 | `REPO/packages/preset/agent-preset-registry/src/mount.ts:213` | preset 服务泄漏硬失败 | 已核验 |
 | 37 | `REPO/packages/credentials/credentials-local/src/index.ts:61,687,703` | backing file/权限 | 已核验 |
-| 38 | `REPO/packages/credentials/credentials/src/index.ts:234` | `listRecords()` | 已核验 |
+| 38 | `REPO/packages/credentials/credentials/src/index.ts:268` | `listRecords()` | 已核验 |
 | 39 | `REPO/packages/boot/plugin-manager/src/tools.ts:109,150` | sandbox 之外/installBundle | 已核验 |
 | 40 | `REPO/packages/boot/plugin-manager/src/index.ts:1048` | `installBundle` | 已核验 |
 | 41 | `REPO/packages/bundle/base/cordis.patch.yml:16-18` | plugin-manager/tools 默认 disabled | 已核验 |
@@ -1363,7 +1367,7 @@ E 路的 MVP 13 项（L0-1/2/3 + L1-1/3/4/5 + L2-1/2/4 + L3-1/3/5）只覆盖 C-
 | 55 | `REPO/packages/core/agent-loop/README.md:153-155` | KV cache 前缀 | 已核验 |
 | 56 | `REPO/docs/tool-catalog.md:8` | schema 不可静态知 | 已核验 |
 | 57 | `REPO/packages/boot/app-boot/src/config-schema/projector.ts:124-134` | volatile containment | 已核验 |
-| 58 | `REPO/packages/core/agent-loop/src/index.ts:292,296` | inject/volatile 模范 | 已核验 |
+| 58 | `REPO/packages/core/agent-loop/src/index.ts:176,182` | inject/volatile 模范 | 已核验 |
 | 59 | `10-输入/生态调研报告.md:36-59,91,171,264` | 生态实例/数字 | 输入（未重抓） |
 | 60 | `20/B` §X-1～X-12 | 12 项判不了 | 输入（研究结论） |
 
@@ -1449,17 +1453,17 @@ E 路的 MVP 13 项（L0-1/2/3 + L1-1/3/4/5 + L2-1/2/4 + L3-1/3/5）只覆盖 C-
 | X | 看似可判的点 | 为什么不能进 DS-C | 本标准怎么处理 |
 |---|---|---|---|
 | X-1 | 漏写 `inject` 能否靠冒烟发现 | 依赖就绪时 `ctx.foo` 正常返回；只有整条链都找不到才抛（`reflect.ts:172-176`） | 不进 C-4；C-9.3 只做静态 WARN，DS-R R-1 才要求 |
-| X-2 | 只看 `getEffects()` 判泄漏 | 未登记资源 Cordis 不知道（`fiber.ts:720`） | C-6/C-7 明写 `leakScope: registered-only`；句柄泄漏 advisory |
-| X-3 | 扫顶层语句判 import 期副作用 | 跨包传播、acorn 无法解析 TS/JSX；旧正则假阳性（`host.ts:27`） | C-10 全条 advisory，不 FAIL；本地相对 import 闭包展开，包/解析失败只记 not-run |
+| X-2 | 只看 `getEffects()` 判泄漏 | 未登记资源 Cordis 不知道（`fiber.ts:734-742`） | C-6/C-7 明写 `leakScope: registered-only`；句柄泄漏 advisory |
+| X-3 | 扫顶层语句判 import 期副作用 | 跨包传播、acorn 无法解析 TS/JSX；旧正则假阳性（`host.ts:26`） | C-10 全条 advisory，不 FAIL；本地相对 import 闭包展开，包/解析失败只记 not-run |
 | X-4 | "进程没崩"判配置大声失败 | 异常被 `_reload` catch，只置 FAILED（`fiber.ts:693-701`） | C-4/C-7 断言 `state === FAILED`，不断言"没崩" |
-| X-5 | 跑一次判 waterfall 是否调 next | 只覆盖走过的那条路径（`events.ts:253`） | R-5 静态 + 人工；不进 DS-C |
+| X-5 | 跑一次判 waterfall 是否调 next | 只覆盖走过的那条路径（`events.ts:309`） | R-5 静态 + 人工；不进 DS-C |
 | X-6 | `@mode` 与分发点交叉校验 | 只对字面量事件名有效；动态名不可判 | R-4 只判字面量；动态名 WARN |
 | X-7 | capability seam 三层角色 | 角色分类是 `gen-doc-graphs.ts` 的启发式（`capability-seams.md:762`） | R-6 只判"定义包是否静态依赖实现包"；角色人工 |
 | X-8 | 工具 schema 稳定性 | schema 不可静态知（`tool-catalog.md:9`）；只能 boot 后 diff | G-2 用 L4 快照，不进 DS-C |
 | X-9 | 插件 id 稳定性 | 包内没有 id；Loader 行 id 在组合层（`registry.ts:322`） | R-11/R-12 只在 listing 模式判；包内 NA |
 | X-10 | `AbortSignal` 是否贯穿到底 | 等价于路径覆盖；没有静态特征 | R-8 只判"接受并复检"结构 + L4 取消注入；不进 DS-C |
 | X-11 | 日志都走 `ctx.logger` | `no-console` 只证明没用 console，不证明该记的记了 | R-9 只判 no-console；覆盖率人工 |
-| X-12 | 重挂幂等只看 `registry.size` | `update()` 可被 veto，表现为"幂等"其实没重挂（`fiber.ts:783-819`） | C-8.2 必须断言 revision/epoch 推进 |
+| X-12 | 重挂幂等只看 `registry.size` | `update()` 可被 veto，表现为"幂等"其实没重挂（`fiber.ts:805-837`） | C-8.2 必须断言 revision/epoch 推进 |
 
 **元规则**：X-1～X-12 永远不能成为 DS-C 的 FAIL 条件；它们只能出现在 DS-R 的 WARN/人工评审、DS-G 的实践说明、或检查器的 advisory 区。
 

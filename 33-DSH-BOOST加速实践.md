@@ -36,6 +36,13 @@
 | LEV-7 并行/长活 | 独立调用并行有界；长活走 jobs；模型面有序；取消贯穿 | `T≈max(T_i)`；kill 后 100% 停止；step 阻塞 0 |
 | LEV-8 组合/证据卡 | bundle patch/preset 表达差异；每条实践附证据卡 | 新增层 1；单行启停不影响其他；`leaked 0`；证据卡可复跑 |
 
+> **0.3.0-rc.3 重跑要求**：上表的 LEV-4 “监听器故障隔离 1/1” 与 LEV-5 “两 realm 2/2”
+> 来自 0.2.1/0.2.2 时代的 `lev12458` 证据，不是 4.2.1 的结果。0.3.0-rc.3 的 DSH vendor U4
+> 让 `ctx.emit` 跑完所有 listener、把同步 throw 汇总为 `AggregateError`、异步 rejection 交
+> 给 listener logger，并在派发中跳过已移除 listener；`ctx.isolate` 也不再回退到注入
+> service。LEV-4 需要按这两个行为重写断言（含 AggregateError 汇总）；LEV-5 需要重跑两 realm
+> 隔离。旧 `40-checker/results/boost/lev12458.json` 保留为历史，不能当作 4.2.1 证据。
+
 **LEV-6 的边界**：合成 capture（§2.1）只说明 promptOrder 可复用；真实 provider 复测（§2.2）只说明缓存命中。两者都不能换算成费用节省，也不构成计价依据。
 
 ### 2.1 2026-11-01 实测（八组）

@@ -10,6 +10,8 @@
 //   dsh-standards skill [dir]   static skill frontmatter/path shape check
 //   dsh-standards preset [dir]  static agent-preset declaration check
 //   dsh-standards readiness [dir] upgrade queue × range × evidence view
+//   dsh-standards mcp [dir]     static MCP configuration-bundle check
+//   dsh-standards tool [dir]    static tool/command registration shape check
 //   dsh-standards <dir>         raw checker report (backwards compatible)
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
@@ -59,6 +61,16 @@ if (argv[0] === 'check') {
 } else if (argv[0] === 'readiness') {
   const { runReadiness } = await import('../40-checker/src/readiness.mjs')
   const code = await runReadiness(argv.slice(1))
+  process.exitCode = code
+  setTimeout(() => process.exit(code), 250)
+} else if (argv[0] === 'mcp') {
+  const { runMcp } = await import('../40-checker/src/mcp.mjs')
+  const code = await runMcp(argv.slice(1))
+  process.exitCode = code
+  setTimeout(() => process.exit(code), 250)
+} else if (argv[0] === 'tool') {
+  const { runTool } = await import('../40-checker/src/tool.mjs')
+  const code = await runTool(argv.slice(1))
   process.exitCode = code
   setTimeout(() => process.exit(code), 250)
 } else {

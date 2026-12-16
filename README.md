@@ -52,6 +52,7 @@ DSH 插件的采用深度分三层，每层一个问题、一套证据状态，*
 - **`dsh-standards compat <dir>`**：列出 `engines.dsh`/DSH peer 范围放行的已发行宿主，并把 package-declared evidence 与放行分开。`<0.3.0` 会放行 `0.3.0-rc.*`；只支持 0.2 线要写 `<0.3.0-0`。数据源是 `spec/releases.json`（27 个 0.2/0.3 版本，含首见 tag/commit/Cordis/Node）。
 - **`dsh-standards compat --target-host <v>` / `profile` / `preset` / `skill`**：`target-host` 把放行判断对准一个目标版本（可不在 releases 表内）；`profile` 做 profile/bundle 结构静态预检（`profile-conformance/1`，宿主组合仍是 `not-run`）；`preset` 检查 `@deepseek-ai/dsh-agent-preset` 的 `config.id`/`plugins`（`preset-shape/1`）；`skill` 检查顶层 skill 的 frontmatter/name/invocation（`skill-shape/1`）。见 `docs/artifacts.md`。
 - **`dsh-standards readiness <dir>`**：把 `spec/upgrade-queue.json` 的版本队列、范围放行、package-declared evidence 与迁移扫描合成 `upgrade-readiness/1`；区分 `admitted-unverified` / `admitted-with-evidence` / `not-admitted`。**仍然不是 runtime 结论**。
+- **`dsh-standards mcp <bundle>` / `tool <plugin>`**：`mcp` 检查 `@deepseek-ai/dsh-mcp-client` 的 `serverName`/`transport`/`command`/`url`、重复与内联凭据；`tool` 检查 `ctx.tools.register`/`defineTool`/`ctx.commands.register` 的可见字段与能力声明。两者都是静态形状，不连接 MCP、不执行工具。
 - **`dsh-standards migrate <dir>`**：按首见 tag 扫描已移除/弃用的 API 与包名（advisory，不替代 `check`）；语料在 `spec/deprecations.json`。
 - **DSH-CRAFT 随 1.8.0 发布**：`dsh-craft` bin、37 条 CR 检查（v0.1 draft）。manifest 里的 `dsh.client` 形状检查升级为 0.3.0 对象语义（platform/inject/external/immediately、self-external、React 19 peer）。
 - **指南目录名不是落地版本**：例如 CUA bundle 退役指南在 `v0.3.0-rc.1/`，首次落地是 `0.3.0-rc.2`；0.3.0-rc.3 的 3 条新指南都挂在 `v0.3.0-rc.2/`。首见版本以 tag 源码为准。0.3.0-rc.3 的服务级分类见 `spec/capability-watchlist.json`，首见变更见 `docs/what-changed-0.3.0-rc.3.md`。
@@ -170,6 +171,10 @@ dsh-standards migrate ./my-plugin
 dsh-standards profile ~/.dsh/profiles/demo --target-host 0.3.0-rc.3
 dsh-standards preset ./my-bundle
 dsh-standards skill ./my-package/skills
+
+# MCP 配置型 bundle / 工具与命令注册形状（静态，不连接/不执行）
+dsh-standards mcp ./my-mcp-bundle
+dsh-standards tool ./my-plugin
 ```
 
 `check` 是面向作者的安全入口：**默认 `--entry-claim static --no-exec`，不执行插件代码**；Markdown 报告顶部会写明「本次未执行插件代码」。要跑 L1–L3，必须显式给 `--runtime <cordis lib/index.js>`（bundle 用 `--host`）或 `--entry-claim runtime`，否则运行时项一律记 `not-run`，绝不写成 PASS。它也不会无条件执行 PATH 里的 `dsh`：anchor 依次取 `--host-version`、`$DSH_HOST_VERSION`，再次才是显式 `--allow-host-probe`；三者都没有时报告写「host 版本未知」，并标 `source=default, suspect=true`。

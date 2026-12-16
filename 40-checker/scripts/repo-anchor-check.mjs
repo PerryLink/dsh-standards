@@ -15,9 +15,11 @@
  *   - every referenced line number is within the file;
  *   - the referenced line is not blank (a blank line is almost never intended).
  *
- * What it does NOT prove: that the line still contains the *same* symbol named
- * around the anchor. That is a semantic re-take; the script prints the current
- * line text so a reviewer can eyeball it (and `--context` gives N lines).
+ * What it does NOT prove by default: that the line still contains the *same*
+ * symbol named around the anchor. `--semantic` adds an advisory check: it
+ * extracts identifier candidates from the anchor's document line and reports
+ * whether any appears in the target line(s). It is heuristic, not a parser, so
+ * a mismatch is a review prompt rather than a proven semantic drift.
  *
  * Exit codes: 0 all anchors resolve; 1 at least one drift; 2 usage/host error.
  *
@@ -25,6 +27,7 @@
  *   DSH_HOST=/path/to/deepseek-harness node 40-checker/scripts/repo-anchor-check.mjs
  *   node 40-checker/scripts/repo-anchor-check.mjs --host /path --commit 38a6a5c9 --json
  *   node 40-checker/scripts/repo-anchor-check.mjs --files 31-DS-C条款.md,60-权限与标注规范.md
+ *   node 40-checker/scripts/repo-anchor-check.mjs --semantic --strict-semantic
  */
 import { execFileSync } from 'node:child_process'
 import fs from 'node:fs'
@@ -44,6 +47,38 @@ const DEFAULT_FILES = [
 ]
 // REPO/path/to/file.ext:1  |  :10-12  |  :10,12  |  :10-12,20
 const REF = /REPO\/([A-Za-z0-9_.][A-Za-z0-9_./-]*):([0-9][0-9,\-]*)/g
+const REF_TEXT = /REPO\/[A-Za-z0-9_.][A-Za-z0-9_./-]*:[0-9][0-9,\-]*/g
+const STOP_WORDS = new Set([
+  'REPO', 'docs', 'doc', 'packages', 'package', 'vendor', 'src', 'lib', 'test', 'tests', 'file', 'files',
+  'line', 'lines', 'code', 'source', 'default', 'core', 'readme', 'index', 'when', 'this', 'that', 'with',
+  'from', 'true', 'false', 'null', 'undefined', 'return', 'await', 'async', 'const', 'export', 'import',
+  'class', 'function', 'host', 'context', 'service', 'plugin', 'system', 'preset', 'version', 'anchor',
+  'evidence', 'check', 'rule', 'based', 'only', 'the', 'and', 'for', 'into', 'over', 'also', 'does',
+  'not', 'README', 'current', 'target', 'runtime', 'static',
+])
+
+function expectedIdentifiers(docLine) {
+  const cleaned = docLine.replace(REF_TEXT, ' ')
+  const tokens = new Set()
+  const add = (text, codeOnly) => {
+    for (const token of text.match(/[A-Za-z_$][A-Za-z0-9_$]*(?:\.[A-Za-z_$][A-Za-z0-9_$]*)*/g) || []) {
+      if (token.length < 3 || STOP_WORDS.has(token)) continue
+      if (/\.(?:ts|tsx|js|mjs|cjs|json|md|yml|yaml)$/i.test(token)) continue
+      if (/^[A-Z_$][A-Z0-9_$]*$/.test(token) && token.length > 1) continue
+      if (codeOnly && !/[A-Z]/.test(token.slice(1)) && !/[._$]/.test(token)) continue
+      tokens.add(token)
+    }
+  }
+  const fenced = [...cleaned.matchAll(/`([^`]+)`/g)].map(match => match[1]).filter(value => !value.startsWith('REPO/'))
+  if (fenced.length > 0) {
+    add(fenced.join(' '), false)
+  } else {
+    // Table rows and prose often name a symbol without backticks; accept only
+    // code-looking identifiers there so ordinary English words are not prompts.
+    add(cleaned, true)
+  }
+  return [...tokens]
+}
 
 function parseArgs(argv) {
   const options = {
@@ -52,6 +87,8 @@ function parseArgs(argv) {
     files: DEFAULT_FILES,
     json: false,
     context: 0,
+    semantic: false,
+    strictSemantic: false,
   }
   for (let index = 0; index < argv.length; index += 1) {
     const arg = argv[index]
@@ -61,9 +98,11 @@ function parseArgs(argv) {
     else if (arg.startsWith('--commit=')) options.commit = arg.slice('--commit='.length)
     else if (arg === '--files') options.files = argv[++index].split(',').map(item => item.trim()).filter(Boolean)
     else if (arg === '--json') options.json = true
+    else if (arg === '--semantic') options.semantic = true
+    else if (arg === '--strict-semantic') { options.semantic = true; options.strictSemantic = true }
     else if (arg === '--context') options.context = Number(argv[++index])
     else if (arg === '--help' || arg === '-h') {
-      console.log('usage: repo-anchor-check.mjs --host <dsh-checkout> [--commit <sha>] [--files a.md,b.md] [--json] [--context N]')
+      console.log('usage: repo-anchor-check.mjs --host <dsh-checkout> [--commit <sha>] [--files a.md,b.md] [--json] [--context N] [--semantic] [--strict-semantic]')
       process.exit(0)
     } else {
       console.error(`unknown argument: ${arg}`)
@@ -109,7 +148,7 @@ function lineNumbers(spec) {
   return numbers
 }
 
-export function scanAnchors({ host, commit, files, root = ROOT }) {
+export function scanAnchors({ host, commit, files, root = ROOT, semantic = false }) {
   const cache = new Map()
   const docs = []
   for (const file of files) {
@@ -156,6 +195,23 @@ export function scanAnchors({ host, commit, files, root = ROOT }) {
           entry.current = numbers.map(number => ({ line: number, text: lines[number - 1].trim() }))
         }
       }
+      if (semantic) {
+        const expected = expectedIdentifiers(text.split('\n')[line - 1] || '')
+        if (content === null) {
+          entry.semantic = { expected, matched: [], status: 'not-checked' }
+        } else {
+          const lines = content.split('\n')
+          const first = Math.max(1, Math.min(...numbers) - 5)
+          const last = Math.min(lines.length, Math.max(...numbers) + 5)
+          const targetText = lines.slice(first - 1, last).join('\n')
+          const matched = expected.filter(token => targetText.includes(token))
+          entry.semantic = {
+            expected,
+            matched,
+            status: expected.length === 0 ? 'not-checked' : matched.length > 0 ? 'matched' : 'mismatch',
+          }
+        }
+      }
       anchors.push(entry)
     }
     docs.push({
@@ -169,7 +225,14 @@ export function scanAnchors({ host, commit, files, root = ROOT }) {
   const total = docs.reduce((sum, doc) => sum + doc.anchors, 0)
   const drifts = docs.reduce((sum, doc) => sum + doc.drifts.length, 0)
   const warnings = docs.reduce((sum, doc) => sum + (doc.warnings || []).length, 0)
-  return { commit, host, docs, total, drifts, warnings }
+  const semanticEntries = docs.flatMap(doc => (doc.entries || []).filter(entry => entry.semantic))
+  const semanticSummary = {
+    checked: semanticEntries.filter(entry => entry.semantic.status !== 'not-checked').length,
+    matched: semanticEntries.filter(entry => entry.semantic.status === 'matched').length,
+    mismatched: semanticEntries.filter(entry => entry.semantic.status === 'mismatch').length,
+    unchecked: semanticEntries.filter(entry => entry.semantic.status === 'not-checked').length,
+  }
+  return { commit, host, docs, total, drifts, warnings, semantic: semanticEntries.length > 0, semanticSummary }
 }
 
 function main() {
@@ -197,10 +260,20 @@ function main() {
       for (const warning of doc.warnings || []) {
         console.log(`     ~ line ${warning.docLine}: ${warning.target}:${warning.spec} → ${warning.warning}`)
       }
+      if (options.semantic) {
+        for (const entry of doc.entries || []) {
+          if (entry.semantic?.status === 'mismatch') {
+            console.log(`     ? line ${entry.docLine}: ${entry.target}:${entry.spec} → identifier candidates not found in target: ${entry.semantic.expected.join(', ')}`)
+          }
+        }
+      }
     }
     console.log(`total: ${report.total} anchors, ${report.drifts} drift, ${report.warnings} warning`)
+    if (options.semantic) {
+      console.log(`semantic: ${report.semanticSummary.matched} matched, ${report.semanticSummary.mismatched} mismatch, ${report.semanticSummary.unchecked} not-checked`)
+    }
   }
-  process.exit(report.drifts > 0 ? 1 : 0)
+  process.exit(report.drifts > 0 || (options.strictSemantic && report.semanticSummary.mismatched > 0) ? 1 : 0)
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main()
