@@ -49,14 +49,14 @@
 | 基础 | CR-01 | 每仓 AGENTS.md：≤200 行 / ≤12KB、只写稳定规则、命令真实可跑 | P1 |
 | | CR-02 | README 语言族齐全（最低 zh+en；market-facing 5 语；旗舰可 8 语），命名统一 dot-form | P1 |
 | | CR-03 | docs/ 只放 end-user 文档；social-preview 1280×640；README 图片用 raw URL | P2（旗舰 P1） |
-| | CR-04 | manifest 完整：安装字段（name/version/license/engines.dsh/files[]/bundle patch）P0；展示字段（author/repository/icon）P1；bundle patch 仅当仓内含 cordis.patch.yml | P0/P1 |
+| | CR-04 | manifest 完整：安装字段（name/version/license/engines.dsh/files[]/bundle patch）P0；展示字段（author/repository/icon）P1；bundle patch 仅当仓内含 cordis.patch.yml；icon 必须是包内相对路径、SVG/PNG/JPEG/WebP 且 ≤256 KiB、在 `files` 内 | P0/P1 |
 | | CR-05 | scripts 契约：build/typecheck/test/lint/check/coverage；check 是唯一聚合门禁 | P0 |
 | | CR-06 | CI 在 push+PR 跑同一个 check（权限最小化、并发控制） | P0 |
 | | CR-07 | 覆盖率被测量 + floor 文件 + 只升不降 ratchet（分档阈值） | P1 |
 | | CR-08 | 逻辑文件 ≤1000 行；生成数据/rules/fixtures/locale 豁免并声明 | P1 |
 | | CR-09 | 代码/注释/日志/提交用英文；DOM tier 或 package.json 声明 `dsh.standard.domainContent:true` 的仓可保留领域中文 | P1 |
 | | CR-10 | 临时文件只在 ./.tmp，已 gitignore，用后清理 | P2 |
-| | CR-11 | locale/en.json + zh.json 只含 meta.title/meta.description（可选 meta.detail 指向现有 README） | P0（缺失）/P1 |
+| | CR-11 | locale/en.json + zh.json 只含 meta.title/meta.description；可选 meta.detail 必须是包内子目录下的 `.md`/`.markdown` 文件（路径用 `/`、不逃逸、文件存在，顶层目录在 `files` 中） | P0（缺失）/P1 |
 | | CR-12 | 发布纪律：semver、CHANGELOG、tag=vX.Y.Z==package version、provenance、release notes | P1 |
 | | CR-13 | 兼容声明：engines.dsh 与 peer 一致；UI/INF/旗舰有兼容矩阵文档 | P1 |
 | 资源 | CR-14 | 所有注册/定时器/监听器有 disposer；缓存有界；长会话增长有上限 | P1 |

@@ -110,6 +110,22 @@ if (pkg.private !== true) {
 if (has('cordis.patch.yml') && (!dsh.bundle || !dsh.bundle.patch)) m.push('dsh.bundle.patch');
 for (const k of ['author', 'repository']) if (!pkg[k]) mP1.push(k);
 if (!pkg.icon && !(pkg.exports && pkg.exports['./icon']) && !exists(join(target, 'icon.svg')) && !exists(join(target, 'icon.png'))) mP1.push('icon');
+const iconProblems = [];
+const iconFiles = Array.isArray(pkg.files) ? pkg.files : [];
+const checkIcon = (value, label) => {
+  if (typeof value !== 'string' || value.trim() === '') { iconProblems.push(label + ' must be a non-empty string'); return; }
+  if (value.startsWith('/') || value.includes('\\') || /^[A-Za-z][A-Za-z0-9+.-]*:/.test(value) || value.split('/').includes('..')) { iconProblems.push(label + ' must be a package-relative path: ' + value); return; }
+  if (!/\.(?:svg|png|jpe?g|webp)$/i.test(value)) { iconProblems.push(label + ' must be SVG/PNG/JPEG/WebP: ' + value); return; }
+  const file = join(target, value);
+  if (!isFile(file)) { iconProblems.push(label + ' file is missing: ' + value); return; }
+  if (statSync(file).size > 256 * 1024) iconProblems.push(label + ' exceeds 256 KiB: ' + value);
+  if (iconFiles.length > 0 && !iconFiles.some((entry) => entry === value || String(entry).replace(/\/$/, '') === value.replace(/^\.\//, '').split('/')[0] || value.replace(/^\.\//, '').startsWith(String(entry).replace(/\/$/, '') + '/'))) {
+    iconProblems.push(label + ' file/top-level directory is not in package files: ' + value);
+  }
+};
+if (pkg.icon !== undefined) checkIcon(pkg.icon, 'icon');
+else if (pkg.exports && typeof pkg.exports['./icon'] === 'string') checkIcon(pkg.exports['./icon'], 'exports["./icon"]');
+if (iconProblems.length) mP1.push('icon: ' + iconProblems.join('; '));
 if (m.length) fail('CR-04', 'manifest completeness', 'P0', 'missing: ' + m.join(', '));
 else if (mP1.length) warn('CR-04', 'manifest completeness', 'P1', 'missing display fields: ' + mP1.join(', '));
 else pass('CR-04', 'manifest completeness', 'P0', 'ok');
@@ -159,6 +175,20 @@ const len = readJson(join(target, 'locale', 'en.json')); const lzh = readJson(jo
 const locBad = [];
 if (!len) locBad.push('locale/en.json missing'); else if (!len.meta || !len.meta.title || !len.meta.description) locBad.push('en meta.title/description');
 if (!lzh) locBad.push('locale/zh.json missing'); else if (!lzh.meta || !lzh.meta.title || !lzh.meta.description) locBad.push('zh meta.title/description');
+for (const [lang, locale] of [['en', len], ['zh', lzh]]) {
+  const detail = locale?.meta?.detail;
+  if (detail === undefined) continue;
+  if (typeof detail !== 'string' || detail.trim() === '') locBad.push(`${lang} meta.detail must be a non-empty path`);
+  else if (detail.startsWith('/') || detail.includes('\\') || detail.split('/').includes('..')) locBad.push(`${lang} meta.detail escapes the package: ${detail}`);
+  else if (!/\.(?:md|markdown)$/i.test(detail)) locBad.push(`${lang} meta.detail must end in .md or .markdown: ${detail}`);
+  else if (!detail.includes('/')) locBad.push(`${lang} meta.detail must be inside a package subdirectory, not at the root: ${detail}`);
+  else if (!exists(join(target, detail))) locBad.push(`${lang} meta.detail file is missing: ${detail}`);
+  else {
+    const top = detail.split('/')[0];
+    const files = Array.isArray(pkg.files) ? pkg.files : [];
+    if (files.length > 0 && !files.includes(top) && !files.includes(detail)) locBad.push(`${lang} meta.detail top-level directory is not in package files: ${top}`);
+  }
+}
 if (locBad.length) warn('CR-11', 'locale meta', 'P1', locBad.join('; ')); else pass('CR-11', 'locale meta', 'P1', 'ok');
 // CR-12 release
 const tags = sh('git', ['tag', '--sort=-v:refname'], target).split('\n').filter(Boolean);

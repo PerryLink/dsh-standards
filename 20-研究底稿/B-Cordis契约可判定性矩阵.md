@@ -5,6 +5,8 @@
 >
 > **rc3 备注（2026-11-14，仅标注，未重做矩阵）**：本矩阵的宿主取证是 **2026-10-30 / commit `ce7073d5…` / DSH `0.2.2-alpha.2`** 的历史快照；rc3（`38a6a5c9` / `0.2.2-rc.3` / vendored cordis `4.1.0`）**未逐条复跑**，行号按旧 commit 保留、允许 ±N 漂移。文中 `packages/preset/agent-preset/skills/cordis-plugin-development/references/practices.md` 在 rc3 已迁移到 `packages/preset/agent-preset/skills/dsh-doc/references/practices.md`，内容与行号不变（rc3 重取）。
 >
+> **0.3.0-rc.3 备注（2026-12-16，仅标注，未重做矩阵）**：当前读数 DSH `0.3.0-rc.3`（`181d6850`）/ vendored Cordis `4.2.1` / 上游 `4.0.0-rc.12` / Node `^24.22.3 || >=26.13.1`。本矩阵仍是 alpha.2 历史行号；`ctx.tools.schemas()`/`definitions()` 已移除，现行工具面用 `ctx.tools.getAll()`，不要把旧行号当当前源码证据。
+>
 > 分级口径（沿用本项目设想）：
 > - **GB 强制** = 基本可运行与基础安全（不做就坏、或会污染宿主）
 > - **GB/T 推荐** = 运行顺畅（不做也能跑，但热重载 / 组合 / 升级会疼）
