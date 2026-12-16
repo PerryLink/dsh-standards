@@ -87,3 +87,19 @@ test('invalid ranges are invalid, empty declarations are reported, and text keep
   assert.match(text, /admitted: 1/)
   assert.deepEqual(rangeBoundaryWarnings(declaredRanges({ engines: { dsh: '^0.3.0-rc.3' } })).map(item => item.code), ['narrow-rc-range'])
 })
+
+test('target host is evaluated separately from the current release and can be unreleased', () => {
+  const oldBand = { name: 'old', version: '1.0.0', engines: { dsh: '>=0.2.2-0 <0.3.0-0' } }
+  const closed = buildCompatMatrix(oldBand, { targetHost: '0.3.0-rc.3' })
+  assert.equal(closed.targetHost.version, '0.3.0-rc.3')
+  assert.equal(closed.targetHost.released, true)
+  assert.equal(closed.targetHost.admitted, false)
+  assert.equal(closed.current.admitted, false)
+  const rcBand = { name: 'rc', version: '1.0.0', engines: { dsh: '^0.3.0-rc.3' } }
+  const future = buildCompatMatrix(rcBand, { targetHost: '0.3.0' })
+  assert.equal(future.targetHost.version, '0.3.0')
+  assert.equal(future.targetHost.released, false)
+  assert.equal(future.targetHost.admitted, true)
+  assert.equal(future.targetHost.evidence, 'not-run')
+  assert.match(formatCompatText(future), /target host: 0\.3\.0 \(released=false; admitted=true; evidence=not-run\)/)
+})

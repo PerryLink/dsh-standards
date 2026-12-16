@@ -93,6 +93,21 @@ from `dsh.compatum.evidence` or `dshWorkshop.compatibility.dshVersions` is liste
 **admitted without evidence**, never PASS. `migrate` is advisory; a clean scan is not proof of
 API compatibility.
 
+The 0.3.0 artifact preflights are also static and never activate anything:
+
+```sh
+dsh-standards profile <profile-dir> --target-host 0.3.0-rc.3  # profile/bundle structure
+dsh-standards preset <bundle-dir>                            # agent-preset config.id/plugins
+dsh-standards skill <skills-dir>                             # top-level skill frontmatter
+dsh-standards compat <dir> --target-host 0.3.0               # one target, released or not
+```
+
+`profile` checks the profile manifest, bundle patch shape, row ownership, profile patch and
+exact-version exemptions, but reports host composition as `not-run`. `preset` checks the
+declaration shape; activation and child plugins are not-run. `skill` mirrors top-level provider
+discovery (nested `SKILL.md` is not discovered); the 8192-character preset pruner threshold is not
+a skill limit. See `docs/artifacts.md`.
+
 ## 3. Not verified here
 
 No 0.3.0-rc.3 runtime evidence is committed in this repository yet. The 18/60/20 sample runs were

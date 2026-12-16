@@ -6,6 +6,9 @@
 //   dsh-standards check [dir]   author-facing Markdown / --json / --html report
 //   dsh-standards compat [dir]  range × released-host × evidence matrix
 //   dsh-standards migrate [dir] advisory removals/deprecations scan
+//   dsh-standards profile [dir] static profile/bundle composition check
+//   dsh-standards skill [dir]   static skill frontmatter/path shape check
+//   dsh-standards preset [dir]  static agent-preset declaration check
 //   dsh-standards <dir>         raw checker report (backwards compatible)
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
@@ -35,6 +38,21 @@ if (argv[0] === 'check') {
 } else if (argv[0] === 'migrate') {
   const { runMigrate } = await import('../40-checker/src/migrate.mjs')
   const code = await runMigrate(argv.slice(1))
+  process.exitCode = code
+  setTimeout(() => process.exit(code), 250)
+} else if (argv[0] === 'profile') {
+  const { runProfile } = await import('../40-checker/src/profile.mjs')
+  const code = await runProfile(argv.slice(1))
+  process.exitCode = code
+  setTimeout(() => process.exit(code), 250)
+} else if (argv[0] === 'skill') {
+  const { runSkill } = await import('../40-checker/src/skill.mjs')
+  const code = await runSkill(argv.slice(1))
+  process.exitCode = code
+  setTimeout(() => process.exit(code), 250)
+} else if (argv[0] === 'preset') {
+  const { runPreset } = await import('../40-checker/src/preset.mjs')
+  const code = await runPreset(argv.slice(1))
   process.exitCode = code
   setTimeout(() => process.exit(code), 250)
 } else {

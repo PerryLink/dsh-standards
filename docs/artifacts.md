@@ -1,0 +1,88 @@
+# Profile, preset, and skill static checks (1.8.0)
+
+> **Scope notice**: these are author-facing *static* preflights for the artifact
+> shapes DSH actually consumes at 0.3.0-rc.3. None of them boots a host, loads a
+> plugin, activates a preset, or proves that a skill is useful. A clean result
+> is not a runtime pass, a certification, a ranking, or a security audit.
+
+## `dsh-standards profile <profile-dir>`
+
+A DSH profile is a directory under `$DSH_HOME/profiles/<name>`: `package.json`
+with `dsh.profile.bundles` (ordered installed bundle names), its own
+`cordis.patch.yml`, and an optional `compatibility.json` with exact
+`package@version` → exact DSH-version exemptions.
+
+`profile` writes `profile-conformance/1` and checks:
+
+- the profile manifest and the ordered bundle list (valid names, duplicates);
+- each bundle's `node_modules` package, `dsh.bundle.patch` existence/shape,
+  `platforms`/`listedByDefault` types, and target-host admission;
+- row names extracted from bundle patches and the bundle-dependency ownership
+  rule, plus duplicate row names across bundles;
+- the profile's own patch shape (empty/comments-only fails boot; `[]` disables);
+- exact-version entries in `compatibility.json`.
+
+It reports `P-8 host composition` as **not-run**: layer order, whole-config
+replacement, the runtime resolution graph, `skippedBundles`, and Plugin Manager
+effects require `dsh --profile <name> --dump-config` or a real host run. If a
+bundle is not installed, the conclusion is `structural-incomplete`, not a pass.
+The profile patch is never printed; only hashes and findings are recorded.
+
+```sh
+dsh-standards profile ~/.dsh/profiles/demo --target-host 0.3.0-rc.3
+```
+
+## `dsh-standards preset <bundle-dir>`
+
+Agent presets are ordinary `@deepseek-ai/dsh-agent-preset` rows in a bundle
+patch. `preset` writes `preset-shape/1` and checks the common declaration shape:
+
+- `config.id` is required and uses lowercase letters, digits and hyphens;
+- `config.plugins` is required and is a plugin-entry list (including `[]`);
+- duplicate `config.id` values are called out (the registry fails duplicate
+  declaration loading).
+
+The scanner does not evaluate YAML tags, child plugin configs, or whether the
+preset registry/Loader activates the declaration. Those remain not-run. A
+non-bundle directory is `unreadable`, not a pass. The scan is deliberately
+limited to the row shape; when it cannot find a config block it reports that
+as invalid rather than guessing.
+
+## `dsh-standards skill <skills-root>`
+
+`skill` writes `skill-shape/1` for a DSH skills directory (for example a
+package's `skills/` directory). It mirrors the local provider's top-level
+discovery:
+
+- directory bundles `<name>/SKILL.md` and flat files `<name>.md`; nested
+  `**/SKILL.md` is not discovered and is reported as a warning;
+- YAML frontmatter with required `name` and `description`;
+- kebab-case `name`;
+- strict invocation booleans (`disable-model-invocation`, `user-invocable`),
+  accepting YAML booleans and the documented `true/false`, `yes/no`, `on/off`,
+  `1/0` spellings;
+- rejection of the legacy `disableModelInvocation` / `modelInvocable` /
+  `userInvocable` keys;
+- duplicate names within one root and an entry name that differs from the
+  frontmatter name (the latter is a warning, not a host failure).
+
+The provider's actual discovery, model catalog, invocation, and prompt quality
+are not tested. The standard preset's 8192-character tool-result pruner
+threshold is **not** a skill-format limit.
+
+## `compat --target-host`
+
+`dsh-standards compat` already reports the current release and the released
+hosts admitted by the declared range. `--target-host <version>` adds the same
+admission/evidence view for one specific target, including a target that is
+not in `spec/releases.json` (marked `released=false`). Admission is a semver
+claim; evidence remains separate.
+
+## Boundaries
+
+- Static checks read only the target directory; they never modify it.
+- No check here imports a plugin or boots a profile. Host-side activation and
+  composition stay `not-run` until a real DSH run records them.
+- Unknown/invalid YAML shapes are not guessed. The profile/preset scanners are
+  deliberately conservative and may leave a complex valid patch unproven; use
+  a host run (`--dump-config`, Plugin Manager) for the authoritative result.

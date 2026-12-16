@@ -196,7 +196,7 @@ export function rangeBoundaryWarnings(declaration) {
  * Build the full matrix. `hostVersion` is optional prose context; it does not
  * change admission or evidence.
  */
-export function buildCompatMatrix(manifest, { releases: data = loadReleases(), hostVersion = null, fingerprint = null } = {}) {
+export function buildCompatMatrix(manifest, { releases: data = loadReleases(), hostVersion = null, targetHost: requestedTarget = null, fingerprint = null } = {}) {
   const declaration = declaredRanges(manifest)
   const evidence = evidenceByHost(manifest)
   const rows = data.releases.map(release => {
@@ -224,6 +224,10 @@ export function buildCompatMatrix(manifest, { releases: data = loadReleases(), h
   const withoutEvidence = admitted.filter(row => row.evidence.status === 'not-run')
   const current = data.current
   const currentRow = current ? rows.find(row => row.version === current.version) : null
+  const targetRow = requestedTarget ? rows.find(row => row.version === requestedTarget) : null
+  const targetEvidence = requestedTarget ? evidence.get(requestedTarget) : null
+  const targetRelease = requestedTarget ? data.releases.find(release => release.version === requestedTarget) : null
+  const targetAdmission = requestedTarget ? admittedBy(manifest, requestedTarget) : null
   return {
     schema: 'dsh-compat-matrix/1',
     generatedAt: data.asOf,
@@ -236,6 +240,16 @@ export function buildCompatMatrix(manifest, { releases: data = loadReleases(), h
     } : null,
     hostVersion: hostVersion ?? null,
     hostFingerprint: fingerprint,
+    targetHost: requestedTarget ? {
+      version: requestedTarget,
+      released: Boolean(targetRelease),
+      publishedAt: targetRelease?.publishedAt ?? null,
+      cordis: targetRelease?.cordis ?? null,
+      node: targetRelease?.node ?? null,
+      admitted: targetAdmission?.admitted ?? null,
+      evaluable: targetAdmission?.evaluable ?? null,
+      evidence: targetEvidence ? evidenceLevel(targetEvidence.levels) : 'not-run',
+    } : null,
     counts: {
       released: rows.length,
       admitted: admitted.length,
@@ -267,6 +281,7 @@ Options:
   --out <file>           write JSON to a file
   --format text|json     output format (default: text)
   --host-version <v>     record the currently considered host version (does not change admission)
+  --target-host <v>      evaluate admission for one target (may be unreleased; shown separately)
   --help                 show this help
 
 Exit codes: 0 matrix produced; 3 usage/unreadable input; 4 package.json missing.
@@ -287,6 +302,7 @@ export function formatCompatText(matrix) {
     lines.push(`current release: ${matrix.current.version}; admitted=${matrix.current.admitted === null ? 'not-evaluable' : matrix.current.admitted}; evidence=${matrix.current.evidence}`)
   }
   if (matrix.hostVersion) lines.push(`host version supplied: ${matrix.hostVersion}`)
+  if (matrix.targetHost) lines.push(`target host: ${matrix.targetHost.version} (released=${matrix.targetHost.released}; admitted=${matrix.targetHost.admitted === null ? 'not-evaluable' : matrix.targetHost.admitted}; evidence=${matrix.targetHost.evidence})`)
   if (matrix.hostFingerprint) {
     const f = matrix.hostFingerprint
     lines.push(`installed host fingerprint: dsh ${f.dshVersion ?? '?'} / cordis ${f.cordisVersion ?? '?'} / node ${f.nodeVersion} / ${f.platform}`)
@@ -316,7 +332,7 @@ export function formatCompatText(matrix) {
 }
 
 export async function runCompat(argv = []) {
-  const options = { target: '.', format: 'text', out: null, hostVersion: null }
+  const options = { target: '.', format: 'text', out: null, hostVersion: null, targetHost: null }
   for (let index = 0; index < argv.length; index += 1) {
     const arg = argv[index]
     if (arg === '--help' || arg === '-h') { process.stdout.write(usage()); return 0 }
@@ -327,6 +343,8 @@ export async function runCompat(argv = []) {
     if (arg.startsWith('--format=')) { options.format = arg.slice('--format='.length); continue }
     if (arg === '--host-version') { options.hostVersion = argv[++index]; continue }
     if (arg.startsWith('--host-version=')) { options.hostVersion = arg.slice('--host-version='.length); continue }
+    if (arg === '--target-host') { options.targetHost = argv[++index]; continue }
+    if (arg.startsWith('--target-host=')) { options.targetHost = arg.slice('--target-host='.length); continue }
     if (arg.startsWith('--')) { process.stderr.write(`compat: unknown option ${arg}\n`); return 3 }
     if (options.target !== '.') { process.stderr.write('compat: expected one package directory\n'); return 3 }
     options.target = arg
@@ -342,6 +360,7 @@ export async function runCompat(argv = []) {
   }
   const matrix = buildCompatMatrix(manifest, {
     hostVersion: options.hostVersion,
+    targetHost: options.targetHost,
     fingerprint: hostFingerprint(),
   })
   const text = options.format === 'json' ? JSON.stringify(matrix, null, 2) + '\n' : formatCompatText(matrix)
