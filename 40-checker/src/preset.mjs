@@ -89,9 +89,14 @@ export function extractPresets(text, file = '<patch>') {
       configEnd += 1
     }
     const configLines = lines.slice(configStart + 1, configEnd)
-    const idLine = configLines.find(line => /^\s*id:\s*/.test(line))
+    const idLine = configLines
+      .filter(line => /^\s*id:\s*/.test(line))
+      .sort((a, b) => indentOf(a) - indentOf(b))[0]
     if (idLine) entry.configId = scalar(idLine.replace(/^\s*id:\s*/, '').replace(/\s+#.*$/, ''))
-    const pluginsIndex = configLines.findIndex(line => /^\s*plugins:\s*/.test(line))
+    const pluginsIndex = configLines
+      .map((line, index) => ({ line, index }))
+      .filter(item => /^\s*plugins:\s*/.test(item.line))
+      .sort((a, b) => indentOf(a.line) - indentOf(b.line))[0]?.index ?? -1
     if (pluginsIndex !== -1) {
       const after = configLines[pluginsIndex].replace(/^\s*plugins:\s*/, '').replace(/\s+#.*$/, '').trim()
       if (after === '[]' || after.startsWith('[')) entry.plugins = true
