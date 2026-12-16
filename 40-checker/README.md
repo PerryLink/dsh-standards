@@ -200,7 +200,7 @@ node bin/dsh-plugin-verify.mjs ./my-plugin \
 
 1. **C-3 只在 listing 模式可判**；package 模式是 NA，仅附供应链 advisory 证据。
 2. **L1–L3 已覆盖 13/14 个真实包**：4 个 npm bundle + 9/10 GitHub 源码样本 C-4/C-7 PASS；仅 `dsh-vision-router` 构建后仍缺 `lib/session-affinity.js` FAIL。host farm 用 `scripts/host-farm.mjs` 搭建，仍是临时目录。
-3. **C-8.2 的 revision/epoch 在 Cordis 4.0.5 构建里不可观测**，因此 good fixture 的 C-8 是 WARN；0.3.0-rc.3 vendored `4.2.1` 源码仍有 `_revision`（`vendor/cordis/src/fiber.ts:209`），换运行时后应变 PASS（0.3.0-rc.3 下未重跑复验）。
+3. **C-8.2 的 revision/epoch 在旧 Cordis 4.0.5 构建里不可观测**，因此旧 good fixture 的 C-8 是 WARN；0.3.0-rc.3 vendored `4.2.1` 源码仍有 `_revision`（`vendor/cordis/src/fiber.ts:239`）。2026-12-16 用 `vendor/cordis/lib/index.js` + `--runtime-version 0.3.0-rc.3` 实跑 good fixture，DSC-04..09 全部 PASS（C-8.2 PASS）；旧 WARN 是历史限制，不是当前宿主结果。
 4. **C-13 只判声明一致性**；没有 `dsh.capabilities` 的插件无法被分类，高风险样本需要人工/市场复核（见 41）。
 5. **C-10 是 advisory**，不产生 FAIL；危险 AST/句柄泄漏仍不进强制级。
 6. `dsh.commitments`/`dsh.disclosure` 缺失只记 NA/WARN；C-12 不会因“没写承诺”而 FAIL。

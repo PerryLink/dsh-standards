@@ -51,24 +51,26 @@ El ancla se registra en cada informe, no en `spec/levels.json` (el checker la re
 
 ### Capacidades de 1.8.0 (2026-12-16)
 
-- **Ancla actual**: DSH `0.3.0-rc.3` (tag `181d6850`) / Cordis vendorizado `4.2.1` (upstream `4.0.0-rc.12`) / Node `^24.22.3 || >=26.13.1`. El runtime de 0.3.0-rc.3 aún no se ha vuelto a ejecutar; las cifras antiguas mantienen su fecha.
+- **Ancla actual**: DSH `0.3.0-rc.3` (tag `181d6850`) / Cordis vendorizado `4.2.1` (upstream `4.0.0-rc.12`) / Node `^24.22.3 || >=26.13.1`. El runtime ENTRY base-only de 0.3.0-rc.3 se volvió a ejecutar en local (0 verified / 17 partial / 1 external error); web/FLOW/BOOST no se han vuelto a ejecutar, así que las cifras antiguas mantienen su fecha.
 - **`dsh-standards compat <dir>`** enumera los hosts publicados admitidos por `engines.dsh`/peers DSH y separa la evidencia declarada por el paquete de la admisión. `<0.3.0` admite `0.3.0-rc.*`; una banda 0.2 cerrada necesita `<0.3.0-0`. Datos: `spec/releases.json`.
 - **`compat --target-host <v>` / `profile` / `preset` / `skill`**: `target-host` evalúa un host concreto (puede no estar en la tabla); `profile` comprueba estáticamente la forma de profile/bundle (`profile-conformance/1`; la composición del host sigue `not-run`); `preset` comprueba `config.id`/`plugins` de `@deepseek-ai/dsh-agent-preset` (`preset-shape/1`); `skill` comprueba frontmatter/name/invocation de skills de nivel superior (`skill-shape/1`). Ver `docs/artifacts.md`.
 - **`dsh-standards readiness <dir>`** combina la cola de `spec/upgrade-queue.json`, la admisión por rango, la evidencia declarada y la migración en `upgrade-readiness/1`; distingue `admitted-unverified` / `admitted-with-evidence` / `not-admitted`. Sigue sin ser una conclusión de runtime.
+- **`dsh-standards mcp <bundle>` / `tool <plugin>`**: `mcp` revisa `serverName`/`transport`/`command`/`url`, duplicados y credenciales literales de `@deepseek-ai/dsh-mcp-client`; `tool` revisa los campos visibles y la declaración de capacidad de `ctx.tools.register`/`defineTool`/`ctx.commands.register`. Son formas estáticas; no conectan a un servidor MCP ni ejecutan herramientas.
 - **`dsh-standards migrate <dir>`** escanea APIs y paquetes eliminados/obsoletos según el primer tag (advisory, no sustituye a `check`); el corpus está en `spec/deprecations.json`.
 - **DSH-CRAFT se publica con 1.8.0**: bin `dsh-craft` y 37 comprobaciones CR (v0.1 draft). G4 valida `dsh.client` como objeto 0.3.0, self-external y peer React 19.
 - **Los nombres de directorio de las guías no son versiones de llegada**: verifica el primer tag en el código; la guía de retiro de CUA está en `v0.3.0-rc.1/` pero llega en `0.3.0-rc.2`. Clasificación de servicios en `spec/capability-watchlist.json`; cambios en `docs/what-changed-0.3.0-rc.3.md`.
 
 ### Cifras duras actuales
 
-> Estas cifras se recopilaron el 2026-11-14 con DSH `0.2.2-rc.3`; el runtime de `0.3.0-rc.3` aún no se ha vuelto a ejecutar, así que no son evidencia de la línea base actual.
+> Las cifras de 0.2.2-rc.3 de abajo son evidencia histórica recopilada el 2026-11-14. Una ejecución base-only de ENTRY en 0.3.0-rc.3 está en [`fullbase-0.3.0-rc.3/REPORT.md`](40-checker/results/entry/18/fullbase-0.3.0-rc.3/REPORT.md) (**0 verified / 17 partial / 1 external error**; CI equivalente 17 executed + 1 blocked). Web/FLOW/BOOST no se han vuelto a ejecutar, así que las cifras antiguas no son evidencia de la línea base actual.
 
+- 0.3.0-rc.3 ENTRY base-only (2026-12-16, local): **0/18 verified, 17 partial, 1 external error**; compatibilidad **11 reject / 6 admit**, solo 1 fila objetivo activa; no es un veredicto de soporte 0.3.0.
 - 18 paquetes, entry static: **18/18 recognized, 0 clean**;
 - 18 paquetes, DS-C static: **0 PASS / 9 WARN / 9 FAIL**;
 - 18 paquetes, runtime base-only: **18/18 con JSON en bruto; 10/18 G3 verified, 8 partial, 0 error**; tras el host gate **8 clean + 2 reject + 8 partial**;
 - runtime de client: **15/15 `client-module-loaded`** (Chromium real); web-app **4/4 loaded**;
 - no utilizables: **0 plugin code FAIL; 2 rechazos de host-gate (telemetry/verification)**;
-- autoprueba del verificador: **128/128 tests** (en local con `node --test 40-checker/test/*.test.mjs`; incluye gobernanza, DCO, registros de evaluación, declaraciones, verificación, cadena y deriva);
+- autoprueba del verificador: **364 tests (362 pass, 2 skipped)** con `npm test`; incluye gobernanza, DCO, registros de evaluación, declaraciones, verificación, cadena y deriva;
 - J1: **6 PASS + 1 WARN**; LEV-3: volatile **0/20** frente a control **20/20** remount; LEV-6: prefijo estable **100%** frente a volátil **0%**; LEV-7: **8.24×** (sintético, no línea base de producción).
 
 Estas cifras son autoevaluación más la cadena de evidencia del repositorio, no una revisión de terceros: el campo `notClaimed` del informe enumera exactamente lo que no se reclama (norma oficial, certificación, auditoría de seguridad, ranking, línea base de producción).
@@ -320,7 +322,7 @@ Este repositorio es el texto normativo más el verificador y la auditoría de ni
 git clone https://github.com/PerryLink/dsh-standards.git
 cd dsh-standards
 
-node --test 40-checker/test/*.test.mjs                      # 128/128
+npm test                                                    # 364 tests
 node bin/dsh-standards.mjs 40-checker/fixtures/good \
   --scope entry --entry-claim static --format text          # smoke del fixture
 node bin/dsh-levels.mjs 40-checker/fixtures/good --format json

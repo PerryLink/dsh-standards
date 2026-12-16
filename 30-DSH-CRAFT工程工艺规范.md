@@ -56,7 +56,7 @@
 | | CR-08 | 逻辑文件 ≤1000 行；生成数据/rules/fixtures/locale 豁免并声明 | P1 |
 | | CR-09 | 代码/注释/日志/提交用英文；DOM tier 或 package.json 声明 `dsh.standard.domainContent:true` 的仓可保留领域中文 | P1 |
 | | CR-10 | 临时文件只在 ./.tmp，已 gitignore，用后清理 | P2 |
-| | CR-11 | locale/en.json + zh.json 只含 meta.title/meta.description；可选 meta.detail 必须是包内子目录下的 `.md`/`.markdown` 文件（路径用 `/`、不逃逸、文件存在，顶层目录在 `files` 中） | P0（缺失）/P1 |
+| | CR-11 | locale/en.json + zh.json 只含 meta.title/meta.description；可选 meta.detail 必须是安全包内路径并指向 `.md`/`.markdown` 文件，文件存在；官方打包约定要求位于子目录且顶层目录在 `files` 中（CRAFT 按 P1 WARN；宿主运行时本身允许根级路径） | P0（缺失）/P1 |
 | | CR-12 | 发布纪律：semver、CHANGELOG、tag=vX.Y.Z==package version、provenance、release notes | P1 |
 | | CR-13 | 兼容声明：engines.dsh 与 peer 一致；UI/INF/旗舰有兼容矩阵文档 | P1 |
 | 资源 | CR-14 | 所有注册/定时器/监听器有 disposer；缓存有界；长会话增长有上限 | P1 |

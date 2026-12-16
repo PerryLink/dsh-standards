@@ -22,7 +22,11 @@
    checker version.
 4. **Tests and contracts**:
    - `npm test` — 0 fail (the suite includes defaults/help, range boundaries,
-     client shape, profile/preset/skill, readiness and sample-output guards).
+     client shape, profile/preset/skill, MCP/tool, readiness and sample-output
+     guards).
+   - Run the static preflights on representative artifacts (`profile`, `preset`,
+     `skill`, `mcp`, `tool`) and keep their runtime fields `not-run` unless a real
+     runtime run exists.
    - `node spec/compatum-validate.mjs` — all Compatum examples valid.
    - `npm run test:compatum-reference`.
    - `npm pack --dry-run` — new bins, `spec/*.json` data and docs are included.
@@ -43,6 +47,9 @@
    **new version/date-named directories** (`fullbase-<dsh>/`,
    `webruntime-<dsh>/`, `sample20-ci-<version>/`, `sample60-ci-<version>/`).
    Never overwrite historical alpha.2/rc3 evidence.
+   Keep an external fixture error as an error in raw local output; only the CI
+   workflow's documented blocked synthesis may turn that known fixture into a
+   blocked row, and it must write the versioned directory.
 9. New raw JSON must carry the new host anchor. Update `SUPPORTED.md` with the
    new rows/columns and update the README's current hard-data section only from
    those records. If no run was performed, leave the results **not-run** and keep

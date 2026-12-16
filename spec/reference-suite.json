@@ -1,6 +1,6 @@
 {
   "schema": "dsh-reference-suite/1",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "updatedAt": "2026-12-16",
   "anchors": {
     "dsh": "0.3.0-rc.3",
@@ -33,6 +33,7 @@
     "This is a reference suite, not a certified reference material.",
     "Synthetic fixtures prove a parser/checker path, not ecosystem behavior.",
     "The 18-package batch is static recognition plus base-only runtime; it is not 18/18 production.",
-    "1.2.0 anchor change (2026-12-16): anchors moved to dsh 0.3.0-rc.3 / vendored cordis 4.2.1 (upstream 4.0.0-rc.12) / node ^24.22.3 || >=26.13.1. The 11 expected results are unchanged, but they were frozen under the 0.2.2-alpha.2 / cordis 4.0.6-alpha.1 anchors and have not been re-run at the 0.3.0-rc.3 anchors yet; asOf 2026-12-16, 0 committed results carry a 0.3.0-rc.3 anchor, so this suite describes the 0.3.0-rc.3 ruler, not 0.3.0-rc.3-verified evidence."
+    "1.2.0 anchor change (2026-12-16): anchors moved to dsh 0.3.0-rc.3 / vendored cordis 4.2.1 (upstream 4.0.0-rc.12) / node ^24.22.3 || >=26.13.1. The 11 expected results are unchanged but were frozen under the 0.2.2-alpha.2 / cordis 4.0.6-alpha.1 anchors.",
+    "1.2.1 supplement (2026-12-16): a local base-only ENTRY run now carries the 0.3.0-rc.3 anchor at 40-checker/results/entry/18/fullbase-0.3.0-rc.3/ (0 verified / 17 partial / 1 external fixture error; CI-equivalent 17 executed + 1 blocked). The suite's 11 expected results were not re-run and remain 0.2.2-era; this supplement does not claim a 0.3.0 runtime cell or change the frozen expectations."
   ]
 }

@@ -193,7 +193,7 @@ jobs:
             smoke: null,
             error: { stage: 'fixture', message },
           }
-          const out = path.join('40-checker', 'results', 'entry', '18', 'fullbase')
+          const out = path.join('40-checker', 'results', 'entry', '18', `fullbase-${manifest.targetDshVersion}`)
           fs.mkdirSync(out, { recursive: true })
           fs.writeFileSync(path.join(out, `${id}.json`), `${JSON.stringify(record, null, 2)}\n`)
           fs.writeFileSync(path.join(out, `${id}.log`), [

@@ -1,8 +1,10 @@
 # Entry results (18)
 
-> **Current baseline:** 0.3.0-rc.3 (2026-12-16) has **no committed runtime rows**.
-> The directories below are historical 0.2.2-era evidence; new runs use
-> `fullbase-0.3.0-rc.3/`. Don't cite old numbers as the current host result.
+> **Current baseline:** the 2026-12-16 local 0.3.0-rc.3 base-only run is in
+> `fullbase-0.3.0-rc.3/` (**0 verified / 17 partial / 1 external error**; CI
+> equivalent 17 executed + 1 blocked). It is not a web-profile result. The
+> directories below are historical 0.2.2-era evidence; don't cite their numbers
+> as the current host result.
 
 Generated: 2026-10-31T13:24:19.371Z (static) · 2026-11-01 (runtime)
 

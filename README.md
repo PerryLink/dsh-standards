@@ -48,7 +48,7 @@ DSH 插件的采用深度分三层，每层一个问题、一套证据状态，*
 
 ### 1.8.0 新能力（2026-12-16）
 
-- **当前基线**：DSH `0.3.0-rc.3`（tag `181d6850`）/ vendored Cordis `4.2.1`（上游 `4.0.0-rc.12`）/ Node `^24.22.3 || >=26.13.1`。0.3.0-rc.3 的 runtime 证据尚未重跑；旧数字按日期标注。
+- **当前基线**：DSH `0.3.0-rc.3`（tag `181d6850`）/ vendored Cordis `4.2.1`（上游 `4.0.0-rc.12`）/ Node `^24.22.3 || >=26.13.1`。0.3.0-rc.3 的 ENTRY base-only 已本地重跑（0 verified / 17 partial / 1 external error）；web/FLOW/BOOST 仍未重跑，旧数字按日期标注。
 - **`dsh-standards compat <dir>`**：列出 `engines.dsh`/DSH peer 范围放行的已发行宿主，并把 package-declared evidence 与放行分开。`<0.3.0` 会放行 `0.3.0-rc.*`；只支持 0.2 线要写 `<0.3.0-0`。数据源是 `spec/releases.json`（27 个 0.2/0.3 版本，含首见 tag/commit/Cordis/Node）。
 - **`dsh-standards compat --target-host <v>` / `profile` / `preset` / `skill`**：`target-host` 把放行判断对准一个目标版本（可不在 releases 表内）；`profile` 做 profile/bundle 结构静态预检（`profile-conformance/1`，宿主组合仍是 `not-run`）；`preset` 检查 `@deepseek-ai/dsh-agent-preset` 的 `config.id`/`plugins`（`preset-shape/1`）；`skill` 检查顶层 skill 的 frontmatter/name/invocation（`skill-shape/1`）。见 `docs/artifacts.md`。
 - **`dsh-standards readiness <dir>`**：把 `spec/upgrade-queue.json` 的版本队列、范围放行、package-declared evidence 与迁移扫描合成 `upgrade-readiness/1`；区分 `admitted-unverified` / `admitted-with-evidence` / `not-admitted`。**仍然不是 runtime 结论**。
@@ -71,8 +71,9 @@ npm 上的旧占位 `dsh-standards@0.0.3` 只是名字预留，这条 1.x 线取
 
 ### 当前硬数据
 
-> 以下数字是 2026-11-14 在 DSH `0.2.2-rc.3` 上采集的证据；`0.3.0-rc.3` 的 runtime 尚未重跑，不能把这些当成当前版本的结论。
+> 以下 0.2.2-rc.3 数字是 2026-11-14 的历史证据；`0.3.0-rc.3` 的 base-only ENTRY 重跑见 [`fullbase-0.3.0-rc.3/REPORT.md`](40-checker/results/entry/18/fullbase-0.3.0-rc.3/REPORT.md)（**0 verified / 17 partial / 1 external error**；CI 等价 17 executed + 1 blocked）。web/FLOW/BOOST 未重跑，不能把这些旧数字当成当前版本的结论。
 
+- 0.3.0-rc.3 ENTRY base-only（2026-12-16，本地）：**0/18 verified、17 partial、1 external fixture error**；compatibility **11 reject / 6 admit**，仅 1 个 target row active；不是 0.3.0 支持结论。
 - 18 包 entry static：**18/18 recognized，0 clean**；
 - 18 包 DS-C static：**0 PASS / 9 WARN / 9 FAIL**；
 - 18 包 base-only runtime：**18/18 有原始 JSON；10/18 G3 verified，8 partial，0 error**；host gate 后 **8 clean + 2 reject + 8 partial**；

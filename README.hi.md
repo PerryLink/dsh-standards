@@ -51,24 +51,26 @@ npm पर पुराना आरक्षण `dsh-standards@0.0.3` केव
 
 ### 1.8.0 की क्षमताएँ (2026-12-16)
 
-- **वर्तमान एंकर**: DSH `0.3.0-rc.3` (tag `181d6850`) / vendored Cordis `4.2.1` (upstream `4.0.0-rc.12`) / Node `^24.22.3 || >=26.13.1`। 0.3.0-rc.3 का runtime अभी फिर से नहीं चलाया गया; पुराने आँकड़ों की तारीख बनी रहती है।
+- **वर्तमान एंकर**: DSH `0.3.0-rc.3` (tag `181d6850`) / vendored Cordis `4.2.1` (upstream `4.0.0-rc.12`) / Node `^24.22.3 || >=26.13.1`। 0.3.0-rc.3 का ENTRY base-only runtime स्थानीय रूप से फिर चलाया गया (0 verified / 17 partial / 1 external error); web/FLOW/BOOST फिर नहीं चले, इसलिए पुराने आँकड़ों की तारीख बनी रहती है।
 - **`dsh-standards compat <dir>`** `engines.dsh`/DSH peers से स्वीकृत जारी होस्ट दिखाता है और पैकेज-घोषित साक्ष्य को स्वीकृति से अलग रखता है। `<0.3.0` `0.3.0-rc.*` को स्वीकार करता है; केवल 0.2 बैंड के लिए `<0.3.0-0` चाहिए। स्रोत: `spec/releases.json`।
 - **`compat --target-host <v>` / `profile` / `preset` / `skill`**: `target-host` एक विशिष्ट होस्ट जाँचता है (तालिका से बाहर भी); `profile` profile/bundle ढाँचे की स्थिर जाँच करता है (`profile-conformance/1`; होस्ट संयोजन `not-run` ही रहता है); `preset` `@deepseek-ai/dsh-agent-preset` के `config.id`/`plugins` जाँचता है (`preset-shape/1`); `skill` शीर्ष-स्तरीय skills का frontmatter/name/invocation जाँचता है (`skill-shape/1`)। देखें `docs/artifacts.md`।
 - **`dsh-standards readiness <dir>`** `spec/upgrade-queue.json` की कतार, रेंज स्वीकृति, घोषित साक्ष्य और माइग्रेशन को `upgrade-readiness/1` में जोड़ता है; `admitted-unverified` / `admitted-with-evidence` / `not-admitted` अलग रखता है। यह अभी भी runtime निष्कर्ष नहीं है।
+- **`dsh-standards mcp <bundle>` / `tool <plugin>`**: `mcp` `@deepseek-ai/dsh-mcp-client` के `serverName`/`transport`/`command`/`url`, डुप्लिकेट और इनलाइन क्रेडेंशियल जाँचता है; `tool` `ctx.tools.register`/`defineTool`/`ctx.commands.register` के दृश्य फ़ील्ड और क्षमता घोषणा जाँचता है। दोनों स्थिर रूप हैं; MCP सर्वर से कनेक्ट या टूल निष्पादित नहीं करते।
 - **`dsh-standards migrate <dir>`** पहले tag के आधार पर हटाए/अप्रचलित API और पैकेज नाम खोजता है (advisory, `check` का विकल्प नहीं); कोष `spec/deprecations.json` में है।
 - **DSH-CRAFT 1.8.0 के साथ आता है**: `dsh-craft` bin और 37 CR जाँचें (v0.1 draft)। G4 अब `dsh.client` को 0.3.0 ऑब्जेक्ट, self-external और React 19 peer के रूप में जाँचता है।
 - **गाइड डायरेक्टरी नाम लैंडिंग संस्करण नहीं हैं**: पहला tag स्रोत में जाँचें; CUA रिटायरमेंट गाइड `v0.3.0-rc.1/` में है पर लैंडिंग `0.3.0-rc.2` है। सेवा वर्गीकरण `spec/capability-watchlist.json` और बदलाव `docs/what-changed-0.3.0-rc.3.md` में हैं।
 
 ### वर्तमान ठोस आँकड़े
 
-> ये आँकड़े 2026-11-14 को DSH `0.2.2-rc.3` पर एकत्र किए गए थे; `0.3.0-rc.3` का runtime अभी फिर से नहीं चलाया गया, इसलिए ये वर्तमान आधार-रेखा के साक्ष्य नहीं हैं।
+> नीचे दिए 0.2.2-rc.3 के आँकड़े 2026-11-14 को एकत्र किए गए ऐतिहासिक साक्ष्य हैं। 0.3.0-rc.3 की base-only ENTRY रन [`fullbase-0.3.0-rc.3/REPORT.md`](40-checker/results/entry/18/fullbase-0.3.0-rc.3/REPORT.md) में है (**0 verified / 17 partial / 1 external error**; CI समकक्ष 17 executed + 1 blocked)। web/FLOW/BOOST फिर नहीं चले, इसलिए पुराने आँकड़े वर्तमान आधार-रेखा के साक्ष्य नहीं हैं।
 
+- 0.3.0-rc.3 ENTRY base-only (2026-12-16, स्थानीय): **0/18 verified, 17 partial, 1 external error**; compatibility **11 reject / 6 admit**, केवल 1 target row सक्रिय; यह 0.3.0 समर्थन का निर्णय नहीं है।
 - 18 पैकेज, entry static: **18/18 recognized, 0 clean**;
 - 18 पैकेज, DS-C static: **0 PASS / 9 WARN / 9 FAIL**;
 - 18 पैकेज, runtime base-only: **18/18 के पास कच्चा JSON; 10/18 G3 verified, 8 partial, 0 error**; host gate के बाद **8 clean + 2 reject + 8 partial**;
 - client runtime: **15/15 `client-module-loaded`** (वास्तविक Chromium); web-app **4/4 loaded**;
 - अनुपयोगी: **0 plugin code FAIL; 2 host-gate reject (telemetry/verification)**;
-- जाँचकर्ता का स्व-परीक्षण: **128/128 tests** (स्थानीय रूप से `node --test 40-checker/test/*.test.mjs`; इसमें शासन, DCO, मूल्यांकन-रिकॉर्ड, घोषणा, सत्यापन, श्रृंखला और ड्रिफ़्ट परीक्षण शामिल हैं);
+- जाँचकर्ता का स्व-परीक्षण: **364 tests (362 pass, 2 skipped)** `npm test` से; इसमें शासन, DCO, मूल्यांकन-रिकॉर्ड, घोषणा, सत्यापन, श्रृंखला और ड्रिफ़्ट परीक्षण शामिल हैं;
 - J1: **6 PASS + 1 WARN**; LEV-3: volatile **0/20** बनाम control **20/20** remount; LEV-6: स्थिर prefix **100%** बनाम अस्थिर **0%**; LEV-7: **8.24×** (कृत्रिम, उत्पादन आधार-रेखा नहीं)।
 
 ये आँकड़े स्व-आकलन और रिपॉज़िटरी की साक्ष्य-श्रृंखला हैं, तीसरे पक्ष की समीक्षा नहीं — रिपोर्ट का `notClaimed` फ़ील्ड ठीक-ठीक बताता है कि क्या दावा नहीं किया जा रहा (आधिकारिक मानक, प्रमाणन, सुरक्षा-ऑडिट, रैंकिंग, उत्पादन आधार-रेखा)।
@@ -320,7 +322,7 @@ coverage: mandatory=5 pass=5 warn=0 fail=0 na=0 notRun=0
 git clone https://github.com/PerryLink/dsh-standards.git
 cd dsh-standards
 
-node --test 40-checker/test/*.test.mjs                      # 128/128
+npm test                                                    # 364 tests
 node bin/dsh-standards.mjs 40-checker/fixtures/good \
   --scope entry --entry-claim static --format text          # fixture smoke
 node bin/dsh-levels.mjs 40-checker/fixtures/good --format json

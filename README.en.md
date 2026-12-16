@@ -51,7 +51,7 @@ The anchor is recorded in every report, not in `spec/levels.json` (the checker r
 
 ### 1.8.0 capabilities (2026-12-16)
 
-- **Current anchor**: DSH `0.3.0-rc.3` (tag `181d6850`) / vendored Cordis `4.2.1` (upstream `4.0.0-rc.12`) / Node `^24.22.3 || >=26.13.1`. The 0.3.0-rc.3 runtime has not been re-run; older numbers remain dated.
+- **Current anchor**: DSH `0.3.0-rc.3` (tag `181d6850`) / vendored Cordis `4.2.1` (upstream `4.0.0-rc.12`) / Node `^24.22.3 || >=26.13.1`. The 0.3.0-rc.3 ENTRY base-only runtime was re-run locally (0 verified / 17 partial / 1 external error); web/FLOW/BOOST have not been re-run, so older numbers remain dated.
 - **`dsh-standards compat <dir>`** lists the released hosts admitted by the `engines.dsh`/DSH peer range, keeping package-declared evidence separate from admission. `<0.3.0` admits `0.3.0-rc.*`; only a 0.2 support band needs `<0.3.0-0`. Source data: `spec/releases.json` (27 0.2/0.3 versions with tags, commits, Cordis and Node).
 - **`dsh-standards compat --target-host <v>` / `profile` / `preset` / `skill`**: `target-host` evaluates one specific target (it may be outside the releases table); `profile` statically checks a profile/bundle manifest and patch shape (`profile-conformance/1`; host composition remains `not-run`); `preset` checks `@deepseek-ai/dsh-agent-preset` `config.id`/`plugins` (`preset-shape/1`); `skill` checks top-level skill frontmatter/name/invocation (`skill-shape/1`). See `docs/artifacts.md`.
 - **`dsh-standards readiness <dir>`** combines the `spec/upgrade-queue.json` host queue, range admission, package-declared evidence and the migration scan into `upgrade-readiness/1`; it distinguishes `admitted-unverified` / `admitted-with-evidence` / `not-admitted`. It is still not a runtime conclusion.
@@ -68,14 +68,15 @@ The anchor is recorded in every report, not in `spec/levels.json` (the checker r
 
 ### Current hard numbers
 
-> These numbers were collected on 2026-11-14 under DSH `0.2.2-rc.3`; the `0.3.0-rc.3` runtime has not been re-run yet, so they are not evidence for the current baseline.
+> The 0.2.2-rc.3 numbers below are historical evidence collected on 2026-11-14. A 0.3.0-rc.3 base-only ENTRY run is in [`fullbase-0.3.0-rc.3/REPORT.md`](40-checker/results/entry/18/fullbase-0.3.0-rc.3/REPORT.md) (**0 verified / 17 partial / 1 external error**; CI equivalent 17 executed + 1 blocked). Web/FLOW/BOOST have not been rerun, so the old numbers are not evidence for the current baseline.
 
+- 0.3.0-rc.3 ENTRY base-only (2026-12-16, local): **0/18 verified, 17 partial, 1 external fixture error**; compatibility **11 reject / 6 admit**, only 1 target row active; not a 0.3.0 support verdict.
 - 18 packages, entry static: **18/18 recognized, 0 clean**;
 - 18 packages, DS-C static: **0 PASS / 9 WARN / 9 FAIL**;
 - 18 packages, base-only runtime: **18/18 raw JSON present; 10/18 G3 verified, 8 partial, 0 error**; after the host gate **8 clean + 2 reject + 8 partial**;
 - client runtime: **15/15 `client-module-loaded`** (real Chromium); web-app **4/4 loaded**;
 - unusable: **0 plugin code FAIL; 2 host-gate rejects (telemetry/verification)**;
-- checker self-test: **128/128 tests** (locally via `node --test 40-checker/test/*.test.mjs`; includes governance, DCO, attestation, claim, verification, chain, and drift tests);
+- checker self-test: **364 tests (362 pass, 2 skipped)** via `npm test`; includes governance, DCO, attestation, claim, verification, chain, and drift tests;
 - J1: **6 PASS + 1 WARN**; LEV-3: volatile **0/20** vs control **20/20** remount; LEV-6: stable prefix **100%** vs volatile **0%**; LEV-7: **8.24×** (synthetic, not a production baseline).
 
 These numbers are self-assessment plus the repository's evidence chain, not a third-party review — the report's `notClaimed` field lists exactly what is not claimed: official standard, certification, security audit, ranking, production baseline.
@@ -336,7 +337,7 @@ This repository is the specification text plus the checker and the level audit; 
 git clone https://github.com/PerryLink/dsh-standards.git
 cd dsh-standards
 
-node --test 40-checker/test/*.test.mjs                      # 128/128
+npm test                                                    # 364 tests
 node bin/dsh-standards.mjs 40-checker/fixtures/good \
   --scope entry --entry-claim static --format text          # fixture smoke
 node bin/dsh-levels.mjs 40-checker/fixtures/good --format json

@@ -1,14 +1,21 @@
 # Runtime G0–G3: run (base-only)
 
-## Current: 0.3.0-rc.3 (2026-12-16, not-run)
+## Current: 0.3.0-rc.3 local base-only r1 (2026-12-16)
 
-Status: **not-run**. No committed row in this directory carries the
-`dsh=0.3.0-rc.3` anchor. The entry18 workflow now installs
-`@deepseek-ai/dsh@0.3.0-rc.3`, expects that version, and writes to
-`fullbase-0.3.0-rc.3/`; a future run must land there, not overwrite the old
-directories. Until then the 0.2.2-rc.3 rows below are **history** and are
-`stale` for the current anchor (`SUPPORTED.md` §4); do not cite them as current
-runtime.
+Status: **run — 18/18 rows = 0 verified / 17 partial / 0 failed / 1 external
+fixture error** against `@deepseek-ai/dsh@0.3.0-rc.3` (base-only, no web
+layer). The error is the known deleted `YuJunZhiXue/dsh-purge` upstream; its CI
+equivalent is the externally **blocked** row (17 executed + 1 blocked). This
+directory preserves the raw local `--all` error rather than relabelling it.
+The compatibility gate rejected 11 of the 17 executed rows and admitted 6, but
+only one target row (`liguobao__ds-harness-remote`, 1/2) was active; no sample
+reached G3 `verified`. Evidence and method:
+`fullbase-0.3.0-rc.3/REPORT.md` + `fullbase-0.3.0-rc.3/<id>.json` +
+`fullbase-0.3.0-rc.3/summary.json`.
+
+This is a base-only result, **not** a web-profile/FLOW/BOOST rerun and not a
+0.3.0 support verdict. The 0.2.2-rc.3 rows below are history and are `stale`
+for the current anchor (`SUPPORTED.md` §4); do not cite them as current runtime.
 
 ## History: rc3 r2 (2026-11-14, `dsh 0.2.2-rc.3`)
 

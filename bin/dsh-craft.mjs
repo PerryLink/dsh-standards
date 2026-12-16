@@ -181,7 +181,7 @@ for (const [lang, locale] of [['en', len], ['zh', lzh]]) {
   if (typeof detail !== 'string' || detail.trim() === '') locBad.push(`${lang} meta.detail must be a non-empty path`);
   else if (detail.startsWith('/') || detail.includes('\\') || detail.split('/').includes('..')) locBad.push(`${lang} meta.detail escapes the package: ${detail}`);
   else if (!/\.(?:md|markdown)$/i.test(detail)) locBad.push(`${lang} meta.detail must end in .md or .markdown: ${detail}`);
-  else if (!detail.includes('/')) locBad.push(`${lang} meta.detail must be inside a package subdirectory, not at the root: ${detail}`);
+  else if (!detail.includes('/')) locBad.push(`${lang} meta.detail should be inside a package subdirectory for publish-safe packaging (official packaging convention; host runtime also resolves a root path): ${detail}`);
   else if (!exists(join(target, detail))) locBad.push(`${lang} meta.detail file is missing: ${detail}`);
   else {
     const top = detail.split('/')[0];
