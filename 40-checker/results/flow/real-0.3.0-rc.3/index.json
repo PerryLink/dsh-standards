@@ -1,0 +1,136 @@
+{
+  "schema": "dsh-flow-real-index/1",
+  "generatedAt": "2026-12-17T04:59:37.533Z",
+  "environment": {
+    "node": "v24.22.3",
+    "platform": "linux",
+    "arch": "x64",
+    "dsh": {
+      "path": "/tmp/dsh-rc3",
+      "version": "0.3.0-rc.3"
+    },
+    "pnpm": "12.21.0",
+    "npm": "11.19.1",
+    "registry": "https://registry.npmmirror.com",
+    "sampleBase": "/tmp/flow-sample",
+    "resultsDir": "/mnt/d/Projects/dsh/_ext/dsh-standards/40-checker/results/flow/real-0.3.0-rc.3",
+    "command": "/home/yy/opt/node-v24.22.3-linux-x64/bin/node /mnt/d/Projects/dsh/_ext/dsh-standards/40-checker/scripts/flow-sample-ci.mjs --only 'status-rotator,qiushi,ci-diet' --dsh /tmp/dsh-rc3 --out 40-checker/results/flow/real-0.3.0-rc.3 --timeout 300000"
+  },
+  "samples": [
+    {
+      "id": "ci-diet",
+      "package": "dsh-ci-diet",
+      "version": "0.5.2",
+      "source": "npm",
+      "why": "simple npm bundle",
+      "verdicts": {
+        "J1": "blocked",
+        "J2": "not-run",
+        "J4": "not-run",
+        "J6": "not-run"
+      },
+      "classification": "host-gate",
+      "conclusion": "flow-blocked",
+      "checks": {
+        "pass": 1,
+        "warn": 0,
+        "fail": 0,
+        "blocked": 1,
+        "partial": 0,
+        "notRun": 8
+      },
+      "caveats": [
+        "The host compatibility gate blocked J1.install; no exemption was granted by this script.",
+        "J6 used the published 0.5.1 tarball as --previous; no persisted data/migration was exercised."
+      ],
+      "file": "/mnt/d/Projects/dsh/_ext/dsh-standards/40-checker/results/flow/real-0.3.0-rc.3/ci-diet.json"
+    },
+    {
+      "id": "qiushi",
+      "package": "qiushi-dsh-evidence-audit",
+      "version": "0.1.0",
+      "source": "npm",
+      "why": "second wave: evidence-oriented plugin",
+      "verdicts": {
+        "J1": "pass",
+        "J2": "pass",
+        "J4": "pass",
+        "J6": "not-run"
+      },
+      "classification": "clean",
+      "conclusion": "flow-warn",
+      "checks": {
+        "pass": 9,
+        "warn": 0,
+        "fail": 0,
+        "blocked": 0,
+        "partial": 0,
+        "notRun": 6
+      },
+      "caveats": [],
+      "file": "/mnt/d/Projects/dsh/_ext/dsh-standards/40-checker/results/flow/real-0.3.0-rc.3/qiushi.json"
+    },
+    {
+      "id": "status-rotator",
+      "package": "dsh-status-rotator",
+      "version": "0.38.0",
+      "source": "npm",
+      "why": "second wave: npm plugin",
+      "verdicts": {
+        "J1": "pass",
+        "J2": "pass",
+        "J4": "pass",
+        "J6": "not-run"
+      },
+      "classification": "clean",
+      "conclusion": "flow-warn",
+      "checks": {
+        "pass": 9,
+        "warn": 0,
+        "fail": 0,
+        "blocked": 0,
+        "partial": 0,
+        "notRun": 6
+      },
+      "caveats": [],
+      "file": "/mnt/d/Projects/dsh/_ext/dsh-standards/40-checker/results/flow/real-0.3.0-rc.3/status-rotator.json"
+    }
+  ],
+  "totals": {
+    "packages": 3,
+    "checks": {
+      "pass": 19,
+      "warn": 0,
+      "fail": 0,
+      "blocked": 1,
+      "partial": 0,
+      "notRun": 20
+    },
+    "verdicts": {
+      "pass": 6,
+      "fail": 0,
+      "blocked": 1,
+      "partial": 0,
+      "notRun": 5
+    },
+    "classifications": {
+      "host-gate": 1,
+      "clean": 2
+    }
+  },
+  "coverage": {
+    "J1": "runtime",
+    "J2": "runtime",
+    "J3": "not-run",
+    "J4": "runtime (tree-load only)",
+    "J5": "not-run",
+    "J6": "runtime for ci-diet only",
+    "J7": "not-run",
+    "J8": "not-run"
+  },
+  "notes": [
+    "A gate rejection is recorded as BLOCKED, never as PASS; this script never calls allow-version.",
+    "The purge sample is J1/J2 partial because its postinstall was deliberately not run.",
+    "J3/J5/J7/J8 remain not-run: this evidence does not claim full FLOW coverage."
+  ]
+}

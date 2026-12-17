@@ -1,3 +1,22 @@
+## Unreleased (after 1.8.0) — 2026-12-17
+
+### Fixed
+
+- **0.3.0-rc.3 ENTRY target-row activation.** The base-only run could not activate target rows when the installed DSH was a Windows install read from WSL: the host has no `node-addon-require-builtin-linux-x64-gnu`, so `boot(..., bareModuleBaseUrl)` ignored the `--bare` farm and the Cordis loader fell back to the smoke config's project scope, which had no `package.json`/`node_modules`. `40-checker/scripts/bundle-smoke.mjs` now writes a real project scope and links the farm's `node_modules` (or the package under test) into it; `--bare` still works where the internal bridge exists. Regression tests: `40-checker/test/bundle-smoke.test.mjs`.
+- **`entry18-web.mjs` host/platform compatibility**: resolve `dsh-app-boot` in nested (global npm) and hoisted layouts; import local modules by `file:` URL; invoke `npm.cmd` through a shell on Windows; report a G2-skipped bundle as a `compatibility-gate` block instead of a plugin failure; add opt-in `--exempt` (exact-version profile exemption, recorded as `method.exemption`, rows stay `verified-gate-reject`).
+- **Windows env allowlist casing.** `sandbox-env.mjs` allowed `PATH`/`COMSPEC` only in uppercase; Windows exposes them as `Path`/`ComSpec`/`SystemRoot`, so child npm/cmd spawns lost them. Matching is now case-insensitive (secret-name filter unchanged). Test added in `sandbox.test.mjs`.
+- **FLOW sample classification.** `flow-sample-ci.mjs` no longer labels an all-not-run journey `clean`; a blocked `J1.install` is classified `host-gate`.
+- **BOOST harness provenance.** `examples/boost/lev12458-bench.mjs` derives its limitation text from the actual environment instead of hard-coding DSH 0.2.2-alpha.2 / Cordis 4.0.6-alpha.1.
+
+### Verification
+
+- `npm test`: **370 tests, 368 pass, 2 skipped, 0 fail** (Node `v24.22.3`, local). `node spec/compatum-validate.mjs`: 4/4 valid; `npm run test:fixtures`: exit 0.
+- **ENTRY base-only (DSH 0.3.0-rc.3)**: **10 verified / 7 partial / 0 failed / 1 external fixture error** (`fullbase-0.3.0-rc.3/`; 2 clean + 8 `verified-gate-reject`; compatibility 11 reject / 6 admit). The 2026-12-16 pre-fix run is preserved in `fullbase-0.3.0-rc.3/pre-fix/`.
+- **Real web profile**: the 7 base partials are **7/7 verified** (`realweb-0.3.0-rc.3/`; 4 clean + 3 `verified-gate-reject` under an explicit exact-version exemption). Combined: **17 executed rows all target-row active (6 clean + 11 gate-reject)**; 18/18 clean is not claimed. The 18th fixture (`YuJunZhiXue/dsh-purge`) remains externally unavailable (raw local error; CI blocked).
+- **BOOST**: LEV-1/2/4/5/8 measured on rc.3 (`boost-0.3.0-rc.3/`); LEV-1/2/5/8 `supported`, **LEV-4 `refuted`** (Cordis 4.2.1 `emit` calls later listeners after a throw). LEV-3/6/7 not rerun.
+- **FLOW**: 3/10 samples rerun on a fresh Linux rc.3 install (`flow/real-0.3.0-rc.3/`): `qiushi`/`status-rotator` J1/J2/J4 pass (J6 not-run), `ci-diet` host-gate blocked; totals 19 pass / 1 blocked / 20 not-run. Local-directory probe, not sandbox-attested `dsh-flow-evidence/2`; no FLOW `runtime` conclusion.
+- **Not rerun**: sample20/sample60, client/web-runtime at rc.3, and the remaining 7 FLOW samples. No 0.2.2-era evidence was rewritten.
+
 ## 1.8.0 — 2026-12-16
 
 ### Added

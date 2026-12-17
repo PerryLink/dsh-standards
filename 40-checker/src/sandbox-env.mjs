@@ -31,7 +31,11 @@ export function isSecretEnvName(name) {
 }
 
 export function isAllowedEnvName(name) {
-  return ALLOWED.has(String(name)) && !isSecretEnvName(name)
+  // Windows exposes the same variables under mixed-case keys (`Path`,
+  // `ComSpec`, `SystemRoot`); the policy is about the variable, not its
+  // casing. Without this, a Windows child loses PATH/ComSpec and cannot spawn
+  // npm or cmd.exe even though the allowlist names them.
+  return ALLOWED.has(String(name).toUpperCase()) && !isSecretEnvName(name)
 }
 
 /**

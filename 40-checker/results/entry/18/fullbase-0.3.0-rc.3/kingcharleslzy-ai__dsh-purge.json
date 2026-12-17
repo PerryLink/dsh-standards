@@ -21,16 +21,16 @@
     "basePatch": "/mnt/c/Users/zzhdz/AppData/Roaming/npm/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai/dsh-base/cordis.patch.yml",
     "webPatch": null
   },
-  "startedAt": "2026-12-16T11:09:01.161Z",
-  "finishedAt": "2026-12-16T11:09:45.354Z",
-  "elapsedMs": 44193,
+  "startedAt": "2026-12-17T04:43:19.786Z",
+  "finishedAt": "2026-12-17T04:43:39.957Z",
+  "elapsedMs": 20171,
   "fixture": "git-clone",
   "artifact": {
     "requested": "kingcharleslzy-ai/dsh-purge",
     "resolved": "git-clone",
     "reason": "no published npm tarball at dsh-purge-community@1.6.67",
     "manifestName": "dsh-purge-community",
-    "manifestVersion": "1.8.9",
+    "manifestVersion": "1.8.12",
     "versionMatches": false,
     "nameMatches": true,
     "publishedRepository": null,
@@ -43,20 +43,20 @@
   "install": {
     "command": "npm install --omit=dev --ignore-scripts --legacy-peer-deps --no-package-lock --no-audit --no-fund",
     "status": "ok",
-    "elapsedMs": 281,
+    "elapsedMs": 296,
     "scripts": "skipped"
   },
   "status": "partial",
   "verdict": "partial",
   "g3State": "partial",
   "g3Rows": 5,
-  "g3Active": 0,
+  "g3Active": 4,
   "compatibility": "admit",
   "exitCode": 2,
   "smoke": {
     "schema": "dsh-bundle-smoke/1",
     "package": "dsh-purge-community",
-    "version": "1.8.9",
+    "version": "1.8.12",
     "g0": {
       "patchFiles": 1,
       "parsed": true
@@ -80,31 +80,31 @@
       "rows": [
         {
           "id": "include:dsh-purge",
-          "state": null,
+          "state": 2,
           "disabled": false
         },
         {
           "id": "include:dsh-purge-redteam",
-          "state": null,
+          "state": 2,
           "disabled": false
         },
         {
           "id": "include:dsh-purge-presets",
-          "state": null,
+          "state": 2,
           "disabled": false
         },
         {
           "id": "include:dsh-purge-redteam-store",
-          "state": null,
+          "state": 2,
           "disabled": false
         },
         {
           "id": "include:dsh-purge-redteam-ui",
-          "state": null,
+          "state": 0,
           "disabled": false
         }
       ],
-      "active": 0
+      "active": 4
     },
     "g4": {
       "hasClient": true,
@@ -133,6 +133,7 @@
             "autoContinue": false,
             "continueMax": 3,
             "continueText": "继续",
+            "strictOmittedTools": false,
             "capabilityProtocol": true,
             "hooksDenyBypass": true
           }

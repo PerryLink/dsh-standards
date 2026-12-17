@@ -6,6 +6,19 @@
  * The checker stays zero-dependency: this script is only used when --host
  * points at a built @deepseek-ai/dsh-app-boot/lib/index.js.
  *
+ * Bare package rows are resolved by the host loader in one of two ways: through
+ * Node's internal module loader anchored at --bare (the `bareModuleBaseUrl`
+ * argument of boot), or through the config project's own package scope. The
+ * internal bridge is optional (`node-addon-require-builtin` for the running
+ * platform, or `--expose-internals`); a global DSH installed on another
+ * platform — for example a Windows install read from WSL — has no usable
+ * binding, so the first path silently degrades to the second. That fallback
+ * resolves from the nearest `package.json` above the smoke config, which would
+ * otherwise be a temporary directory with no `node_modules` and every target
+ * row would fail with "Cannot find package". The smoke therefore writes a real
+ * project scope next to its config and links the farm's `node_modules` into
+ * it, so both resolution paths see the same packages.
+ *
  * Usage:
  *   node scripts/bundle-smoke.mjs --package <dir> --host <app-boot/lib/index.js> \
  *     [--base <base/cordis.patch.yml>] [--json] [--timeout 30000]
@@ -42,6 +55,29 @@ function withTimeout(promise, ms, label) {
   return Promise.race([promise, timeout]).finally(() => clearTimeout(timer))
 }
 
+// Give the host loader's config-project fallback the same package set as the
+// farm. `createResolve` only activates when the config directory has a
+// package.json ancestor; a Windows junction keeps the Windows runner happy.
+function prepareModuleScope(root, bareDir, packageDir, packageName) {
+  fs.writeFileSync(path.join(root, 'package.json'), `${JSON.stringify({ name: 'dsh-bundle-smoke', private: true, type: 'module' }, null, 2)}\n`)
+  const nodeModules = path.join(root, 'node_modules')
+  const farmModules = bareDir ? path.join(bareDir, 'node_modules') : null
+  if (farmModules && fs.existsSync(farmModules)) {
+    fs.symlinkSync(farmModules, nodeModules, process.platform === 'win32' ? 'junction' : 'dir')
+    return
+  }
+  // Without a farm there is still the package under test itself; resolving its
+  // own manifest name is the one bare import the smoke can supply.
+  fs.mkdirSync(nodeModules, { recursive: true })
+  const parts = packageName.split('/')
+  const parent = path.join(nodeModules, ...parts.slice(0, -1))
+  fs.mkdirSync(parent, { recursive: true })
+  const destination = path.join(parent, parts.at(-1))
+  if (!fs.existsSync(destination)) {
+    fs.symlinkSync(packageDir, destination, process.platform === 'win32' ? 'junction' : 'dir')
+  }
+}
+
 async function main() {
   // Boot happens in this process: drop secrets before any plugin import.
   scrubProcessEnv()
@@ -63,6 +99,8 @@ async function main() {
   const baseIds = new Set(composeEntries([basePatches, webPatches].filter(layer => layer.length > 0)).filter(row => row.id).map(row => row.id))
   const targetIds = new Set(composed.filter(row => row.id && !baseIds.has(row.id)).map(row => row.id))
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'dsh-bundle-smoke-'))
+  const bareDir = options.bare ? path.resolve(options.bare) : null
+  prepareModuleScope(root, bareDir, pkg, manifest.name)
   const config = path.join(root, 'cordis.yml')
   fs.writeFileSync(config, '[]\n')
   const previousHome = process.env.DSH_HOME
@@ -72,7 +110,7 @@ async function main() {
   let rows = []
   let state = 'failed'
   try {
-    const bare = options.bare ? pathToFileURL(path.resolve(options.bare)).href + '/' : pathToFileURL(path.join(root)).href + '/'
+    const bare = bareDir ? pathToFileURL(bareDir).href + '/' : pathToFileURL(path.join(root)).href + '/'
     ctx = await withTimeout(boot('bundle-smoke', config, layers.flat(), undefined, bare), options.timeout, 'bundle boot')
     const entries = [...ctx.loader.entries()]
     // A bundle insert is composed under an `include:` group, so the group's

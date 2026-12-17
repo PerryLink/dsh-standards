@@ -1,0 +1,56 @@
+{
+  "schema": "dsh-entry18-web/1",
+  "id": "shaobeichen__dsh-pocket",
+  "name": "dsh-pocket",
+  "version": "2.12.0",
+  "spec": "dsh-pocket@2.12.0",
+  "profile": "web",
+  "method": {
+    "runner": "real-dsh-web-profile",
+    "install": "manual-profile-symlink",
+    "base": "dsh-base/cordis.patch.yml",
+    "web": "dsh-web-app/cordis.patch.yml",
+    "args": [
+      "--no-open",
+      "--port",
+      "18326"
+    ],
+    "manifestRewrite": "removed devDependencies+scripts"
+  },
+  "environment": {
+    "node": "v24.22.1",
+    "platform": "win32",
+    "dshVersion": null
+  },
+  "startedAt": "2026-12-17T04:46:36.417Z",
+  "finishedAt": "2026-12-17T04:46:42.499Z",
+  "elapsedMs": 6083,
+  "status": "verified",
+  "verdict": "verified",
+  "compatibility": "admit",
+  "compatibilityError": null,
+  "targetRows": 1,
+  "active": 1,
+  "rows": [
+    {
+      "id": "include:dsh-pocket",
+      "state": 2,
+      "disabled": false
+    }
+  ],
+  "entries": 241,
+  "notClaimed": [
+    "UI correctness",
+    "security",
+    "production readiness",
+    "official endorsement"
+  ],
+  "error": null,
+  "source": "npm",
+  "artifact": {
+    "source": "npm",
+    "resolved": "dsh-pocket@2.12.0",
+    "tarball": "dsh-pocket-2.12.0.tgz"
+  },
+  "targetNames": 1
+}

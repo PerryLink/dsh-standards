@@ -1,0 +1,558 @@
+{
+  "schema": "dsh-flow-real/1",
+  "generatedAt": "2026-12-17T04:57:10.942Z",
+  "id": "ci-diet",
+  "package": "dsh-ci-diet",
+  "version": "0.5.2",
+  "entry18Version": "0.5.2",
+  "source": "npm",
+  "spec": "dsh-ci-diet@0.5.2",
+  "why": "simple npm bundle",
+  "packageDir": "/tmp/flow-sample/ci-diet",
+  "download": {
+    "kind": "npm-pack",
+    "command": "npm pack dsh-ci-diet@0.5.2 --pack-destination /tmp/flow-sample/_cache",
+    "tarball": "/tmp/flow-sample/_cache/dsh-ci-diet-0.5.2.tgz",
+    "registry": "https://registry.npmmirror.com",
+    "actualVersion": "0.5.2"
+  },
+  "manifest": {
+    "name": "dsh-ci-diet",
+    "version": "0.5.2",
+    "engines": {
+      "node": "^22.19.0 || >=24.0.0",
+      "dsh": ">=0.2.1-rc.2 <0.3.0-0 || >=0.2.2-rc.1 <0.3.0-0"
+    },
+    "peerDependencies": {
+      "@deepseek-ai/cordis": "^4.0.5",
+      "@deepseek-ai/dsh-tools": ">=0.2.1-rc.2 <0.3.0-0 || >=0.2.2-rc.1 <0.3.0-0",
+      "@deepseek-ai/schemastery": "^3.18.5"
+    },
+    "dependencies": {
+      "ajv": "^8.17.1",
+      "ajv-formats": "^3.0.1",
+      "yaml": "^2.8.1"
+    },
+    "scripts": {
+      "postinstall": null
+    },
+    "dsh": {
+      "bundle": {
+        "patch": "./cordis.patch.yml"
+      },
+      "client": {
+        "platform": "web",
+        "inject": [
+          "@deepseek-ai/dsh-client-ui-settings"
+        ]
+      }
+    }
+  },
+  "dependencyInstall": {
+    "needed": true,
+    "command": "npm install --omit=dev --ignore-scripts --legacy-peer-deps --no-package-lock",
+    "exit": 0,
+    "ignoredScripts": true,
+    "note": "third-party lifecycle scripts were not run (--ignore-scripts)",
+    "stdout": "\nadded 7 packages in 2s\n",
+    "stderr": "",
+    "error": null
+  },
+  "previous": {
+    "dir": "/tmp/flow-sample/ci-diet-v0.5.1",
+    "download": {
+      "kind": "npm-pack",
+      "command": "npm pack dsh-ci-diet@0.5.1 --pack-destination /tmp/flow-sample/_cache",
+      "tarball": "/tmp/flow-sample/_cache/dsh-ci-diet-0.5.1.tgz",
+      "registry": "https://registry.npmmirror.com",
+      "actualVersion": "0.5.1"
+    },
+    "dependencyInstall": {
+      "needed": true,
+      "command": "npm install --omit=dev --ignore-scripts --legacy-peer-deps --no-package-lock",
+      "exit": 0,
+      "ignoredScripts": true,
+      "note": "third-party lifecycle scripts were not run (--ignore-scripts)",
+      "stdout": "\nadded 7 packages in 701ms\n",
+      "stderr": "",
+      "error": null
+    },
+    "manifest": {
+      "name": "dsh-ci-diet",
+      "version": "0.5.1",
+      "engines": {
+        "node": "^22.19.0 || >=24.0.0",
+        "dsh": ">=0.2.1-rc.2 <0.3.0-0 || >=0.2.2-rc.1 <0.3.0-0"
+      },
+      "peerDependencies": {
+        "@deepseek-ai/cordis": "^4.0.5",
+        "@deepseek-ai/dsh-tools": ">=0.2.1-rc.2 <0.3.0-0 || >=0.2.2-rc.1 <0.3.0-0",
+        "@deepseek-ai/schemastery": "^3.18.5"
+      },
+      "dependencies": {
+        "ajv": "^8.17.1",
+        "ajv-formats": "^3.0.1",
+        "yaml": "^2.8.1"
+      },
+      "scripts": {
+        "postinstall": null
+      },
+      "dsh": {
+        "bundle": {
+          "patch": "./cordis.patch.yml"
+        },
+        "client": {
+          "platform": "web",
+          "inject": [
+            "@deepseek-ai/dsh-client-ui-settings"
+          ]
+        }
+      }
+    }
+  },
+  "gate": null,
+  "journey": {
+    "command": "/home/yy/opt/node-v24.22.3-linux-x64/bin/node /mnt/d/Projects/dsh/_ext/dsh-standards/40-checker/scripts/journey-runtime.mjs --package /tmp/flow-sample/ci-diet --dsh /tmp/dsh-rc3 --json --previous /tmp/flow-sample/ci-diet-v0.5.1",
+    "exit": 0,
+    "parseError": null,
+    "stderr": "",
+    "result": {
+      "schema": "dsh-flow-runtime/1",
+      "environment": {
+        "dsh": "0.3.0-rc.3",
+        "node": "v24.22.3",
+        "platform": "linux-x64"
+      },
+      "package": "dsh-ci-diet",
+      "version": "0.5.2",
+      "previous": "0.5.1",
+      "mode": "j1-j2-j4-j6-runtime",
+      "evidenceMode": false,
+      "environmentPolicy": {
+        "mode": "allowlist",
+        "allow": [
+          "APPDATA",
+          "COLORTERM",
+          "COMMONPROGRAMFILES",
+          "COMSPEC",
+          "FORCE_COLOR",
+          "HOME",
+          "HOMEDRIVE",
+          "HOMEPATH",
+          "LANG",
+          "LANGUAGE",
+          "LC_ALL",
+          "LC_CTYPE",
+          "LC_MESSAGES",
+          "LOCALAPPDATA",
+          "LOGNAME",
+          "NO_COLOR",
+          "NUMBER_OF_PROCESSORS",
+          "OS",
+          "PATH",
+          "PATHEXT",
+          "PROCESSOR_ARCHITECTURE",
+          "PROCESSOR_ARCHITEW6432",
+          "PROGRAMDATA",
+          "PROGRAMFILES",
+          "PROGRAMFILES(X86)",
+          "PWD",
+          "SHELL",
+          "SYSTEMDRIVE",
+          "SYSTEMROOT",
+          "TEMP",
+          "TERM",
+          "TMP",
+          "TMPDIR",
+          "TZ",
+          "USER",
+          "USERPROFILE",
+          "WINDIR"
+        ],
+        "denyNamePattern": "(TOKEN|SECRET|PASSWORD|PASSWD|API_?KEY|PRIVATE_?KEY|CREDENTIAL|AUTH|COOKIE|SESSION|_KEY$)",
+        "note": "tokens/keys/secrets/credentials are dropped even if a future allowlist entry matches"
+      },
+      "checks": [
+        {
+          "id": "J1.profile",
+          "result": "PASS",
+          "reason": "create profile exit=0",
+          "command": [
+            "/tmp/dsh-rc3",
+            "--profile",
+            "flow-journey",
+            "--from-default-profile",
+            "headless",
+            "--dump-config"
+          ],
+          "exitCode": 0,
+          "startedAt": "2026-12-17T04:57:10.724Z",
+          "endedAt": "2026-12-17T04:57:10.825Z",
+          "durationMs": 101,
+          "stdout": null,
+          "stderrLog": null,
+          "stderr": "",
+          "assertions": [
+            {
+              "claim": "create profile from the shipped headless template",
+              "observed": true
+            }
+          ]
+        },
+        {
+          "id": "J1.install",
+          "result": "BLOCKED",
+          "reason": "host compatibility gate rejected the install (no exemption granted)",
+          "command": [
+            "/tmp/dsh-rc3",
+            "plugin",
+            "--profile",
+            "flow-journey",
+            "add",
+            "/tmp/flow-sample/ci-diet"
+          ],
+          "exitCode": 1,
+          "startedAt": "2026-12-17T04:57:10.825Z",
+          "endedAt": "2026-12-17T04:57:10.936Z",
+          "durationMs": 111,
+          "stdout": null,
+          "stderrLog": null,
+          "stderr": "\ndsh: installation rejected: Plugin dsh-ci-diet@0.5.2 is incompatible with dsh 0.3.0-rc.3: requirements {\"engines.dsh\":\">=0.2.1-rc.2 <0.3.0-0 || >=0.2.2-rc.1 <0.3.0-0\"}. Running it may cause crashes or data loss. Update the plugin or install a plugin version compatible with this dsh runtime. To accept this risk explicitly, grant the exact-version exemption for dsh-ci-diet@0.5.2 on dsh 0.3.0-rc.3 with `dsh plugin allow-version` or the plugin manager, then retry the installation or restart dsh. Exact-version exemption: not active.\ndsh: nothing was installed.\ndsh: to accept the risk, run: dsh plugin --profile flow-journey allow-version dsh-ci-diet@0.5.2 --dsh-version 0.3.0-rc.3 --accept-risk\ndsh: plugin command failed; diagnostics: /tmp/dsh-journey-MxsuB2/home/profiles/flow-journey/.plugin-ma",
+          "assertions": [
+            {
+              "claim": "host compatibility gate admits the plugin",
+              "observed": false
+            }
+          ]
+        },
+        {
+          "id": "J2.toggle",
+          "result": "not-run",
+          "reason": "skipped: install was rejected by the host compatibility gate",
+          "command": null,
+          "exitCode": null,
+          "startedAt": null,
+          "endedAt": null,
+          "durationMs": null,
+          "stdout": null,
+          "stderrLog": null,
+          "stderr": null,
+          "assertions": []
+        },
+        {
+          "id": "J4.tree-load",
+          "result": "not-run",
+          "reason": "skipped: install was rejected by the host compatibility gate",
+          "command": null,
+          "exitCode": null,
+          "startedAt": null,
+          "endedAt": null,
+          "durationMs": null,
+          "stdout": null,
+          "stderrLog": null,
+          "stderr": null,
+          "assertions": []
+        },
+        {
+          "id": "J6.upgrade",
+          "result": "not-run",
+          "reason": "skipped: install was rejected by the host compatibility gate",
+          "command": null,
+          "exitCode": null,
+          "startedAt": null,
+          "endedAt": null,
+          "durationMs": null,
+          "stdout": null,
+          "stderrLog": null,
+          "stderr": null,
+          "assertions": []
+        },
+        {
+          "id": "J6.rollback",
+          "result": "not-run",
+          "reason": "skipped: install was rejected by the host compatibility gate",
+          "command": null,
+          "exitCode": null,
+          "startedAt": null,
+          "endedAt": null,
+          "durationMs": null,
+          "stdout": null,
+          "stderrLog": null,
+          "stderr": null,
+          "assertions": []
+        },
+        {
+          "id": "J3.config",
+          "result": "not-run",
+          "reason": "invalid-config harness not implemented; do not claim J3",
+          "command": null,
+          "exitCode": null,
+          "startedAt": null,
+          "endedAt": null,
+          "durationMs": null,
+          "stdout": null,
+          "stderrLog": null,
+          "stderr": null,
+          "assertions": []
+        },
+        {
+          "id": "J5.permissions",
+          "result": "not-run",
+          "reason": "permissions/disclosure review is manual",
+          "command": null,
+          "exitCode": null,
+          "startedAt": null,
+          "endedAt": null,
+          "durationMs": null,
+          "stdout": null,
+          "stderrLog": null,
+          "stderr": null,
+          "assertions": []
+        },
+        {
+          "id": "J7.observe",
+          "result": "not-run",
+          "reason": "observability probe not implemented",
+          "command": null,
+          "exitCode": null,
+          "startedAt": null,
+          "endedAt": null,
+          "durationMs": null,
+          "stdout": null,
+          "stderrLog": null,
+          "stderr": null,
+          "assertions": []
+        },
+        {
+          "id": "J8.client",
+          "result": "not-run",
+          "reason": "client-shape probe not implemented",
+          "command": null,
+          "exitCode": null,
+          "startedAt": null,
+          "endedAt": null,
+          "durationMs": null,
+          "stdout": null,
+          "stderrLog": null,
+          "stderr": null,
+          "assertions": []
+        }
+      ],
+      "blockers": [
+        {
+          "journey": "J1",
+          "check": "J1.install",
+          "reason": "host compatibility gate rejected the install (no exemption granted)"
+        }
+      ],
+      "summary": {
+        "pass": 1,
+        "warn": 0,
+        "fail": 0,
+        "blocked": 1,
+        "notRun": 8
+      },
+      "conclusion": "flow-blocked"
+    }
+  },
+  "layerProbe": null,
+  "checks": [
+    {
+      "id": "J1.profile",
+      "result": "PASS",
+      "reason": "create profile exit=0",
+      "command": [
+        "/tmp/dsh-rc3",
+        "--profile",
+        "flow-journey",
+        "--from-default-profile",
+        "headless",
+        "--dump-config"
+      ],
+      "exitCode": 0,
+      "startedAt": "2026-12-17T04:57:10.724Z",
+      "endedAt": "2026-12-17T04:57:10.825Z",
+      "durationMs": 101,
+      "stdout": null,
+      "stderrLog": null,
+      "stderr": "",
+      "assertions": [
+        {
+          "claim": "create profile from the shipped headless template",
+          "observed": true
+        }
+      ]
+    },
+    {
+      "id": "J1.install",
+      "result": "BLOCKED",
+      "reason": "host compatibility gate rejected the install (no exemption granted)",
+      "command": [
+        "/tmp/dsh-rc3",
+        "plugin",
+        "--profile",
+        "flow-journey",
+        "add",
+        "/tmp/flow-sample/ci-diet"
+      ],
+      "exitCode": 1,
+      "startedAt": "2026-12-17T04:57:10.825Z",
+      "endedAt": "2026-12-17T04:57:10.936Z",
+      "durationMs": 111,
+      "stdout": null,
+      "stderrLog": null,
+      "stderr": "\ndsh: installation rejected: Plugin dsh-ci-diet@0.5.2 is incompatible with dsh 0.3.0-rc.3: requirements {\"engines.dsh\":\">=0.2.1-rc.2 <0.3.0-0 || >=0.2.2-rc.1 <0.3.0-0\"}. Running it may cause crashes or data loss. Update the plugin or install a plugin version compatible with this dsh runtime. To accept this risk explicitly, grant the exact-version exemption for dsh-ci-diet@0.5.2 on dsh 0.3.0-rc.3 with `dsh plugin allow-version` or the plugin manager, then retry the installation or restart dsh. Exact-version exemption: not active.\ndsh: nothing was installed.\ndsh: to accept the risk, run: dsh plugin --profile flow-journey allow-version dsh-ci-diet@0.5.2 --dsh-version 0.3.0-rc.3 --accept-risk\ndsh: plugin command failed; diagnostics: /tmp/dsh-journey-MxsuB2/home/profiles/flow-journey/.plugin-ma",
+      "assertions": [
+        {
+          "claim": "host compatibility gate admits the plugin",
+          "observed": false
+        }
+      ]
+    },
+    {
+      "id": "J2.toggle",
+      "result": "not-run",
+      "reason": "skipped: install was rejected by the host compatibility gate",
+      "command": null,
+      "exitCode": null,
+      "startedAt": null,
+      "endedAt": null,
+      "durationMs": null,
+      "stdout": null,
+      "stderrLog": null,
+      "stderr": null,
+      "assertions": []
+    },
+    {
+      "id": "J4.tree-load",
+      "result": "not-run",
+      "reason": "skipped: install was rejected by the host compatibility gate",
+      "command": null,
+      "exitCode": null,
+      "startedAt": null,
+      "endedAt": null,
+      "durationMs": null,
+      "stdout": null,
+      "stderrLog": null,
+      "stderr": null,
+      "assertions": []
+    },
+    {
+      "id": "J6.upgrade",
+      "result": "not-run",
+      "reason": "skipped: install was rejected by the host compatibility gate",
+      "command": null,
+      "exitCode": null,
+      "startedAt": null,
+      "endedAt": null,
+      "durationMs": null,
+      "stdout": null,
+      "stderrLog": null,
+      "stderr": null,
+      "assertions": []
+    },
+    {
+      "id": "J6.rollback",
+      "result": "not-run",
+      "reason": "skipped: install was rejected by the host compatibility gate",
+      "command": null,
+      "exitCode": null,
+      "startedAt": null,
+      "endedAt": null,
+      "durationMs": null,
+      "stdout": null,
+      "stderrLog": null,
+      "stderr": null,
+      "assertions": []
+    },
+    {
+      "id": "J3.config",
+      "result": "not-run",
+      "reason": "invalid-config harness not implemented; do not claim J3",
+      "command": null,
+      "exitCode": null,
+      "startedAt": null,
+      "endedAt": null,
+      "durationMs": null,
+      "stdout": null,
+      "stderrLog": null,
+      "stderr": null,
+      "assertions": []
+    },
+    {
+      "id": "J5.permissions",
+      "result": "not-run",
+      "reason": "permissions/disclosure review is manual",
+      "command": null,
+      "exitCode": null,
+      "startedAt": null,
+      "endedAt": null,
+      "durationMs": null,
+      "stdout": null,
+      "stderrLog": null,
+      "stderr": null,
+      "assertions": []
+    },
+    {
+      "id": "J7.observe",
+      "result": "not-run",
+      "reason": "observability probe not implemented",
+      "command": null,
+      "exitCode": null,
+      "startedAt": null,
+      "endedAt": null,
+      "durationMs": null,
+      "stdout": null,
+      "stderrLog": null,
+      "stderr": null,
+      "assertions": []
+    },
+    {
+      "id": "J8.client",
+      "result": "not-run",
+      "reason": "client-shape probe not implemented",
+      "command": null,
+      "exitCode": null,
+      "startedAt": null,
+      "endedAt": null,
+      "durationMs": null,
+      "stdout": null,
+      "stderrLog": null,
+      "stderr": null,
+      "assertions": []
+    }
+  ],
+  "verdicts": {
+    "J1": "blocked",
+    "J2": "not-run",
+    "J4": "not-run",
+    "J6": "not-run"
+  },
+  "classification": "host-gate",
+  "caveats": [
+    "The host compatibility gate blocked J1.install; no exemption was granted by this script.",
+    "J6 used the published 0.5.1 tarball as --previous; no persisted data/migration was exercised."
+  ],
+  "limitations": [
+    "J3/J5/J7/J8 are not covered by journey-runtime.",
+    "This is a local-directory install (`dsh plugin add <dir>`), not a registry tarball install."
+  ],
+  "summary": {
+    "checks": {
+      "pass": 1,
+      "warn": 0,
+      "fail": 0,
+      "blocked": 1,
+      "partial": 0,
+      "notRun": 8
+    },
+    "verdicts": {
+      "pass": 0,
+      "fail": 0,
+      "blocked": 1,
+      "partial": 0,
+      "notRun": 3
+    }
+  },
+  "conclusion": "flow-blocked"
+}

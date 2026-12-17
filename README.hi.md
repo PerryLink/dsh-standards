@@ -38,7 +38,7 @@ DSH अपनाव की गहराई के तीन स्तर है�
 
 | स्तर | मानक / अभ्यास | कौन-सा प्रश्न | वर्तमान स्थिति |
 |---|---|---|---|
-| 1 | **DSH-ENTRY, संगतता आधार** | क्या मौजूदा प्लगइन को कोड बदले बिना पहचाना, इंस्टॉल और बूट किया जा सकता है? | 18/18 `recognized`; base-only 10/18 के पास रनटाइम साक्ष्य (8 clean + 2 reject); वास्तविक web प्रोफ़ाइल 16/18 बिना चेतावनी और 2 host-gate reject (स्व-आकलन, स्वतंत्र समीक्षा नहीं); client 15/15 loaded; 18/18 clean अभी नहीं |
+| 1 | **DSH-ENTRY, संगतता आधार** | क्या मौजूदा प्लगइन को कोड बदले बिना पहचाना, इंस्टॉल और बूट किया जा सकता है? | 18/18 `recognized`; 0.3.0-rc.3 base-only 10/18 verified (2 clean + 8 gate-reject); 7 base partials वास्तविक web प्रोफ़ाइल में 7/7 verified (4 clean + 3 gate-reject, 3 exact-version exemption के साथ); संयुक्त 17 executed सभी target rows सक्रिय (6 clean + 11 gate-reject); client रनटाइम rc.3 पर नहीं दोहराया; 18/18 clean अभी नहीं |
 | 2 | **DSH-FLOW, उपयोग की सहजता** | क्या उपयोगकर्ता बिना किसी अप्रत्याशित बात के इंस्टॉल, कॉन्फ़िगर, उपयोग, रिकवर, अपग्रेड और अनइंस्टॉल कर सकता है? | draft; fixture पर J1/J2/J4/J6 **12 PASS**; J3/J7 fixture runtime; J5/J8 static preflight; 10 वास्तविक पैकेज **78 PASS / 4 FAIL / 2 blocked / 66 not-run** |
 | 3 | **DSH-BOOST, त्वरण** | क्या प्लगइन Cordis के मूल तत्वों (effect, inject, volatile, इवेंट, seam, job, सीमित समानांतरता) से विकास और उपयोग को मापने योग्य रूप से सस्ता बनाता है? | draft; LEV-1–8 **8/8 measured** (loader / context / provider-capture / synthetic timer; उत्पादन आधार-रेखा नहीं) |
 | 4 | **DSH-CRAFT, इंजीनियरिंग शिल्प** (ऑर्थोगोनल ट्रैक) | क्या रिपॉज़िटरी/पैकेज दीर्घकाल तक बना रह सकता है (AGENTS, परीक्षण, कवरेज, रिलीज़, स्व-निहित निर्भरताएँ, UI शिल्प)? | v0.1-draft; 5 tiers में CR-01–CR-37; `bin/dsh-craft.mjs` स्थिर जाँच चलाता है और runtime मदों को `not-run` बताता है |
@@ -51,7 +51,7 @@ npm पर पुराना आरक्षण `dsh-standards@0.0.3` केव
 
 ### 1.8.0 की क्षमताएँ (2026-12-16)
 
-- **वर्तमान एंकर**: DSH `0.3.0-rc.3` (tag `181d6850`) / vendored Cordis `4.2.1` (upstream `4.0.0-rc.12`) / Node `^24.22.3 || >=26.13.1`। 0.3.0-rc.3 का ENTRY base-only runtime स्थानीय रूप से फिर चलाया गया (0 verified / 17 partial / 1 external error); web/FLOW/BOOST फिर नहीं चले, इसलिए पुराने आँकड़ों की तारीख बनी रहती है।
+- **वर्तमान एंकर**: DSH `0.3.0-rc.3` (tag `181d6850`) / vendored Cordis `4.2.1` (upstream `4.0.0-rc.12`) / Node `^24.22.3 || >=26.13.1`। 0.3.0-rc.3 का ENTRY base-only runtime स्थानीय रूप से फिर चलाया गया (10 verified / 7 partial / 1 external error); 7 base partials वास्तविक web प्रोफ़ाइल में सत्यापित (संयुक्त 17 executed: 6 clean + 11 gate-reject); BOOST LEV-1/2/4/5/8 फिर चला (LEV-4 refuted); FLOW का उपसमूह फिर चला (देखें `40-checker/results/flow/real-0.3.0-rc.3/`; अधूरी पंक्तियाँ pass नहीं); sample20/60 फिर नहीं चले। पुराने आँकड़ों की तारीख बनी रहती है।
 - **`dsh-standards compat <dir>`** `engines.dsh`/DSH peers से स्वीकृत जारी होस्ट दिखाता है और पैकेज-घोषित साक्ष्य को स्वीकृति से अलग रखता है। `<0.3.0` `0.3.0-rc.*` को स्वीकार करता है; केवल 0.2 बैंड के लिए `<0.3.0-0` चाहिए। स्रोत: `spec/releases.json`।
 - **`compat --target-host <v>` / `profile` / `preset` / `skill`**: `target-host` एक विशिष्ट होस्ट जाँचता है (तालिका से बाहर भी); `profile` profile/bundle ढाँचे की स्थिर जाँच करता है (`profile-conformance/1`; होस्ट संयोजन `not-run` ही रहता है); `preset` `@deepseek-ai/dsh-agent-preset` के `config.id`/`plugins` जाँचता है (`preset-shape/1`); `skill` शीर्ष-स्तरीय skills का frontmatter/name/invocation जाँचता है (`skill-shape/1`)। देखें `docs/artifacts.md`।
 - **`dsh-standards readiness <dir>`** `spec/upgrade-queue.json` की कतार, रेंज स्वीकृति, घोषित साक्ष्य और माइग्रेशन को `upgrade-readiness/1` में जोड़ता है; `admitted-unverified` / `admitted-with-evidence` / `not-admitted` अलग रखता है। यह अभी भी runtime निष्कर्ष नहीं है।
@@ -62,9 +62,10 @@ npm पर पुराना आरक्षण `dsh-standards@0.0.3` केव
 
 ### वर्तमान ठोस आँकड़े
 
-> नीचे दिए 0.2.2-rc.3 के आँकड़े 2026-11-14 को एकत्र किए गए ऐतिहासिक साक्ष्य हैं। 0.3.0-rc.3 की base-only ENTRY रन [`fullbase-0.3.0-rc.3/REPORT.md`](40-checker/results/entry/18/fullbase-0.3.0-rc.3/REPORT.md) में है (**0 verified / 17 partial / 1 external error**; CI समकक्ष 17 executed + 1 blocked)। web/FLOW/BOOST फिर नहीं चले, इसलिए पुराने आँकड़े वर्तमान आधार-रेखा के साक्ष्य नहीं हैं।
+> नीचे दिए 0.2.2-rc.3 के आँकड़े 2026-11-14 को एकत्र किए गए ऐतिहासिक साक्ष्य हैं। 0.3.0-rc.3 की ENTRY सामग्री [`fullbase-0.3.0-rc.3/REPORT.md`](40-checker/results/entry/18/fullbase-0.3.0-rc.3/REPORT.md) (base-only **10 verified / 7 partial / 1 external error**) और `realweb-0.3.0-rc.3/` (7 base partials, वास्तविक web प्रोफ़ाइल में **7/7 verified**) में है; संयुक्त 17 executed सभी target rows सक्रिय हैं। BOOST `boost-0.3.0-rc.3/` में है। पुराने आँकड़े वर्तमान आधार-रेखा के साक्ष्य नहीं हैं।
 
-- 0.3.0-rc.3 ENTRY base-only (2026-12-16, स्थानीय): **0/18 verified, 17 partial, 1 external error**; compatibility **11 reject / 6 admit**, केवल 1 target row सक्रिय; यह 0.3.0 समर्थन का निर्णय नहीं है।
+- 0.3.0-rc.3 ENTRY (2026-12-17, स्थानीय): base-only **10/18 verified, 7 partial, 1 external error** (2 clean + 8 gate-reject; compatibility **11 reject / 6 admit**); 7 base partials वास्तविक web प्रोफ़ाइल में **7/7 verified** (4 clean + 3 gate-reject); संयुक्त 17 executed सभी target rows सक्रिय (**6 clean + 11 gate-reject**); यह 18/18 clean या 0.3.0 समर्थन का निर्णय नहीं है।
+- 0.3.0-rc.3 BOOST (2026-12-17): LEV-1/2/4/5/8 मापे गए; LEV-1/2/5/8 supported, **LEV-4 refuted** (Cordis 4.2.1 में `emit` सुनने वाले के throw के बाद भी बाद के listeners बुलाता है); LEV-3/6/7 नहीं दोहराए गए।
 - 18 पैकेज, entry static: **18/18 recognized, 0 clean**;
 - 18 पैकेज, DS-C static: **0 PASS / 9 WARN / 9 FAIL**;
 - 18 पैकेज, runtime base-only: **18/18 के पास कच्चा JSON; 10/18 G3 verified, 8 partial, 0 error**; host gate के बाद **8 clean + 2 reject + 8 partial**;
@@ -277,7 +278,7 @@ coverage: mandatory=5 pass=5 warn=0 fail=0 na=0 notRun=0
 <details>
 <summary>`18/18 recognized` और `18/18 clean` में क्या अंतर है?</summary>
 
-`recognized` स्थिर पहचान का पास है (`--entry-claim static`, केवल संरचनात्मक घोषणा, रनटाइम का दावा नहीं)। `clean` को रनटाइम साक्ष्य चाहिए: base-only 10/18 के पास रनटाइम साक्ष्य (8 clean + 2 reject), वास्तविक web प्रोफ़ाइल 16/18 बिना चेतावनी और 2 host-gate reject, और यह सब स्व-आकलन है, स्वतंत्र समीक्षा नहीं — इसलिए **18/18 clean अभी भी हासिल नहीं** और कोई दस्तावेज़ इसके विपरीत नहीं कहता। इसी तरह, `client-module-loaded` न UI उपयोगिता है न प्रमाणन।
+`recognized` स्थिर पहचान का पास है (`--entry-claim static`, केवल संरचनात्मक घोषणा, रनटाइम का दावा नहीं)। `clean` को रनटाइम साक्ष्य चाहिए: 0.3.0-rc.3 पर base-only 10/18 सत्यापित करता है (2 clean + 8 gate-reject) और वास्तविक web प्रोफ़ाइल 7 base partials सत्यापित करता है (4 clean + 3 gate-reject), कुल 17 executed में **6 clean**; और यह सब स्व-आकलन है, स्वतंत्र समीक्षा नहीं — इसलिए **18/18 clean अभी भी हासिल नहीं** और कोई दस्तावेज़ इसके विपरीत नहीं कहता। इसी तरह, `client-module-loaded` न UI उपयोगिता है न प्रमाणन।
 
 </details>
 
@@ -307,7 +308,7 @@ coverage: mandatory=5 pass=5 warn=0 fail=0 na=0 notRun=0
 - **न प्रमाणन, न सुरक्षा-ऑडिट।** रिपोर्ट गुणवत्ता का संकेत है, अनुपालन का प्रमाण नहीं; `A–D` गुणवत्ता ग्रेड हैं, `ENTRY` / `FLOW` / `BOOST` नहीं।
 - **कोई शुल्क नहीं, स्तरों की बिक्री नहीं, रैंकिंग की बिक्री नहीं।**
 - **स्थिर को कभी रनटाइम के रूप में नहीं लिखा जाता।**
-- **10/18 base-only को कभी 18/18 web/उत्पादन के रूप में नहीं लिखा जाता, और `client-module-loaded` को कभी UI या प्रमाणन के रूप में नहीं।**
+- **किसी base-only या gate-reject पंक्ति को कभी clean/web/उत्पादन के रूप में नहीं लिखा जाता, और `client-module-loaded` को कभी UI या प्रमाणन के रूप में नहीं।**
 - **आधिकारिक सिफ़ारिश या अपनाव, प्रमाणन, मान्यता या सुरक्षा-ऑडिट का दावा कभी नहीं।**
 - **MVP कवरेज की कमी**: `--scope mvp` केवल 8 ID कवर करता है (`DSC-03/10/11/12/13` बाहर हैं); उसका निर्णय `subset: "MVP-13"` और `level: null` है और उसे DS-C बैज की तरह उपयोग नहीं करना चाहिए।
 - **केवल पैकेज डायरेक्टरी**: लक्ष्य में `package.json` होना चाहिए; tarball समर्थन MVP का हिस्सा नहीं।

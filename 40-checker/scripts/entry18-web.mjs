@@ -18,11 +18,12 @@ import os from 'node:os'
 import path from 'node:path'
 import { spawnSync } from 'node:child_process'
 import { sanitizedEnv, scrubProcessEnv } from '../src/sandbox-env.mjs'
-import { fileURLToPath } from 'node:url'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 const STANDARDS = path.resolve(HERE, '..', '..')
 const DEFAULT_OUT = path.join(STANDARDS, '40-checker', 'results', 'entry', '18', 'realweb')
+const NPM = process.platform === 'win32' ? 'npm.cmd' : 'npm'
 
 function usage() {
   console.log(`usage: node 40-checker/scripts/entry18-web.mjs --id <id> --spec <spec> --pkg <name> [options]
@@ -35,6 +36,9 @@ function usage() {
   --dsh-root <dir>     installed @deepseek-ai/dsh package root
   --port <n>           web port (default: 18000 + pid % 1000)
   --boot-timeout <ms>  web boot budget (default 240000)
+  --exempt             write an exact-version profile exemption when G2 rejects
+                       the package, so target-row activation can be diagnosed
+                       (the row stays verified-gate-reject)
   --keep-work          keep the temp profile/package (debug)
   --help               show this help`)
 }
@@ -43,7 +47,7 @@ function parseArgs(argv) {
   const options = {
     id: null, spec: null, pkg: null, version: null, out: DEFAULT_OUT,
     dshRoot: null, port: 18000 + (process.pid % 1000),
-    bootTimeout: 240_000, keepWork: false,
+    bootTimeout: 240_000, keepWork: false, exempt: false,
   }
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i]
@@ -60,6 +64,7 @@ function parseArgs(argv) {
     else if (arg === '--dsh-root') options.dshRoot = path.resolve(next())
     else if (arg === '--port') options.port = Number(next())
     else if (arg === '--boot-timeout') options.bootTimeout = Number(next())
+    else if (arg === '--exempt') options.exempt = true
     else if (arg === '--keep-work') options.keepWork = true
     else if (arg === '--help' || arg === '-h') { usage(); process.exit(0) }
     else throw new Error(`unknown argument: ${arg}`)
@@ -88,6 +93,9 @@ function run(command, args, { cwd, timeout, env } = {}) {
     timeout,
     encoding: 'utf8',
     maxBuffer: 64 * 1024 * 1024,
+    // Node 24 refuses to spawn a `.cmd` shim without a shell; npm is a batch
+    // file on Windows. See the npm.cmd handling in entry18-ci.
+    ...(process.platform === 'win32' && command.endsWith('.cmd') ? { shell: true } : {}),
     env: sanitizedEnv({ NO_COLOR: '1', ...(process.env.DSH_HOME ? { DSH_HOME: process.env.DSH_HOME } : {}), ...env }),
   })
   return {
@@ -100,7 +108,7 @@ function run(command, args, { cwd, timeout, env } = {}) {
 }
 
 function defaultDshRoot() {
-  const root = run('npm', ['root', '-g'], { timeout: 60_000 })
+  const root = run(NPM, ['root', '-g'], { timeout: 60_000 })
   if (root.status !== 0) throw new Error(`npm root -g failed: ${root.stderr.trim()}`)
   return path.join(root.stdout.trim(), '@deepseek-ai', 'dsh')
 }
@@ -126,8 +134,8 @@ function fetchGithub(spec, destination) {
 }
 
 function fetchNpm(spec, work, destination) {
-  const pack = run('npm', ['pack', spec, '--pack-destination', work, '--json'], { timeout: 300_000 })
-  if (pack.status !== 0) throw new Error(`npm pack ${spec} failed: ${(pack.stderr || pack.stdout).trim().slice(-800)}`)
+  const pack = run(NPM, ['pack', spec, '--pack-destination', work, '--json'], { timeout: 300_000 })
+  if (pack.status !== 0) throw new Error(`npm pack ${spec} failed: ${(pack.stderr || pack.stdout || pack.error || '').trim().slice(-800)}`)
   let filename
   try {
     const parsed = JSON.parse(pack.stdout)
@@ -200,8 +208,15 @@ async function main() {
   try {
     const dshRoot = options.dshRoot ?? defaultDshRoot()
     const profileBoot = path.join(dshRoot, 'lib', 'profile-boot.js')
-    const appBoot = path.join(dshRoot, '..', 'dsh-app-boot', 'lib', 'index.js')
     if (!fs.existsSync(profileBoot)) throw new Error(`not a DSH install: ${profileBoot}`)
+    // A globally installed DSH keeps its dependencies nested under the package
+    // (Windows npm layout and most Linux global installs); a local install
+    // usually hoists them beside it. Resolve both, never assume one layout.
+    const appBoot = [
+      path.join(dshRoot, 'node_modules', '@deepseek-ai', 'dsh-app-boot', 'lib', 'index.js'),
+      path.join(dshRoot, '..', 'dsh-app-boot', 'lib', 'index.js'),
+    ].find((candidate) => fs.existsSync(candidate))
+    if (!appBoot) throw new Error(`cannot resolve @deepseek-ai/dsh-app-boot from ${dshRoot}`)
 
     const pkgDir = path.join(work, 'pkg')
     const fetched = options.spec.startsWith('github:')
@@ -221,11 +236,13 @@ async function main() {
     if (manifest.scripts) { delete manifest.scripts; rewrite.push('scripts') }
     if (rewrite.length) fs.writeFileSync(path.join(pkgDir, 'package.json'), `${JSON.stringify(manifest, null, 2)}\n`)
     row.method.manifestRewrite = rewrite.length ? `removed ${rewrite.join('+')}` : 'none'
-    const install = run('npm', ['install', '--omit=dev', '--ignore-scripts', '--legacy-peer-deps', '--no-package-lock', '--no-audit', '--no-fund'], { cwd: pkgDir, timeout: 300_000 })
-    if (install.status !== 0) throw new Error(`npm install in sample failed: ${(install.stderr || install.stdout).trim().slice(-800)}`)
+    const install = run(NPM, ['install', '--omit=dev', '--ignore-scripts', '--legacy-peer-deps', '--no-package-lock', '--no-audit', '--no-fund'], { cwd: pkgDir, timeout: 300_000 })
+    if (install.status !== 0) throw new Error(`npm install in sample failed: ${(install.stderr || install.stdout || install.error || '').trim().slice(-800)}`)
 
-    const { prepareProfile, runProfile } = await import(profileBoot)
-    const { loadOverlayPatches, composeEntries, loadLayeredEnv, evaluatePluginCompatibility, getDshRuntimeVersion } = await import(appBoot)
+    // Dynamic import needs a URL: a Windows drive path is parsed as a `c:`
+    // scheme by the ESM loader.
+    const { prepareProfile, runProfile } = await import(pathToFileURL(profileBoot).href)
+    const { loadOverlayPatches, composeEntries, loadLayeredEnv, evaluatePluginCompatibility, getDshRuntimeVersion } = await import(pathToFileURL(appBoot).href)
 
     // G2 is the host compatibility gate. The manual install bypasses `dsh plugin add`,
     // so evaluate it explicitly; a reject stays `verified-gate-reject`, not clean.
@@ -238,7 +255,7 @@ async function main() {
     const profile = prepareProfile('wr', true, 'web')
     const dest = path.join(profile.dir, 'node_modules', ...options.pkg.split('/'))
     fs.mkdirSync(path.dirname(dest), { recursive: true })
-    fs.symlinkSync(pkgDir, dest, 'dir')
+    fs.symlinkSync(pkgDir, dest, process.platform === 'win32' ? 'junction' : 'dir')
     const profilePkgPath = path.join(profile.dir, 'package.json')
     const profilePkg = JSON.parse(fs.readFileSync(profilePkgPath, 'utf8'))
     profilePkg.dependencies = { ...(profilePkg.dependencies || {}), [options.pkg]: `file:${pkgDir}` }
@@ -248,6 +265,15 @@ async function main() {
     const targets = targetRows(pkgDir, manifest, loadOverlayPatches, composeEntries)
     row.targetRows = targets.ids.size
     row.targetNames = targets.names.size
+    if (options.exempt && row.compatibility === 'reject') {
+      // The real profile enforces G2 and skips a rejected bundle. An explicit
+      // exact-version exemption is DSH's supported override; record it so the
+      // result can be read as "rows activate under an exemption", never as a
+      // clean gate-admitted run.
+      const key = `${manifest.name}@${manifest.version}`
+      fs.writeFileSync(path.join(profile.dir, 'compatibility.json'), `${JSON.stringify({ [key]: [getDshRuntimeVersion()] }, null, 2)}\n`)
+      row.method.exemption = 'exact-version'
+    }
 
     let timer
     const timeout = new Promise((_, reject) => {
@@ -282,7 +308,16 @@ async function main() {
       : row.rows.length > 0 ? 'partial' : 'failed'
     row.verdict = row.status === 'verified' && row.compatibility === 'reject' ? 'verified-gate-reject' : row.status
     if (row.status === 'partial') row.error = { stage: 'target-rows', message: 'some target rows did not activate' }
-    if (row.status === 'failed') row.error = { stage: 'target-rows', message: 'no target rows found in the booted tree' }
+    if (row.status === 'failed' && row.compatibility === 'reject' && !options.exempt) {
+      row.status = 'blocked'
+      row.verdict = 'blocked'
+      row.error = {
+        stage: 'compatibility-gate',
+        message: `${manifest.name}@${manifest.version} is rejected by the host compatibility gate; the real profile skipped the bundle before activation (rerun with --exempt for a diagnostic)`,
+      }
+    } else if (row.status === 'failed') {
+      row.error = { stage: 'target-rows', message: 'no target rows found in the booted tree' }
+    }
   } catch (error) {
     row.status = 'blocked'
     row.error = { stage: 'runner', message: redact(error.message) }

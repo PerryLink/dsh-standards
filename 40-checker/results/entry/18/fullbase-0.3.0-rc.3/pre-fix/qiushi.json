@@ -1,0 +1,96 @@
+{
+  "schema": "dsh-entry18-fullbase/1",
+  "id": "qiushi",
+  "name": "qiushi-dsh-evidence-audit",
+  "version": "0.1.0",
+  "source": "npm",
+  "spec": "qiushi-dsh-evidence-audit",
+  "profile": "base",
+  "base": {
+    "layer": "dsh-base/cordis.patch.yml",
+    "webLayer": false,
+    "webLayerPath": null
+  },
+  "environment": "local",
+  "dshVersion": "0.3.0-rc.3",
+  "dshVersionExpected": "0.3.0-rc.3",
+  "host": {
+    "packageRoot": "/mnt/c/Users/zzhdz/AppData/Roaming/npm/node_modules/@deepseek-ai/dsh",
+    "depsRoot": "/mnt/c/Users/zzhdz/AppData/Roaming/npm/node_modules/@deepseek-ai/dsh/node_modules",
+    "appBoot": "/mnt/c/Users/zzhdz/AppData/Roaming/npm/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai/dsh-app-boot/lib/index.js",
+    "basePatch": "/mnt/c/Users/zzhdz/AppData/Roaming/npm/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai/dsh-base/cordis.patch.yml",
+    "webPatch": null
+  },
+  "startedAt": "2026-12-16T11:11:58.684Z",
+  "finishedAt": "2026-12-16T11:12:40.629Z",
+  "elapsedMs": 41945,
+  "fixture": "published-tarball",
+  "artifact": {
+    "requested": "qiushi-dsh-evidence-audit@0.1.0",
+    "resolved": "published-tarball",
+    "reason": "source=npm: the registry tarball is the installable artifact",
+    "manifestName": "qiushi-dsh-evidence-audit",
+    "manifestVersion": "0.1.0",
+    "versionMatches": true,
+    "nameMatches": true,
+    "publishedRepository": null,
+    "tarball": "qiushi-dsh-evidence-audit-0.1.0.tgz",
+    "repository": null
+  },
+  "installScripts": "skipped",
+  "installCommand": "npm install --omit=dev --ignore-scripts --legacy-peer-deps --no-package-lock --no-audit --no-fund",
+  "manifestRewrite": "removed devDependencies+scripts",
+  "install": {
+    "command": "npm install --omit=dev --ignore-scripts --legacy-peer-deps --no-package-lock --no-audit --no-fund",
+    "status": "ok",
+    "elapsedMs": 191,
+    "scripts": "skipped"
+  },
+  "status": "partial",
+  "verdict": "partial",
+  "g3State": "partial",
+  "g3Rows": 1,
+  "g3Active": 0,
+  "compatibility": "admit",
+  "exitCode": 2,
+  "smoke": {
+    "schema": "dsh-bundle-smoke/1",
+    "package": "qiushi-dsh-evidence-audit",
+    "version": "0.1.0",
+    "g0": {
+      "patchFiles": 1,
+      "parsed": true
+    },
+    "g1": {
+      "rows": 105,
+      "targetRows": 1,
+      "warnings": []
+    },
+    "g2": {
+      "compatibility": "admit"
+    },
+    "g3": {
+      "state": "partial",
+      "rows": [
+        {
+          "id": "include:qiushi-evidence-audit",
+          "state": null,
+          "disabled": false
+        }
+      ],
+      "active": 0
+    },
+    "g4": {
+      "hasClient": false,
+      "clientExport": false,
+      "rootRows": [
+        {
+          "id": "qiushi-evidence-audit",
+          "name": "qiushi-dsh-evidence-audit"
+        }
+      ],
+      "ok": true
+    }
+  },
+  "error": null
+}

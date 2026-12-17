@@ -1,21 +1,32 @@
-# Runtime G0–G3: run (base-only)
+# Runtime G0–G3: run (base-only + real web profile)
 
-## Current: 0.3.0-rc.3 local base-only r1 (2026-12-16)
+## Current: 0.3.0-rc.3 base-only + real web profile (2026-12-17)
 
-Status: **run — 18/18 rows = 0 verified / 17 partial / 0 failed / 1 external
-fixture error** against `@deepseek-ai/dsh@0.3.0-rc.3` (base-only, no web
-layer). The error is the known deleted `YuJunZhiXue/dsh-purge` upstream; its CI
-equivalent is the externally **blocked** row (17 executed + 1 blocked). This
-directory preserves the raw local `--all` error rather than relabelling it.
-The compatibility gate rejected 11 of the 17 executed rows and admitted 6, but
-only one target row (`liguobao__ds-harness-remote`, 1/2) was active; no sample
-reached G3 `verified`. Evidence and method:
-`fullbase-0.3.0-rc.3/REPORT.md` + `fullbase-0.3.0-rc.3/<id>.json` +
-`fullbase-0.3.0-rc.3/summary.json`.
+Status: **base-only 18/18 rows = 10 verified / 7 partial / 0 failed / 1
+external fixture error** against `@deepseek-ai/dsh@0.3.0-rc.3`; the seven base
+partials are **verified in the real web profile** (`realweb-0.3.0-rc.3/`).
+Combined: **17 executed rows all target-row active — 6 clean + 11
+`verified-gate-reject`**; the 18th row is the known deleted
+`YuJunZhiXue/dsh-purge` fixture (raw local error; CI-equivalent blocked).
+Base compatibility: 11 reject / 6 admit. Base verified rows: 2 clean
+(`qiushi`, `status-rotator`) + 8 gate-reject.
 
-This is a base-only result, **not** a web-profile/FLOW/BOOST rerun and not a
-0.3.0 support verdict. The 0.2.2-rc.3 rows below are history and are `stale`
-for the current anchor (`SUPPORTED.md` §4); do not cite them as current runtime.
+The 2026-12-16 pre-fix run (0 verified / 17 partial / 1 error) is preserved in
+`fullbase-0.3.0-rc.3/pre-fix/`. Its root cause was a harness resolution gap: the
+Windows-installed DSH has no Linux native loader binding, so the `--bare` farm
+anchor was ignored and the smoke config had no project `node_modules`; target
+rows failed to import. The fix is in `bundle-smoke.mjs` (project scope),
+covered by `bundle-smoke.test.mjs`. Evidence and method:
+`fullbase-0.3.0-rc.3/REPORT.md`, `summary.json`, `combined-summary.json`,
+`realweb-0.3.0-rc.3/REPORT.md` and its `summary.json`.
+
+Three of the ten FLOW samples were rerun in `../flow/real-0.3.0-rc.3/`
+(`qiushi`/`status-rotator` pass J1/J2/J4, `ci-diet` host-gate blocked; not
+sandbox-attested, no FLOW `runtime` conclusion). BOOST LEV-1/2/4/5/8 was rerun
+in `../../boost-0.3.0-rc.3/` (LEV-4 refuted by Cordis 4.2.1 `emit` semantics).
+sample20/60 were not rerun. This is **not** 18/18 clean or a 0.3.0 support
+verdict. The 0.2.2-rc.3 rows below are history and are `stale` for the current
+anchor (`SUPPORTED.md` §4); do not cite them as current runtime.
 
 ## History: rc3 r2 (2026-11-14, `dsh 0.2.2-rc.3`)
 

@@ -39,7 +39,7 @@ DSH 插件的采用深度分三层，每层一个问题、一套证据状态，*
 
 | 层 | 规范/实践 | 回答什么问题 | 当前状态 |
 |---|---|---|---|
-| 1 | **DSH-ENTRY 入门规范** | 现有插件能否不改代码就被识别、安装、启动？ | 18/18 `recognized`；base-only 10/18 有 runtime 证据（8 clean + 2 reject）；real web profile 16/18 无告警、2 个 host-gate reject（自评，无独立复核）；client 15/15 loaded；18/18 clean 未达成 |
+| 1 | **DSH-ENTRY 入门规范** | 现有插件能否不改代码就被识别、安装、启动？ | 18/18 `recognized`；0.3.0-rc.3 base-only 10/18 verified（2 clean + 8 gate-reject）；7 个 base partial 在真实 web profile 7/7 verified（4 clean + 3 gate-reject，其中 3 行用 exact-version exemption）；合并 17 executed 全部 target rows active（6 clean + 11 gate-reject）；client 运行时未在 rc.3 重跑；18/18 clean 未达成 |
 | 2 | **DSH-FLOW 顺畅规范** | 用户能否安装、配置、使用、恢复、升级、卸载而不出意外？ | draft；fixture 上 J1/J2/J4/J6 **12 PASS**；J3/J7 fixture runtime；J5/J8 static preflight；10 个真实包 **78 PASS / 4 FAIL / 2 blocked / 66 not-run** |
 | 3 | **DSH-BOOST 加速实践** | 插件是否用 Cordis 原语（effect、inject、volatile、事件、seam、job、有界并行）让开发和使用可测量地更省？ | draft；LEV-1–8 **8/8 measured**（loader / context / provider-capture / synthetic timer；非生产基线） |
 | 4 | **DSH-CRAFT 工程工艺规范**（正交 track） | 这个仓/包本身能否长期维护（AGENTS、测试、覆盖率、发布、依赖自包含、UI 工艺等）？ | v0.1-draft；CR-01–CR-37、5 个 tier；`bin/dsh-craft.mjs` 静态检查，运行类项 `not-run` |
@@ -48,7 +48,7 @@ DSH 插件的采用深度分三层，每层一个问题、一套证据状态，*
 
 ### 1.8.0 新能力（2026-12-16）
 
-- **当前基线**：DSH `0.3.0-rc.3`（tag `181d6850`）/ vendored Cordis `4.2.1`（上游 `4.0.0-rc.12`）/ Node `^24.22.3 || >=26.13.1`。0.3.0-rc.3 的 ENTRY base-only 已本地重跑（0 verified / 17 partial / 1 external error）；web/FLOW/BOOST 仍未重跑，旧数字按日期标注。
+- **当前基线**：DSH `0.3.0-rc.3`（tag `181d6850`）/ vendored Cordis `4.2.1`（上游 `4.0.0-rc.12`）/ Node `^24.22.3 || >=26.13.1`。0.3.0-rc.3 的 ENTRY base-only 已本地重跑（10 verified / 7 partial / 1 external error）；7 个 base partial 在真实 web profile 验证（合并 17 executed：6 clean + 11 gate-reject）；BOOST LEV-1/2/4/5/8 已重跑（LEV-4 refuted）；FLOW 已重跑部分样本（见 `40-checker/results/flow/real-0.3.0-rc.3/`，未完成的行不写成 pass）；sample20/60 未重跑。旧数字按日期标注。
 - **`dsh-standards compat <dir>`**：列出 `engines.dsh`/DSH peer 范围放行的已发行宿主，并把 package-declared evidence 与放行分开。`<0.3.0` 会放行 `0.3.0-rc.*`；只支持 0.2 线要写 `<0.3.0-0`。数据源是 `spec/releases.json`（27 个 0.2/0.3 版本，含首见 tag/commit/Cordis/Node）。
 - **`dsh-standards compat --target-host <v>` / `profile` / `preset` / `skill`**：`target-host` 把放行判断对准一个目标版本（可不在 releases 表内）；`profile` 做 profile/bundle 结构静态预检（`profile-conformance/1`，宿主组合仍是 `not-run`）；`preset` 检查 `@deepseek-ai/dsh-agent-preset` 的 `config.id`/`plugins`（`preset-shape/1`）；`skill` 检查顶层 skill 的 frontmatter/name/invocation（`skill-shape/1`）。见 `docs/artifacts.md`。
 - **`dsh-standards readiness <dir>`**：把 `spec/upgrade-queue.json` 的版本队列、范围放行、package-declared evidence 与迁移扫描合成 `upgrade-readiness/1`；区分 `admitted-unverified` / `admitted-with-evidence` / `not-admitted`。**仍然不是 runtime 结论**。
@@ -71,9 +71,10 @@ npm 上的旧占位 `dsh-standards@0.0.3` 只是名字预留，这条 1.x 线取
 
 ### 当前硬数据
 
-> 以下 0.2.2-rc.3 数字是 2026-11-14 的历史证据；`0.3.0-rc.3` 的 base-only ENTRY 重跑见 [`fullbase-0.3.0-rc.3/REPORT.md`](40-checker/results/entry/18/fullbase-0.3.0-rc.3/REPORT.md)（**0 verified / 17 partial / 1 external error**；CI 等价 17 executed + 1 blocked）。web/FLOW/BOOST 未重跑，不能把这些旧数字当成当前版本的结论。
+> 以下 0.2.2-rc.3 数字是 2026-11-14 的历史证据；`0.3.0-rc.3` 的 ENTRY 证据见 [`fullbase-0.3.0-rc.3/REPORT.md`](40-checker/results/entry/18/fullbase-0.3.0-rc.3/REPORT.md)（base-only **10 verified / 7 partial / 1 external error**；7 个 base partial 在 `realweb-0.3.0-rc.3/` 真实 web profile **7/7 verified**；合并 17 executed 全部 target-row active）。BOOST 见 `boost-0.3.0-rc.3/`。不能把这些旧 0.2.2 数字当成当前版本的结论。
 
-- 0.3.0-rc.3 ENTRY base-only（2026-12-16，本地）：**0/18 verified、17 partial、1 external fixture error**；compatibility **11 reject / 6 admit**，仅 1 个 target row active；不是 0.3.0 支持结论。
+- 0.3.0-rc.3 ENTRY（2026-12-17，本地）：base-only **10/18 verified、7 partial、1 external fixture error**（2 clean + 8 gate-reject；compatibility **11 reject / 6 admit**）；7 个 base partial 在真实 web profile **7/7 verified**（4 clean + 3 gate-reject）；合并 17 executed 全部 target rows active（**6 clean + 11 gate-reject**）；不是 18/18 clean 或 0.3.0 支持结论。
+- 0.3.0-rc.3 BOOST（2026-12-17）：LEV-1/2/4/5/8 measured；LEV-1/2/5/8 supported，**LEV-4 refuted**（Cordis 4.2.1 的 `emit` 在监听器抛错后仍调用后续监听器）；LEV-3/6/7 未重跑。
 - 18 包 entry static：**18/18 recognized，0 clean**；
 - 18 包 DS-C static：**0 PASS / 9 WARN / 9 FAIL**；
 - 18 包 base-only runtime：**18/18 有原始 JSON；10/18 G3 verified，8 partial，0 error**；host gate 后 **8 clean + 2 reject + 8 partial**；
@@ -320,7 +321,7 @@ coverage: mandatory=5 pass=5 warn=0 fail=0 na=0 notRun=0
 <details>
 <summary>`18/18 recognized` 和 `18/18 clean` 差在哪？</summary>
 
-`recognized` 是静态识别通过（`--entry-claim static`，只声明结构，不声明运行）。`clean` 需要运行时证据：base-only 10/18 有 runtime 证据（8 clean + 2 reject），real web profile 16/18 无告警、2 个是 host-gate reject，而且这些是自评、没有独立复核——所以 **18/18 clean 仍未达成**，文档里也不会写成达成。同理，`client-module-loaded` 不等于 UI 可用，更不等于认证。
+`recognized` 是静态识别通过（`--entry-claim static`，只声明结构，不声明运行）。`clean` 需要运行时证据：0.3.0-rc.3 的 base-only 验证了 10/18（2 clean + 8 gate-reject），真实 web profile 验证了 7 个 base partial（4 clean + 3 gate-reject），合并 17 executed 中 **6 clean**；而且这些是自评、没有独立复核——所以 **18/18 clean 仍未达成**，文档里也不会写成达成。同理，`client-module-loaded` 不等于 UI 可用，更不等于认证。
 
 </details>
 
@@ -350,7 +351,7 @@ coverage: mandatory=5 pass=5 warn=0 fail=0 na=0 notRun=0
 - **不做认证，也不做安全审计。** 报告是质量信号，不是合规证明；`A–D` 是质量等级，不是 `ENTRY` / `FLOW` / `BOOST`。
 - **不收费、不卖等级、不卖排名。**
 - **不把 static 写成 runtime。**
-- **不把 10/18 base-only 写成 18/18 web/生产；不把 `client-module-loaded` 写成 UI/认证。**
+- **不把 base-only 或 gate-reject 行写成 clean/web/生产；不把 `client-module-loaded` 写成 UI/认证。**
 - **不声称官方推荐或采纳；不声称认证 / 认可 / 安全审计。**
 - **MVP 覆盖缺口**：`--scope mvp` 只落 8 个 ID，`DSC-03/10/11/12/13` 不在其中；它的结论是 `subset: "MVP-13"`、`level: null`，不得当 DS-C 徽章用。
 - **只吃包目录**：目标必须是含 `package.json` 的目录；tarball 支持不在 MVP 里。

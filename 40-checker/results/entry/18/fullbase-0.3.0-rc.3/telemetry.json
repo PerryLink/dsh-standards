@@ -21,9 +21,9 @@
     "basePatch": "/mnt/c/Users/zzhdz/AppData/Roaming/npm/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai/dsh-base/cordis.patch.yml",
     "webPatch": null
   },
-  "startedAt": "2026-12-16T11:13:53.790Z",
-  "finishedAt": "2026-12-16T11:14:28.060Z",
-  "elapsedMs": 34270,
+  "startedAt": "2026-12-17T04:43:42.915Z",
+  "finishedAt": "2026-12-17T04:43:59.778Z",
+  "elapsedMs": 16863,
   "fixture": "published-tarball",
   "artifact": {
     "requested": "dsh-telemetry-redactor@0.1.0",
@@ -43,16 +43,16 @@
   "install": {
     "command": "npm install --omit=dev --ignore-scripts --legacy-peer-deps --no-package-lock --no-audit --no-fund",
     "status": "ok",
-    "elapsedMs": 317,
+    "elapsedMs": 233,
     "scripts": "skipped"
   },
-  "status": "partial",
-  "verdict": "partial",
-  "g3State": "partial",
+  "status": "verified",
+  "verdict": "verified-gate-reject",
+  "g3State": "verified",
   "g3Rows": 1,
-  "g3Active": 0,
+  "g3Active": 1,
   "compatibility": "reject",
-  "exitCode": 2,
+  "exitCode": 0,
   "smoke": {
     "schema": "dsh-bundle-smoke/1",
     "package": "dsh-telemetry-redactor",
@@ -70,15 +70,15 @@
       "compatibility": "reject"
     },
     "g3": {
-      "state": "partial",
+      "state": "verified",
       "rows": [
         {
           "id": "include:telemetry-redactor",
-          "state": null,
+          "state": 2,
           "disabled": false
         }
       ],
-      "active": 0
+      "active": 1
     },
     "g4": {
       "hasClient": false,

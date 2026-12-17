@@ -38,7 +38,7 @@ DSH adoption depth has three levels, each with its own question and evidence voc
 
 | Layer | Specification / practice | Question it answers | Current state |
 |---|---|---|---|
-| 1 | **DSH-ENTRY basics** | Can an existing plugin be recognized, installed, and booted without changing its code? | 18/18 `recognized`; base-only 10/18 carry runtime evidence (8 clean + 2 reject); real web profile 16/18 warning-free with 2 host-gate rejects (self-assessed, no independent review); client 15/15 loaded; 18/18 clean not achieved |
+| 1 | **DSH-ENTRY basics** | Can an existing plugin be recognized, installed, and booted without changing its code? | 18/18 `recognized`; 0.3.0-rc.3 base-only 10/18 verified (2 clean + 8 gate-reject); the 7 base partials are 7/7 verified in the real web profile (4 clean + 3 gate-reject, 3 of them with an exact-version exemption); combined 17 executed rows all target-row active (6 clean + 11 gate-reject); client runtime not rerun at rc.3; 18/18 clean not achieved |
 | 2 | **DSH-FLOW smoothness** | Can a user install, configure, use, recover, upgrade, and uninstall the plugin without surprises? | draft; J1/J2/J4/J6 **12 PASS** on fixtures; J3/J7 fixture runtime; J5/J8 static preflight; 10 real packages **78 PASS / 4 FAIL / 2 blocked / 66 not-run** |
 | 3 | **DSH-BOOST acceleration** | Does the plugin use Cordis primitives (effect, inject, volatile, events, seams, jobs, bounded parallelism) to make development and use measurably cheaper? | draft; LEV-1–8 **8/8 measured** (loader / context / provider-capture / synthetic timer; not a production baseline) |
 | 4 | **DSH-CRAFT engineering craft** (orthogonal track) | Can the repository/package itself be maintained long term (AGENTS, tests, coverage, releases, self-contained dependencies, UI craft)? | v0.1-draft; CR-01–CR-37 across 5 tiers; `bin/dsh-craft.mjs` runs static checks and reports runtime items as `not-run` |
@@ -51,7 +51,7 @@ The anchor is recorded in every report, not in `spec/levels.json` (the checker r
 
 ### 1.8.0 capabilities (2026-12-16)
 
-- **Current anchor**: DSH `0.3.0-rc.3` (tag `181d6850`) / vendored Cordis `4.2.1` (upstream `4.0.0-rc.12`) / Node `^24.22.3 || >=26.13.1`. The 0.3.0-rc.3 ENTRY base-only runtime was re-run locally (0 verified / 17 partial / 1 external error); web/FLOW/BOOST have not been re-run, so older numbers remain dated.
+- **Current anchor**: DSH `0.3.0-rc.3` (tag `181d6850`) / vendored Cordis `4.2.1` (upstream `4.0.0-rc.12`) / Node `^24.22.3 || >=26.13.1`. The 0.3.0-rc.3 ENTRY base-only runtime was re-run locally (10 verified / 7 partial / 1 external error); the 7 base partials are verified in the real web profile (combined 17 executed rows: 6 clean + 11 gate-reject); BOOST LEV-1/2/4/5/8 was rerun (LEV-4 refuted); FLOW was rerun for a subset (see `40-checker/results/flow/real-0.3.0-rc.3/`; unfinished rows are not passes); sample20/60 have not been rerun.
 - **`dsh-standards compat <dir>`** lists the released hosts admitted by the `engines.dsh`/DSH peer range, keeping package-declared evidence separate from admission. `<0.3.0` admits `0.3.0-rc.*`; only a 0.2 support band needs `<0.3.0-0`. Source data: `spec/releases.json` (27 0.2/0.3 versions with tags, commits, Cordis and Node).
 - **`dsh-standards compat --target-host <v>` / `profile` / `preset` / `skill`**: `target-host` evaluates one specific target (it may be outside the releases table); `profile` statically checks a profile/bundle manifest and patch shape (`profile-conformance/1`; host composition remains `not-run`); `preset` checks `@deepseek-ai/dsh-agent-preset` `config.id`/`plugins` (`preset-shape/1`); `skill` checks top-level skill frontmatter/name/invocation (`skill-shape/1`). See `docs/artifacts.md`.
 - **`dsh-standards readiness <dir>`** combines the `spec/upgrade-queue.json` host queue, range admission, package-declared evidence and the migration scan into `upgrade-readiness/1`; it distinguishes `admitted-unverified` / `admitted-with-evidence` / `not-admitted`. It is still not a runtime conclusion.
@@ -68,9 +68,10 @@ The anchor is recorded in every report, not in `spec/levels.json` (the checker r
 
 ### Current hard numbers
 
-> The 0.2.2-rc.3 numbers below are historical evidence collected on 2026-11-14. A 0.3.0-rc.3 base-only ENTRY run is in [`fullbase-0.3.0-rc.3/REPORT.md`](40-checker/results/entry/18/fullbase-0.3.0-rc.3/REPORT.md) (**0 verified / 17 partial / 1 external error**; CI equivalent 17 executed + 1 blocked). Web/FLOW/BOOST have not been rerun, so the old numbers are not evidence for the current baseline.
+> The 0.2.2-rc.3 numbers below are historical evidence collected on 2026-11-14. The 0.3.0-rc.3 ENTRY evidence is in [`fullbase-0.3.0-rc.3/REPORT.md`](40-checker/results/entry/18/fullbase-0.3.0-rc.3/REPORT.md) (base-only **10 verified / 7 partial / 1 external error**) and `realweb-0.3.0-rc.3/` (the 7 base partials, **7/7 verified** in the real web profile); combined 17 executed rows all target-row active. BOOST is in `boost-0.3.0-rc.3/`. The old numbers are not evidence for the current baseline.
 
-- 0.3.0-rc.3 ENTRY base-only (2026-12-16, local): **0/18 verified, 17 partial, 1 external fixture error**; compatibility **11 reject / 6 admit**, only 1 target row active; not a 0.3.0 support verdict.
+- 0.3.0-rc.3 ENTRY (2026-12-17, local): base-only **10/18 verified, 7 partial, 1 external fixture error** (2 clean + 8 gate-reject; compatibility **11 reject / 6 admit**); the 7 base partials are **7/7 verified** in the real web profile (4 clean + 3 gate-reject); combined 17 executed rows all target-row active (**6 clean + 11 gate-reject**); not an 18/18-clean or 0.3.0-support verdict.
+- 0.3.0-rc.3 BOOST (2026-12-17): LEV-1/2/4/5/8 measured; LEV-1/2/5/8 supported, **LEV-4 refuted** (Cordis 4.2.1 `emit` still calls later listeners after a listener throws); LEV-3/6/7 not rerun.
 - 18 packages, entry static: **18/18 recognized, 0 clean**;
 - 18 packages, DS-C static: **0 PASS / 9 WARN / 9 FAIL**;
 - 18 packages, base-only runtime: **18/18 raw JSON present; 10/18 G3 verified, 8 partial, 0 error**; after the host gate **8 clean + 2 reject + 8 partial**;
@@ -292,7 +293,7 @@ No. The project describes itself as **non-official, not a certification, not a s
 <details>
 <summary>What is the difference between `18/18 recognized` and `18/18 clean`?</summary>
 
-`recognized` is a static recognition pass (`--entry-claim static`, structural claim only, no runtime claim). `clean` needs runtime evidence: base-only 10/18 carry runtime evidence (8 clean + 2 reject), the real web profile has 16/18 warning-free with 2 host-gate rejects, and all of that is self-assessed without independent review — so **18/18 clean is still not achieved**, and no document claims otherwise. Likewise, `client-module-loaded` means neither UI usability nor certification.
+`recognized` is a static recognition pass (`--entry-claim static`, structural claim only, no runtime claim). `clean` needs runtime evidence: at 0.3.0-rc.3, base-only verifies 10/18 (2 clean + 8 gate-reject) and the real web profile verifies the 7 base partials (4 clean + 3 gate-reject), for 17 executed rows and **6 clean** overall; all of that is self-assessed without independent review — so **18/18 clean is still not achieved**, and no document claims otherwise. Likewise, `client-module-loaded` means neither UI usability nor certification.
 
 </details>
 
@@ -322,7 +323,7 @@ This repository is the specification text plus the checker and the level audit; 
 - **No certification and no security audit.** A report is a quality signal, not a compliance proof; `A–D` are quality grades, not `ENTRY` / `FLOW` / `BOOST`.
 - **No fees, no level sales, no ranking sales.**
 - **Never writes static up as runtime.**
-- **Never writes 10/18 base-only up as 18/18 web/production, and never writes `client-module-loaded` up as UI or certification.**
+- **Never writes a base-only or gate-rejected row up as clean/web/production, and never writes `client-module-loaded` up as UI or certification.**
 - **Never claims official recommendation or adoption, certification, accreditation, or a security audit.**
 - **MVP coverage gap**: `--scope mvp` covers only 8 IDs (`DSC-03/10/11/12/13` are outside it); its verdict is `subset: "MVP-13"` with `level: null` and must not be used as a DS-C badge.
 - **Package directories only**: the target must be a directory containing `package.json`; tarball support is not part of the MVP.

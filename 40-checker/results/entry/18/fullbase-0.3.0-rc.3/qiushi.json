@@ -21,9 +21,9 @@
     "basePatch": "/mnt/c/Users/zzhdz/AppData/Roaming/npm/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai/dsh-base/cordis.patch.yml",
     "webPatch": null
   },
-  "startedAt": "2026-12-16T11:11:58.684Z",
-  "finishedAt": "2026-12-16T11:12:40.629Z",
-  "elapsedMs": 41945,
+  "startedAt": "2026-12-17T04:43:30.518Z",
+  "finishedAt": "2026-12-17T04:43:48.243Z",
+  "elapsedMs": 17725,
   "fixture": "published-tarball",
   "artifact": {
     "requested": "qiushi-dsh-evidence-audit@0.1.0",
@@ -43,16 +43,16 @@
   "install": {
     "command": "npm install --omit=dev --ignore-scripts --legacy-peer-deps --no-package-lock --no-audit --no-fund",
     "status": "ok",
-    "elapsedMs": 191,
+    "elapsedMs": 238,
     "scripts": "skipped"
   },
-  "status": "partial",
-  "verdict": "partial",
-  "g3State": "partial",
+  "status": "verified",
+  "verdict": "verified",
+  "g3State": "verified",
   "g3Rows": 1,
-  "g3Active": 0,
+  "g3Active": 1,
   "compatibility": "admit",
-  "exitCode": 2,
+  "exitCode": 0,
   "smoke": {
     "schema": "dsh-bundle-smoke/1",
     "package": "qiushi-dsh-evidence-audit",
@@ -70,15 +70,15 @@
       "compatibility": "admit"
     },
     "g3": {
-      "state": "partial",
+      "state": "verified",
       "rows": [
         {
           "id": "include:qiushi-evidence-audit",
-          "state": null,
+          "state": 2,
           "disabled": false
         }
       ],
-      "active": 0
+      "active": 1
     },
     "g4": {
       "hasClient": false,

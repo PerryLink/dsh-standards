@@ -1,7 +1,7 @@
 {
   "schema": "dsh-reference-suite/1",
-  "version": "1.2.1",
-  "updatedAt": "2026-12-16",
+  "version": "1.2.2",
+  "updatedAt": "2026-12-17",
   "anchors": {
     "dsh": "0.3.0-rc.3",
     "dshCommit": "181d6850adc0aee018af2e4d66def7f42f23e3be",
@@ -34,6 +34,7 @@
     "Synthetic fixtures prove a parser/checker path, not ecosystem behavior.",
     "The 18-package batch is static recognition plus base-only runtime; it is not 18/18 production.",
     "1.2.0 anchor change (2026-12-16): anchors moved to dsh 0.3.0-rc.3 / vendored cordis 4.2.1 (upstream 4.0.0-rc.12) / node ^24.22.3 || >=26.13.1. The 11 expected results are unchanged but were frozen under the 0.2.2-alpha.2 / cordis 4.0.6-alpha.1 anchors.",
-    "1.2.1 supplement (2026-12-16): a local base-only ENTRY run now carries the 0.3.0-rc.3 anchor at 40-checker/results/entry/18/fullbase-0.3.0-rc.3/ (0 verified / 17 partial / 1 external fixture error; CI-equivalent 17 executed + 1 blocked). The suite's 11 expected results were not re-run and remain 0.2.2-era; this supplement does not claim a 0.3.0 runtime cell or change the frozen expectations."
+    "1.2.1 supplement (2026-12-16): a local base-only ENTRY run now carries the 0.3.0-rc.3 anchor at 40-checker/results/entry/18/fullbase-0.3.0-rc.3/ (0 verified / 17 partial / 1 external fixture error; CI-equivalent 17 executed + 1 blocked). The suite's 11 expected results were not re-run and remain 0.2.2-era; this supplement does not claim a 0.3.0 runtime cell or change the frozen expectations.",
+    "1.2.2 supplement (2026-12-17): the 0.3.0-rc.3 ENTRY evidence was restarted after a harness module-scope fix: base-only 10 verified / 7 partial / 1 external error, and the 7 base partials verified in the real web profile (combined 17 executed rows; 6 clean + 11 gate-reject). BOOST LEV-1/2/4/5/8 was rerun (LEV-4 refuted). The suite's 11 expected results were still not re-run and remain 0.2.2-era; this supplement does not claim a 0.3.0 runtime cell or change the frozen expectations."
   ]
 }

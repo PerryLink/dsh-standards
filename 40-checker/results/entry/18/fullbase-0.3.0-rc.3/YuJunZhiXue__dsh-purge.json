@@ -21,9 +21,9 @@
     "basePatch": "/mnt/c/Users/zzhdz/AppData/Roaming/npm/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai/dsh-base/cordis.patch.yml",
     "webPatch": null
   },
-  "startedAt": "2026-12-16T11:06:44.721Z",
-  "finishedAt": "2026-12-16T11:06:46.593Z",
-  "elapsedMs": 1872,
+  "startedAt": "2026-12-17T04:43:09.417Z",
+  "finishedAt": "2026-12-17T04:43:10.964Z",
+  "elapsedMs": 1547,
   "fixture": "none",
   "artifact": null,
   "installScripts": "skipped",
@@ -40,6 +40,6 @@
   "smoke": null,
   "error": {
     "stage": "fixture",
-    "message": "git clone YuJunZhiXue/dsh-purge failed: Cloning into '/tmp/dsh-entry18-farm-92195/plugins/YuJunZhiXue__dsh-purge'...\nfatal: could not read Username for 'https://gh-proxy.com': No such device or address"
+    "message": "git clone YuJunZhiXue/dsh-purge failed: Cloning into '/tmp/dsh-entry18-farm-64349/plugins/YuJunZhiXue__dsh-purge'...\nfatal: could not read Username for 'https://gh-proxy.com': No such device or address"
   }
 }

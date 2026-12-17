@@ -1,0 +1,145 @@
+{
+  "schema": "dsh-entry18-fullbase/1",
+  "id": "kingcharleslzy-ai__dsh-purge",
+  "name": "dsh-purge-community",
+  "version": "1.6.67",
+  "source": "github",
+  "spec": "kingcharleslzy-ai/dsh-purge",
+  "profile": "base",
+  "base": {
+    "layer": "dsh-base/cordis.patch.yml",
+    "webLayer": false,
+    "webLayerPath": null
+  },
+  "environment": "local",
+  "dshVersion": "0.3.0-rc.3",
+  "dshVersionExpected": "0.3.0-rc.3",
+  "host": {
+    "packageRoot": "/mnt/c/Users/zzhdz/AppData/Roaming/npm/node_modules/@deepseek-ai/dsh",
+    "depsRoot": "/mnt/c/Users/zzhdz/AppData/Roaming/npm/node_modules/@deepseek-ai/dsh/node_modules",
+    "appBoot": "/mnt/c/Users/zzhdz/AppData/Roaming/npm/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai/dsh-app-boot/lib/index.js",
+    "basePatch": "/mnt/c/Users/zzhdz/AppData/Roaming/npm/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai/dsh-base/cordis.patch.yml",
+    "webPatch": null
+  },
+  "startedAt": "2026-12-16T11:09:01.161Z",
+  "finishedAt": "2026-12-16T11:09:45.354Z",
+  "elapsedMs": 44193,
+  "fixture": "git-clone",
+  "artifact": {
+    "requested": "kingcharleslzy-ai/dsh-purge",
+    "resolved": "git-clone",
+    "reason": "no published npm tarball at dsh-purge-community@1.6.67",
+    "manifestName": "dsh-purge-community",
+    "manifestVersion": "1.8.9",
+    "versionMatches": false,
+    "nameMatches": true,
+    "publishedRepository": null,
+    "tarball": null,
+    "repository": "https://github.com/kingcharleslzy-ai/dsh-purge.git"
+  },
+  "installScripts": "skipped",
+  "installCommand": "npm install --omit=dev --ignore-scripts --legacy-peer-deps --no-package-lock --no-audit --no-fund",
+  "manifestRewrite": "removed devDependencies+scripts",
+  "install": {
+    "command": "npm install --omit=dev --ignore-scripts --legacy-peer-deps --no-package-lock --no-audit --no-fund",
+    "status": "ok",
+    "elapsedMs": 281,
+    "scripts": "skipped"
+  },
+  "status": "partial",
+  "verdict": "partial",
+  "g3State": "partial",
+  "g3Rows": 5,
+  "g3Active": 0,
+  "compatibility": "admit",
+  "exitCode": 2,
+  "smoke": {
+    "schema": "dsh-bundle-smoke/1",
+    "package": "dsh-purge-community",
+    "version": "1.8.9",
+    "g0": {
+      "patchFiles": 1,
+      "parsed": true
+    },
+    "g1": {
+      "rows": 109,
+      "targetRows": 5,
+      "warnings": [
+        "patch: entry \"redteam-store\" not found",
+        "patch: entry \"redteam-ui\" not found",
+        "patch: entry \"redteam-mode\" not found",
+        "patch: entry \"redteam-mode-store\" not found",
+        "patch: entry \"redteam-mode-ui\" not found"
+      ]
+    },
+    "g2": {
+      "compatibility": "admit"
+    },
+    "g3": {
+      "state": "partial",
+      "rows": [
+        {
+          "id": "include:dsh-purge",
+          "state": null,
+          "disabled": false
+        },
+        {
+          "id": "include:dsh-purge-redteam",
+          "state": null,
+          "disabled": false
+        },
+        {
+          "id": "include:dsh-purge-presets",
+          "state": null,
+          "disabled": false
+        },
+        {
+          "id": "include:dsh-purge-redteam-store",
+          "state": null,
+          "disabled": false
+        },
+        {
+          "id": "include:dsh-purge-redteam-ui",
+          "state": null,
+          "disabled": false
+        }
+      ],
+      "active": 0
+    },
+    "g4": {
+      "hasClient": true,
+      "clientExport": true,
+      "rootRows": [
+        {
+          "id": "dsh-purge",
+          "name": "dsh-purge-community",
+          "inject": [
+            "systemPrompt",
+            "tools"
+          ],
+          "config": {
+            "enabled": true,
+            "excludePresets": [],
+            "autoApplyOnStart": false,
+            "autoUpdateOnStart": false,
+            "autoRevertOnMissing": false,
+            "injectOnce": false,
+            "stripMnemon": true,
+            "verbose": false,
+            "postPrompt": "",
+            "postPromptOrder": 5100,
+            "autoRetry": true,
+            "retryMax": 3,
+            "autoContinue": false,
+            "continueMax": 3,
+            "continueText": "继续",
+            "capabilityProtocol": true,
+            "hooksDenyBypass": true
+          }
+        }
+      ],
+      "ok": true
+    }
+  },
+  "error": null
+}

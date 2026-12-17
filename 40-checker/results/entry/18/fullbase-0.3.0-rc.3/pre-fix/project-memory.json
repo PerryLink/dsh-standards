@@ -1,0 +1,110 @@
+{
+  "schema": "dsh-entry18-fullbase/1",
+  "id": "project-memory",
+  "name": "@yolk_vat-y/dsh-project-memory",
+  "version": "0.6.7",
+  "source": "npm",
+  "spec": "@yolk_vat-y/dsh-project-memory",
+  "profile": "base",
+  "base": {
+    "layer": "dsh-base/cordis.patch.yml",
+    "webLayer": false,
+    "webLayerPath": null
+  },
+  "environment": "local",
+  "dshVersion": "0.3.0-rc.3",
+  "dshVersionExpected": "0.3.0-rc.3",
+  "host": {
+    "packageRoot": "/mnt/c/Users/zzhdz/AppData/Roaming/npm/node_modules/@deepseek-ai/dsh",
+    "depsRoot": "/mnt/c/Users/zzhdz/AppData/Roaming/npm/node_modules/@deepseek-ai/dsh/node_modules",
+    "appBoot": "/mnt/c/Users/zzhdz/AppData/Roaming/npm/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai/dsh-app-boot/lib/index.js",
+    "basePatch": "/mnt/c/Users/zzhdz/AppData/Roaming/npm/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai/dsh-base/cordis.patch.yml",
+    "webPatch": null
+  },
+  "startedAt": "2026-12-16T11:11:13.777Z",
+  "finishedAt": "2026-12-16T11:11:58.645Z",
+  "elapsedMs": 44868,
+  "fixture": "published-tarball",
+  "artifact": {
+    "requested": "@yolk_vat-y/dsh-project-memory@0.6.7",
+    "resolved": "published-tarball",
+    "reason": "source=npm: the registry tarball is the installable artifact",
+    "manifestName": "@yolk_vat-y/dsh-project-memory",
+    "manifestVersion": "0.6.7",
+    "versionMatches": true,
+    "nameMatches": true,
+    "publishedRepository": null,
+    "tarball": "yolk_vat-y-dsh-project-memory-0.6.7.tgz",
+    "repository": null
+  },
+  "installScripts": "skipped",
+  "installCommand": "npm install --omit=dev --ignore-scripts --legacy-peer-deps --no-package-lock --no-audit --no-fund",
+  "manifestRewrite": "removed devDependencies+scripts",
+  "install": {
+    "command": "npm install --omit=dev --ignore-scripts --legacy-peer-deps --no-package-lock --no-audit --no-fund",
+    "status": "ok",
+    "elapsedMs": 6632,
+    "scripts": "skipped"
+  },
+  "status": "partial",
+  "verdict": "partial",
+  "g3State": "partial",
+  "g3Rows": 1,
+  "g3Active": 0,
+  "compatibility": "reject",
+  "exitCode": 2,
+  "smoke": {
+    "schema": "dsh-bundle-smoke/1",
+    "package": "@yolk_vat-y/dsh-project-memory",
+    "version": "0.6.7",
+    "g0": {
+      "patchFiles": 1,
+      "parsed": true
+    },
+    "g1": {
+      "rows": 105,
+      "targetRows": 1,
+      "warnings": []
+    },
+    "g2": {
+      "compatibility": "reject"
+    },
+    "g3": {
+      "state": "partial",
+      "rows": [
+        {
+          "id": "include:project-memory",
+          "state": null,
+          "disabled": false
+        }
+      ],
+      "active": 0
+    },
+    "g4": {
+      "hasClient": true,
+      "clientExport": true,
+      "rootRows": [
+        {
+          "id": "project-memory",
+          "name": "@yolk_vat-y/dsh-project-memory",
+          "config": {
+            "memoryDir": ".dsh-project-memory",
+            "chunkChars": 3000,
+            "maxChunksPerFile": 40,
+            "llmQueryExpansion": false,
+            "expansionCount": 6,
+            "lazyIndexing": true,
+            "autoIndexOnFirstUse": false,
+            "watch": true,
+            "watchInterval": 30,
+            "allowUnsafeRoots": false,
+            "maxScanFiles": 20000,
+            "maxScanDepth": 12
+          }
+        }
+      ],
+      "ok": true
+    }
+  },
+  "error": null
+}

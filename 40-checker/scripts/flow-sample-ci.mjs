@@ -452,6 +452,12 @@ function main() {
       caveats.push('J1 is partial: the package postinstall was not run (`--ignore-scripts`); the main `dsh-purge` profile row is absent even though add/dump/remove succeeded.')
       caveats.push('J2 is partial: the overlay toggled `dsh-purge-redteam`, not the main `dsh-purge` row.')
       caveats.push('J4 reached the credential boundary, but the main plugin was not mounted; this proves tree-load only.')
+    } else if (checks.length > 0 && checks.every(check => check.result === 'not-run')) {
+      // No journey command produced a result; do not label that "clean".
+      classification = 'not-run'
+    } else if (checks.some(check => check.id === 'J1.install' && check.result === 'BLOCKED')) {
+      classification = 'host-gate'
+      caveats.push('The host compatibility gate blocked J1.install; no exemption was granted by this script.')
     }
     if (sample.id === 'ui-auth') caveats.push('J4 reached MISSING_CREDENTIAL, but dsh-ui-auth stayed pending on services webServer/connection in headless; client activation (J8) is not proven.')
     if (sample.id === 'DDDMUC__dsh-free-search') caveats.push('J6 not run: only one version was fetched; the clone HEAD is 7c30dd059e1d9de4ffc8b779978b2152af84b0ec.')

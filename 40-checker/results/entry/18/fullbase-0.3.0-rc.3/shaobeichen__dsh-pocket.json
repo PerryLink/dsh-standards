@@ -21,9 +21,9 @@
     "basePatch": "/mnt/c/Users/zzhdz/AppData/Roaming/npm/node_modules/@deepseek-ai/dsh/node_modules/@deepseek-ai/dsh-base/cordis.patch.yml",
     "webPatch": null
   },
-  "startedAt": "2026-12-16T11:12:40.640Z",
-  "finishedAt": "2026-12-16T11:13:18.859Z",
-  "elapsedMs": 38219,
+  "startedAt": "2026-12-17T04:43:38.961Z",
+  "finishedAt": "2026-12-17T04:43:51.251Z",
+  "elapsedMs": 12290,
   "fixture": "published-tarball",
   "artifact": {
     "requested": "shaobeichen/dsh-pocket",
@@ -43,7 +43,7 @@
   "install": {
     "command": "npm install --omit=dev --ignore-scripts --legacy-peer-deps --no-package-lock --no-audit --no-fund",
     "status": "ok",
-    "elapsedMs": 472,
+    "elapsedMs": 408,
     "scripts": "skipped"
   },
   "status": "partial",
@@ -74,7 +74,7 @@
       "rows": [
         {
           "id": "include:dsh-pocket",
-          "state": null,
+          "state": 0,
           "disabled": false
         }
       ],

@@ -1,0 +1,500 @@
+{
+  "schema": "dsh-entry18-combined-summary/1",
+  "generatedAt": "2026-12-17T04:52:27.986Z",
+  "targetDshVersion": "0.3.0-rc.3",
+  "note": "Base-only rows stay as executed (summary.json is not rewritten). A row is counted verified only in a real profile that ran: base-only or the real DSH web profile. verified-gate-reject means G3 rows activated while the host G2 gate rejects the exact package version; three real-web rows required an explicit exact-version exemption and are labeled exemption=exact-version. The deleted YuJunZhiXue fixture remains a raw error locally; the CI workflow synthesizes it as an external blocked row.",
+  "profiles": {
+    "base": {
+      "directory": "40-checker/results/entry/18/fullbase-0.3.0-rc.3",
+      "summary": "summary.json",
+      "status": {
+        "verified": 10,
+        "partial": 7,
+        "failed": 0,
+        "error": 1,
+        "missing": 0
+      },
+      "verdicts": {
+        "verified-gate-reject": 8,
+        "partial": 7,
+        "error": 1,
+        "verified": 2
+      }
+    },
+    "realWeb": {
+      "directory": "40-checker/results/entry/18/realweb-0.3.0-rc.3",
+      "summary": "summary.json",
+      "status": {
+        "verified-gate-reject": 3,
+        "verified": 4
+      }
+    }
+  },
+  "counts": {
+    "executed": 17,
+    "externallyUnavailable": 1,
+    "baseVerified": 10,
+    "basePartial": 7,
+    "webVerified": 7,
+    "combinedVerified": 17,
+    "clean": 6,
+    "verifiedGateReject": 11
+  },
+  "rows": [
+    {
+      "id": "DDDMUC__dsh-free-search",
+      "name": "dsh-free-search",
+      "declaredVersion": "0.9.26",
+      "base": {
+        "status": "verified",
+        "verdict": "verified-gate-reject",
+        "compatibility": "reject",
+        "active": 1,
+        "targetRows": 1,
+        "fixture": "published-tarball",
+        "error": null
+      },
+      "realWeb": null,
+      "combined": {
+        "status": "verified",
+        "verdict": "verified-gate-reject",
+        "exercisedProfile": "base",
+        "active": 1,
+        "targetRows": 1
+      }
+    },
+    {
+      "id": "Ebony-Vinyl__dsh-our-free-model",
+      "name": "dsh-our-free-model",
+      "declaredVersion": "2.1.0",
+      "base": {
+        "status": "verified",
+        "verdict": "verified-gate-reject",
+        "compatibility": "reject",
+        "active": 1,
+        "targetRows": 1,
+        "fixture": "published-tarball",
+        "error": null
+      },
+      "realWeb": null,
+      "combined": {
+        "status": "verified",
+        "verdict": "verified-gate-reject",
+        "exercisedProfile": "base",
+        "active": 1,
+        "targetRows": 1
+      }
+    },
+    {
+      "id": "SeaOf0__dsh-redteam-model",
+      "name": "@dsh-external/dsh-redteam-model",
+      "declaredVersion": "1.1.2",
+      "base": {
+        "status": "partial",
+        "verdict": "partial",
+        "compatibility": "reject",
+        "active": 0,
+        "targetRows": 11,
+        "fixture": "git-clone",
+        "error": null
+      },
+      "realWeb": {
+        "status": "verified",
+        "verdict": "verified-gate-reject",
+        "compatibility": "reject",
+        "compatibilitySource": "realweb",
+        "active": 11,
+        "targetRows": 11,
+        "exemption": "exact-version"
+      },
+      "combined": {
+        "status": "verified",
+        "verdict": "verified-gate-reject",
+        "exercisedProfile": "real-web",
+        "active": 11,
+        "targetRows": 11
+      }
+    },
+    {
+      "id": "YuJunZhiXue__dsh-purge",
+      "name": "dsh-purge",
+      "declaredVersion": "1.1.85",
+      "base": {
+        "status": "error",
+        "verdict": "error",
+        "compatibility": null,
+        "active": null,
+        "targetRows": null,
+        "fixture": "none",
+        "error": {
+          "stage": "fixture",
+          "message": "git clone YuJunZhiXue/dsh-purge failed: Cloning into '/tmp/dsh-entry18-farm-64349/plugins/YuJunZhiXue__dsh-purge'...\nfatal: could not read Username for 'https://gh-proxy.com': No such device or address"
+        }
+      },
+      "realWeb": null,
+      "combined": {
+        "status": "error",
+        "verdict": "error",
+        "exercisedProfile": null,
+        "active": null,
+        "targetRows": null
+      }
+    },
+    {
+      "id": "ci-diet",
+      "name": "dsh-ci-diet",
+      "declaredVersion": "0.5.2",
+      "base": {
+        "status": "verified",
+        "verdict": "verified-gate-reject",
+        "compatibility": "reject",
+        "active": 1,
+        "targetRows": 1,
+        "fixture": "published-tarball",
+        "error": null
+      },
+      "realWeb": null,
+      "combined": {
+        "status": "verified",
+        "verdict": "verified-gate-reject",
+        "exercisedProfile": "base",
+        "active": 1,
+        "targetRows": 1
+      }
+    },
+    {
+      "id": "daily-log",
+      "name": "@zzerx/dsh-plugin-daily-log",
+      "declaredVersion": "0.4.3",
+      "base": {
+        "status": "verified",
+        "verdict": "verified-gate-reject",
+        "compatibility": "reject",
+        "active": 1,
+        "targetRows": 1,
+        "fixture": "published-tarball",
+        "error": null
+      },
+      "realWeb": null,
+      "combined": {
+        "status": "verified",
+        "verdict": "verified-gate-reject",
+        "exercisedProfile": "base",
+        "active": 1,
+        "targetRows": 1
+      }
+    },
+    {
+      "id": "howmp__dsh-pentest",
+      "name": "@howmp/dsh-pentest",
+      "declaredVersion": "0.1.0-rc.37",
+      "base": {
+        "status": "partial",
+        "verdict": "partial",
+        "compatibility": "reject",
+        "active": 2,
+        "targetRows": 3,
+        "fixture": "published-tarball",
+        "error": null
+      },
+      "realWeb": {
+        "status": "verified",
+        "verdict": "verified-gate-reject",
+        "compatibility": "reject",
+        "compatibilitySource": "realweb",
+        "active": 3,
+        "targetRows": 3,
+        "exemption": "exact-version"
+      },
+      "combined": {
+        "status": "verified",
+        "verdict": "verified-gate-reject",
+        "exercisedProfile": "real-web",
+        "active": 3,
+        "targetRows": 3
+      }
+    },
+    {
+      "id": "kingcharleslzy-ai__dsh-purge",
+      "name": "dsh-purge-community",
+      "declaredVersion": "1.6.67",
+      "base": {
+        "status": "partial",
+        "verdict": "partial",
+        "compatibility": "admit",
+        "active": 4,
+        "targetRows": 5,
+        "fixture": "git-clone",
+        "error": null
+      },
+      "realWeb": {
+        "status": "verified",
+        "verdict": "verified",
+        "compatibility": "admit",
+        "compatibilitySource": "realweb",
+        "active": 5,
+        "targetRows": 5,
+        "exemption": null
+      },
+      "combined": {
+        "status": "verified",
+        "verdict": "verified",
+        "exercisedProfile": "real-web",
+        "active": 5,
+        "targetRows": 5
+      }
+    },
+    {
+      "id": "liguobao__ds-harness-remote",
+      "name": "ds-harness-remote",
+      "declaredVersion": "0.6.0",
+      "base": {
+        "status": "verified",
+        "verdict": "verified-gate-reject",
+        "compatibility": "reject",
+        "active": 2,
+        "targetRows": 2,
+        "fixture": "published-tarball",
+        "error": null
+      },
+      "realWeb": null,
+      "combined": {
+        "status": "verified",
+        "verdict": "verified-gate-reject",
+        "exercisedProfile": "base",
+        "active": 2,
+        "targetRows": 2
+      }
+    },
+    {
+      "id": "mmparko__dsh-purge",
+      "name": "dsh-purge",
+      "declaredVersion": "1.1.71",
+      "base": {
+        "status": "partial",
+        "verdict": "partial",
+        "compatibility": "admit",
+        "active": 3,
+        "targetRows": 4,
+        "fixture": "git-clone",
+        "error": null
+      },
+      "realWeb": {
+        "status": "verified",
+        "verdict": "verified",
+        "compatibility": "admit",
+        "compatibilitySource": "realweb",
+        "active": 4,
+        "targetRows": 4,
+        "exemption": null
+      },
+      "combined": {
+        "status": "verified",
+        "verdict": "verified",
+        "exercisedProfile": "real-web",
+        "active": 4,
+        "targetRows": 4
+      }
+    },
+    {
+      "id": "project-memory",
+      "name": "@yolk_vat-y/dsh-project-memory",
+      "declaredVersion": "0.6.7",
+      "base": {
+        "status": "verified",
+        "verdict": "verified-gate-reject",
+        "compatibility": "reject",
+        "active": 1,
+        "targetRows": 1,
+        "fixture": "published-tarball",
+        "error": null
+      },
+      "realWeb": null,
+      "combined": {
+        "status": "verified",
+        "verdict": "verified-gate-reject",
+        "exercisedProfile": "base",
+        "active": 1,
+        "targetRows": 1
+      }
+    },
+    {
+      "id": "qiushi",
+      "name": "qiushi-dsh-evidence-audit",
+      "declaredVersion": "0.1.0",
+      "base": {
+        "status": "verified",
+        "verdict": "verified",
+        "compatibility": "admit",
+        "active": 1,
+        "targetRows": 1,
+        "fixture": "published-tarball",
+        "error": null
+      },
+      "realWeb": null,
+      "combined": {
+        "status": "verified",
+        "verdict": "verified",
+        "exercisedProfile": "base",
+        "active": 1,
+        "targetRows": 1
+      }
+    },
+    {
+      "id": "shaobeichen__dsh-pocket",
+      "name": "dsh-pocket",
+      "declaredVersion": "2.12.0",
+      "base": {
+        "status": "partial",
+        "verdict": "partial",
+        "compatibility": "admit",
+        "active": 0,
+        "targetRows": 1,
+        "fixture": "published-tarball",
+        "error": null
+      },
+      "realWeb": {
+        "status": "verified",
+        "verdict": "verified",
+        "compatibility": "admit",
+        "compatibilitySource": "realweb",
+        "active": 1,
+        "targetRows": 1,
+        "exemption": null
+      },
+      "combined": {
+        "status": "verified",
+        "verdict": "verified",
+        "exercisedProfile": "real-web",
+        "active": 1,
+        "targetRows": 1
+      }
+    },
+    {
+      "id": "status-rotator",
+      "name": "dsh-status-rotator",
+      "declaredVersion": "0.38.0",
+      "base": {
+        "status": "verified",
+        "verdict": "verified",
+        "compatibility": "admit",
+        "active": 1,
+        "targetRows": 1,
+        "fixture": "published-tarball",
+        "error": null
+      },
+      "realWeb": null,
+      "combined": {
+        "status": "verified",
+        "verdict": "verified",
+        "exercisedProfile": "base",
+        "active": 1,
+        "targetRows": 1
+      }
+    },
+    {
+      "id": "telemetry",
+      "name": "dsh-telemetry-redactor",
+      "declaredVersion": "0.1.0",
+      "base": {
+        "status": "verified",
+        "verdict": "verified-gate-reject",
+        "compatibility": "reject",
+        "active": 1,
+        "targetRows": 1,
+        "fixture": "published-tarball",
+        "error": null
+      },
+      "realWeb": null,
+      "combined": {
+        "status": "verified",
+        "verdict": "verified-gate-reject",
+        "exercisedProfile": "base",
+        "active": 1,
+        "targetRows": 1
+      }
+    },
+    {
+      "id": "ui-auth",
+      "name": "dsh-ui-auth",
+      "declaredVersion": "0.7.1",
+      "base": {
+        "status": "partial",
+        "verdict": "partial",
+        "compatibility": "admit",
+        "active": 0,
+        "targetRows": 1,
+        "fixture": "published-tarball",
+        "error": null
+      },
+      "realWeb": {
+        "status": "verified",
+        "verdict": "verified",
+        "compatibility": "admit",
+        "compatibilitySource": "realweb",
+        "active": 1,
+        "targetRows": 1,
+        "exemption": null
+      },
+      "combined": {
+        "status": "verified",
+        "verdict": "verified",
+        "exercisedProfile": "real-web",
+        "active": 1,
+        "targetRows": 1
+      }
+    },
+    {
+      "id": "verification",
+      "name": "dsh-verification-receipt",
+      "declaredVersion": "0.1.0",
+      "base": {
+        "status": "verified",
+        "verdict": "verified-gate-reject",
+        "compatibility": "reject",
+        "active": 1,
+        "targetRows": 1,
+        "fixture": "published-tarball",
+        "error": null
+      },
+      "realWeb": null,
+      "combined": {
+        "status": "verified",
+        "verdict": "verified-gate-reject",
+        "exercisedProfile": "base",
+        "active": 1,
+        "targetRows": 1
+      }
+    },
+    {
+      "id": "ysr666__dsh-vision-router",
+      "name": "dsh-vision-router",
+      "declaredVersion": "3.1.0",
+      "base": {
+        "status": "partial",
+        "verdict": "partial",
+        "compatibility": "reject",
+        "active": 1,
+        "targetRows": 2,
+        "fixture": "published-tarball",
+        "error": null
+      },
+      "realWeb": {
+        "status": "verified",
+        "verdict": "verified-gate-reject",
+        "compatibility": "reject",
+        "compatibilitySource": "realweb",
+        "active": 2,
+        "targetRows": 2,
+        "exemption": "exact-version"
+      },
+      "combined": {
+        "status": "verified",
+        "verdict": "verified-gate-reject",
+        "exercisedProfile": "real-web",
+        "active": 2,
+        "targetRows": 2
+      }
+    }
+  ]
+}

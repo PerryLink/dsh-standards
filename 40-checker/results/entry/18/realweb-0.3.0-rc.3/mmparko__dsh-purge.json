@@ -1,0 +1,70 @@
+{
+  "schema": "dsh-entry18-web/1",
+  "id": "mmparko__dsh-purge",
+  "name": "dsh-purge",
+  "version": "1.1.71",
+  "spec": "github:mmparko/dsh-purge",
+  "profile": "web",
+  "method": {
+    "runner": "real-dsh-web-profile",
+    "install": "manual-profile-symlink",
+    "base": "dsh-base/cordis.patch.yml",
+    "web": "dsh-web-app/cordis.patch.yml",
+    "args": [
+      "--no-open",
+      "--port",
+      "18333"
+    ],
+    "manifestRewrite": "removed scripts"
+  },
+  "environment": {
+    "node": "v24.22.1",
+    "platform": "win32",
+    "dshVersion": null
+  },
+  "startedAt": "2026-12-17T04:47:45.016Z",
+  "finishedAt": "2026-12-17T04:47:51.465Z",
+  "elapsedMs": 6449,
+  "status": "verified",
+  "verdict": "verified",
+  "compatibility": "admit",
+  "compatibilityError": null,
+  "targetRows": 4,
+  "active": 4,
+  "rows": [
+    {
+      "id": "include:dsh-purge",
+      "state": 2,
+      "disabled": false
+    },
+    {
+      "id": "include:dsh-purge-redteam",
+      "state": 2,
+      "disabled": false
+    },
+    {
+      "id": "include:dsh-purge-redteam-store",
+      "state": 2,
+      "disabled": false
+    },
+    {
+      "id": "include:dsh-purge-redteam-ui",
+      "state": 2,
+      "disabled": false
+    }
+  ],
+  "entries": 244,
+  "notClaimed": [
+    "UI correctness",
+    "security",
+    "production readiness",
+    "official endorsement"
+  ],
+  "error": null,
+  "source": "github",
+  "artifact": {
+    "source": "github",
+    "resolved": "default-branch"
+  },
+  "targetNames": 4
+}

@@ -1,0 +1,438 @@
+{
+  "schema": "dsh-compat-matrix/1",
+  "generatedAt": "2026-12-16",
+  "subject": {
+    "name": "dsh-ci-diet",
+    "version": "0.5.2"
+  },
+  "declared": {
+    "source": "engines.dsh",
+    "range": ">=0.2.1-rc.2 <0.3.0-0 || >=0.2.2-rc.1 <0.3.0-0",
+    "ranges": [
+      ">=0.2.1-rc.2 <0.3.0-0 || >=0.2.2-rc.1 <0.3.0-0"
+    ],
+    "valid": true,
+    "workspace": false
+  },
+  "current": {
+    "version": "0.3.0-rc.3",
+    "admitted": false,
+    "evidence": "not-run"
+  },
+  "hostVersion": "0.3.0-rc.3",
+  "hostFingerprint": {
+    "source": "installed dsh",
+    "installDir": "/home/yy/deepseek-harness/apps/cli",
+    "dshVersion": "0.3.0-rc.3",
+    "cordisVersion": "4.2.1",
+    "nodeVersion": "v24.22.3",
+    "platform": "linux-x64"
+  },
+  "targetHost": {
+    "version": "0.3.0-rc.3",
+    "released": true,
+    "publishedAt": "2026-12-16T08:47:19.301Z",
+    "cordis": "4.2.1",
+    "node": "^24.22.3 || >=26.13.1",
+    "admitted": false,
+    "evaluable": true,
+    "evidence": "not-run"
+  },
+  "counts": {
+    "released": 27,
+    "admitted": 15,
+    "admittedWithEvidence": 0,
+    "admittedWithoutEvidence": 15,
+    "notAdmitted": 12,
+    "notEvaluable": 0
+  },
+  "admitted": [
+    {
+      "version": "0.2.1-rc.2",
+      "publishedAt": "2026-10-17T08:36:31.655Z",
+      "cordis": "4.0.5",
+      "upstreamCordis": "4.0.0-rc.7",
+      "node": "^22.19.0 || >=24.0.0",
+      "admitted": true,
+      "evaluable": true,
+      "evidence": {
+        "status": "not-run",
+        "sources": [],
+        "results": []
+      }
+    },
+    {
+      "version": "0.2.1-rc.3",
+      "publishedAt": "2026-10-23T07:54:30.267Z",
+      "cordis": "4.0.5",
+      "upstreamCordis": "4.0.0-rc.7",
+      "node": "^22.19.0 || >=24.0.0",
+      "admitted": true,
+      "evaluable": true,
+      "evidence": {
+        "status": "not-run",
+        "sources": [],
+        "results": []
+      }
+    },
+    {
+      "version": "0.2.1-rc.4",
+      "publishedAt": "2026-10-26T15:28:13.431Z",
+      "cordis": "4.0.5",
+      "upstreamCordis": "4.0.0-rc.7",
+      "node": "^22.19.0 || >=24.0.0",
+      "admitted": true,
+      "evaluable": true,
+      "evidence": {
+        "status": "not-run",
+        "sources": [],
+        "results": []
+      }
+    },
+    {
+      "version": "0.2.1-rc.5",
+      "publishedAt": "2026-10-29T14:15:23.355Z",
+      "cordis": "4.0.5",
+      "upstreamCordis": "4.0.0-rc.7",
+      "node": "^22.19.0 || >=24.0.0",
+      "admitted": true,
+      "evaluable": true,
+      "evidence": {
+        "status": "not-run",
+        "sources": [],
+        "results": []
+      }
+    },
+    {
+      "version": "0.2.2-alpha.2",
+      "publishedAt": "2026-10-27T19:10:28.529Z",
+      "cordis": "4.0.6-alpha.1",
+      "upstreamCordis": "4.0.0-rc.7",
+      "node": ">=24.9.0",
+      "admitted": true,
+      "evaluable": true,
+      "evidence": {
+        "status": "not-run",
+        "sources": [],
+        "results": []
+      }
+    },
+    {
+      "version": "0.2.2-alpha.3",
+      "publishedAt": "2026-11-03T07:48:26.202Z",
+      "cordis": "4.0.6-alpha.2",
+      "upstreamCordis": "4.0.0-rc.11",
+      "node": ">=24.9.0",
+      "admitted": true,
+      "evaluable": true,
+      "evidence": {
+        "status": "not-run",
+        "sources": [],
+        "results": []
+      }
+    },
+    {
+      "version": "0.2.2-rc.1",
+      "publishedAt": "2026-11-04T09:20:32.310Z",
+      "cordis": "4.1.0",
+      "upstreamCordis": "4.0.0-rc.11",
+      "node": ">=24.9.0",
+      "admitted": true,
+      "evaluable": true,
+      "evidence": {
+        "status": "not-run",
+        "sources": [],
+        "results": []
+      }
+    },
+    {
+      "version": "0.2.2-rc.2",
+      "publishedAt": "2026-11-12T02:16:12.076Z",
+      "cordis": "4.1.0",
+      "upstreamCordis": "4.0.0-rc.11",
+      "node": ">=24.9.0",
+      "admitted": true,
+      "evaluable": true,
+      "evidence": {
+        "status": "not-run",
+        "sources": [],
+        "results": []
+      }
+    },
+    {
+      "version": "0.2.2-rc.3",
+      "publishedAt": "2026-11-13T08:05:45.455Z",
+      "cordis": "4.1.0",
+      "upstreamCordis": "4.0.0-rc.11",
+      "node": ">=24.9.0",
+      "admitted": true,
+      "evaluable": true,
+      "evidence": {
+        "status": "not-run",
+        "sources": [],
+        "results": []
+      }
+    },
+    {
+      "version": "0.2.2-rc.4",
+      "publishedAt": "2026-11-17T17:03:03.170Z",
+      "cordis": "4.1.0",
+      "upstreamCordis": "4.0.0-rc.11",
+      "node": ">=24.9.0",
+      "admitted": true,
+      "evaluable": true,
+      "evidence": {
+        "status": "not-run",
+        "sources": [],
+        "results": []
+      }
+    },
+    {
+      "version": "0.2.2-rc.5",
+      "publishedAt": "2026-11-18T13:17:23.604Z",
+      "cordis": "4.1.0",
+      "upstreamCordis": "4.0.0-rc.11",
+      "node": ">=24.9.0",
+      "admitted": true,
+      "evaluable": true,
+      "evidence": {
+        "status": "not-run",
+        "sources": [],
+        "results": []
+      }
+    },
+    {
+      "version": "0.2.3-alpha.1",
+      "publishedAt": "2026-11-22T03:45:26.697Z",
+      "cordis": "4.1.0",
+      "upstreamCordis": "4.0.0-rc.12",
+      "node": ">=24.9.0",
+      "admitted": true,
+      "evaluable": true,
+      "evidence": {
+        "status": "not-run",
+        "sources": [],
+        "results": []
+      }
+    },
+    {
+      "version": "0.2.3-alpha.2",
+      "publishedAt": "2026-11-22T09:57:12.419Z",
+      "cordis": "4.2.0-alpha.1",
+      "upstreamCordis": "4.0.0-rc.12",
+      "node": "^24.22.3 || >=26.13.1",
+      "admitted": true,
+      "evaluable": true,
+      "evidence": {
+        "status": "not-run",
+        "sources": [],
+        "results": []
+      }
+    },
+    {
+      "version": "0.2.3-alpha.3",
+      "publishedAt": "2026-11-28T12:35:25.749Z",
+      "cordis": "4.2.0-alpha.2",
+      "upstreamCordis": "4.0.0-rc.12",
+      "node": "^24.22.3 || >=26.13.1",
+      "admitted": true,
+      "evaluable": true,
+      "evidence": {
+        "status": "not-run",
+        "sources": [],
+        "results": []
+      }
+    },
+    {
+      "version": "0.2.3-alpha.4",
+      "publishedAt": "2026-12-05T14:21:08.798Z",
+      "cordis": "4.2.0-alpha.3",
+      "upstreamCordis": "4.0.0-rc.12",
+      "node": "^24.22.3 || >=26.13.1",
+      "admitted": true,
+      "evaluable": true,
+      "evidence": {
+        "status": "not-run",
+        "sources": [],
+        "results": []
+      }
+    }
+  ],
+  "notAdmitted": [
+    {
+      "version": "0.2.0-rc.1",
+      "publishedAt": "2026-09-28T12:34:03.181Z",
+      "cordis": "4.0.4",
+      "upstreamCordis": "4.0.0-rc.7",
+      "node": "^22.19.0 || >=24.0.0",
+      "admitted": false,
+      "evaluable": true,
+      "evidence": {
+        "status": "not-run",
+        "sources": [],
+        "results": []
+      }
+    },
+    {
+      "version": "0.2.0-rc.2",
+      "publishedAt": "2026-09-29T09:56:27.792Z",
+      "cordis": "4.0.4",
+      "upstreamCordis": "4.0.0-rc.7",
+      "node": "^22.19.0 || >=24.0.0",
+      "admitted": false,
+      "evaluable": true,
+      "evidence": {
+        "status": "not-run",
+        "sources": [],
+        "results": []
+      }
+    },
+    {
+      "version": "0.2.1-alpha.1",
+      "publishedAt": "2026-10-03T04:53:22.343Z",
+      "cordis": "4.0.5-alpha.1",
+      "upstreamCordis": "4.0.0-rc.7",
+      "node": "^22.19.0 || >=24.0.0",
+      "admitted": false,
+      "evaluable": true,
+      "evidence": {
+        "status": "not-run",
+        "sources": [],
+        "results": []
+      }
+    },
+    {
+      "version": "0.2.1-alpha.2",
+      "publishedAt": "2026-10-09T08:18:00.501Z",
+      "cordis": "4.0.5-alpha.1",
+      "upstreamCordis": "4.0.0-rc.7",
+      "node": "^22.19.0 || >=24.0.0",
+      "admitted": false,
+      "evaluable": true,
+      "evidence": {
+        "status": "not-run",
+        "sources": [],
+        "results": []
+      }
+    },
+    {
+      "version": "0.2.1-alpha.3",
+      "publishedAt": "2026-10-14T12:35:33.988Z",
+      "cordis": "4.0.5-alpha.2",
+      "upstreamCordis": "4.0.0-rc.7",
+      "node": "^22.19.0 || >=24.0.0",
+      "admitted": false,
+      "evaluable": true,
+      "evidence": {
+        "status": "not-run",
+        "sources": [],
+        "results": []
+      }
+    },
+    {
+      "version": "0.2.1-alpha.4",
+      "publishedAt": "2026-10-15T13:08:08.555Z",
+      "cordis": "4.0.5-alpha.2",
+      "upstreamCordis": "4.0.0-rc.7",
+      "node": "^22.19.0 || >=24.0.0",
+      "admitted": false,
+      "evaluable": true,
+      "evidence": {
+        "status": "not-run",
+        "sources": [],
+        "results": []
+      }
+    },
+    {
+      "version": "0.2.1-alpha.5",
+      "publishedAt": "2026-10-16T12:31:49.659Z",
+      "cordis": "4.0.5-alpha.2",
+      "upstreamCordis": "4.0.0-rc.7",
+      "node": "^22.19.0 || >=24.0.0",
+      "admitted": false,
+      "evaluable": true,
+      "evidence": {
+        "status": "not-run",
+        "sources": [],
+        "results": []
+      }
+    },
+    {
+      "version": "0.2.1-rc.1",
+      "publishedAt": "2026-10-17T03:17:24.154Z",
+      "cordis": "4.0.5",
+      "upstreamCordis": "4.0.0-rc.7",
+      "node": "^22.19.0 || >=24.0.0",
+      "admitted": false,
+      "evaluable": true,
+      "evidence": {
+        "status": "not-run",
+        "sources": [],
+        "results": []
+      }
+    },
+    {
+      "version": "0.3.0-alpha.1",
+      "publishedAt": "2026-12-11T14:07:07.898Z",
+      "cordis": "4.2.0-alpha.4",
+      "upstreamCordis": "4.0.0-rc.12",
+      "node": "^24.22.3 || >=26.13.1",
+      "admitted": false,
+      "evaluable": true,
+      "evidence": {
+        "status": "not-run",
+        "sources": [],
+        "results": []
+      }
+    },
+    {
+      "version": "0.3.0-rc.1",
+      "publishedAt": "2026-12-12T11:59:11.336Z",
+      "cordis": "4.2.0",
+      "upstreamCordis": "4.0.0-rc.12",
+      "node": "^24.22.3 || >=26.13.1",
+      "admitted": false,
+      "evaluable": true,
+      "evidence": {
+        "status": "not-run",
+        "sources": [],
+        "results": []
+      }
+    },
+    {
+      "version": "0.3.0-rc.2",
+      "publishedAt": "2026-12-14T08:54:51.188Z",
+      "cordis": "4.2.0",
+      "upstreamCordis": "4.0.0-rc.12",
+      "node": "^24.22.3 || >=26.13.1",
+      "admitted": false,
+      "evaluable": true,
+      "evidence": {
+        "status": "not-run",
+        "sources": [],
+        "results": []
+      }
+    },
+    {
+      "version": "0.3.0-rc.3",
+      "publishedAt": "2026-12-16T08:47:19.301Z",
+      "cordis": "4.2.1",
+      "upstreamCordis": "4.0.0-rc.12",
+      "node": "^24.22.3 || >=26.13.1",
+      "admitted": false,
+      "evaluable": true,
+      "evidence": {
+        "status": "not-run",
+        "sources": [],
+        "results": []
+      }
+    }
+  ],
+  "notEvaluable": [],
+  "boundaryWarnings": [],
+  "notClaimed": [
+    "admission is a semver claim, not a boot or runtime result",
+    "package-declared evidence is author-declared unless an independently verified record is linked",
+    "no compatibility certification, endorsement, security audit, or ranking"
+  ]
+}

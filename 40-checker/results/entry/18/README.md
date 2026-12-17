@@ -1,13 +1,23 @@
 # Entry results (18)
 
-> **Current baseline:** the 2026-12-16 local 0.3.0-rc.3 base-only run is in
-> `fullbase-0.3.0-rc.3/` (**0 verified / 17 partial / 1 external error**; CI
-> equivalent 17 executed + 1 blocked). It is not a web-profile result. The
-> directories below are historical 0.2.2-era evidence; don't cite their numbers
-> as the current host result.
+> **Current baseline:** the 2026-12-17 local 0.3.0-rc.3 evidence is in
+> `fullbase-0.3.0-rc.3/` (base-only **10 verified / 7 partial / 1 external
+> error**; 2 clean + 8 gate-reject; CI equivalent 17 executed + 1 blocked) and
+> `realweb-0.3.0-rc.3/` (the seven base partials, **7/7 verified** in the real
+> web profile: 4 clean + 3 gate-reject with an exact-version exemption).
+> Combined: **17 executed rows all target-row active (6 clean + 11
+> gate-reject)**; 18/18 clean is not claimed. `fullbase-0.3.0-rc.3/pre-fix/`
+> preserves the 2026-12-16 0-verified run. The older directories below are
+> historical 0.2.2-era evidence; don't cite their numbers as the current host
+> result.
 
 Generated: 2026-10-31T13:24:19.371Z (static) · 2026-11-01 (runtime)
 
+- **Runtime 0.3.0-rc.3** (`fullbase-0.3.0-rc.3/` + `realweb-0.3.0-rc.3/`):
+  base-only 10 verified / 7 partial / 1 external error; the 7 base partials are
+  verified in the real web profile; combined 17 executed rows (6 clean + 11
+  gate-reject). See `fullbase-0.3.0-rc.3/REPORT.md` and
+  `realweb-0.3.0-rc.3/REPORT.md`.
 - **Static** (`<id>.json`): 18/18 `recognized`; 0 clean pass; the warnings are expected
   transitional claims (C-2.1 / C-11 / C-13). Static is not a runtime pass.
 - **Runtime base-only** (`fullbase/`): 18/18 rows written against

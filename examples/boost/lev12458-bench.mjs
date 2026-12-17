@@ -51,13 +51,19 @@ const DEFAULT_DSH = '/tmp/dsh022/node_modules/@deepseek-ai/dsh'
 const DEFAULT_CHECKOUT = '<dsh-checkout>'
 const PRACTICES = ['LEV-1', 'LEV-2', 'LEV-4', 'LEV-5', 'LEV-8']
 
-const LIMITATIONS = [
-  'Synthetic fixtures only: no DSH CLI, profile, bundle boot, real provider, network, API key, or user session data participates.',
-  'The installed npm tree is DSH 0.2.2-alpha.2 with Cordis 4.0.6-alpha.1 / loader 1.0.7-alpha.1. npm packages carry no gitHead, so the checkout commit recorded below is provenance for the matching source tree, not proof that the installed bytes are identical.',
-  'The checkout was dirty at run time (see environment.checkout.dirtyEntries); checkout commit + installed package versions are reported separately rather than conflated.',
-  'Single WSL2 machine, single process, warm filesystem; latency numbers are observations from this fixture, not production profile guarantees.',
-  'LEV-1/2/5 are loader-level and LEV-4 is context-level. None of these is a profile-level or end-to-end benchmark.',
-]
+// Derived from the run's own environment so a newer host cannot inherit an
+// older run's version claim in the evidence card.
+function limitations(environment) {
+  return [
+    'Synthetic fixtures only: no DSH CLI, profile, bundle boot, real provider, network, API key, or user session data participates.',
+    `The installed npm tree is DSH ${environment.dsh.version} with Cordis ${environment.cordis.version} / loader ${environment.loader.version}. npm packages carry no gitHead, so the checkout commit recorded below is provenance for the matching source tree, not proof that the installed bytes are identical.`,
+    environment.checkout?.dirty === true
+      ? 'The checkout was dirty at run time (see environment.checkout.dirtyEntries); checkout commit + installed package versions are reported separately rather than conflated.'
+      : 'The checkout was clean at run time; checkout commit + installed package versions are reported separately rather than conflated.',
+    'Single WSL2 machine, single process, warm filesystem; latency numbers are observations from this fixture, not production profile guarantees.',
+    'LEV-1/2/5 are loader-level and LEV-4 is context-level. None of these is a profile-level or end-to-end benchmark.',
+  ]
+}
 
 // ---------------------------------------------------------------------------
 // generic helpers
@@ -629,7 +635,7 @@ async function runLev4(runtime, environment, options) {
       composition: 'real Cordis Context + ctx.plugin() fibers; no Loader/Include',
       events: ['lev4/waterfall', 'lev4/emit', 'lev4/parallel', 'lev4/serial', 'lev4/bail'],
       listeners: 'L1 records, L2 records then throws Error("L2-boom"), L3 records; listeners return undefined so bail is not triggered by a return value',
-      implementation: 'Cordis 4.0.6-alpha.1 EventsService.waterfall/emit/parallel/serial/bail',
+      implementation: `Cordis ${environment.cordis.version} EventsService.waterfall/emit/parallel/serial/bail`,
     },
     command: `node examples/boost/lev12458-bench.mjs --only LEV-4 --runs ${options.runs}`,
     negativeControl: {
@@ -1043,6 +1049,7 @@ async function main() {
 
   const measured = rows.filter(row => row.status === 'measured').map(row => row.practice)
   const notMeasured = rows.filter(row => row.status !== 'measured').map(row => row.practice)
+  const limitationNotes = limitations(environment)
   const result = {
     schema: 'dsh-boost-lev12458/1',
     generatedAt: new Date().toISOString(),
@@ -1057,7 +1064,7 @@ async function main() {
     },
     measurements: rows,
     fixture: { directory: rel(FIXTURE_DIR), files: fixtureFiles(FIXTURE_DIR) },
-    limitations: LIMITATIONS,
+    limitations: limitationNotes,
   }
 
   fs.mkdirSync(path.dirname(options.out), { recursive: true })
@@ -1082,7 +1089,7 @@ async function main() {
       negativeControl: Boolean(row.negativeControl?.description),
       error: row.result?.error ?? null,
     })),
-    limitations: LIMITATIONS,
+    limitations: limitationNotes,
   }
   console.log(JSON.stringify(printable, null, 2))
   process.exit(notMeasured.length ? 2 : 0)

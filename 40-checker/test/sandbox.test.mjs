@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url'
 import {
   FLOW_IDS, evidenceHash, finalizeEvidence, journeyAggregate, validateFlowEvidence,
 } from '../src/flow-evidence.mjs'
-import { sanitizedEnv } from '../src/sandbox-env.mjs'
+import { isAllowedEnvName, sanitizedEnv } from '../src/sandbox-env.mjs'
 import {
   assertNoCredentialEnv, buildSandboxPlan, credentialEnvOffenders, runInProcessTree,
 } from '../src/sandbox-run.mjs'
@@ -124,6 +124,16 @@ test('sandbox: GH_TOKEN / NPM_TOKEN / GITHUB_TOKEN never reach the child env', (
       else process.env[name] = value
     }
   }
+})
+
+test('sandbox: the env allowlist matches Windows key casing without allowing secrets', () => {
+  // Windows exposes these as Path / ComSpec / SystemRoot; a case-sensitive
+  // allowlist dropped them and children could not spawn npm or cmd.exe.
+  for (const name of ['Path', 'ComSpec', 'SystemRoot', 'ProgramFiles', 'UserProfile']) {
+    assert.equal(isAllowedEnvName(name), true, `${name} should be allowlisted`)
+  }
+  assert.equal(isAllowedEnvName('gh_token'), false)
+  assert.equal(isAllowedEnvName('PathToken'), false)
 })
 
 test('level-audit: sandbox-degraded evidence is valid but never runtime', () => {

@@ -1,0 +1,106 @@
+{
+  "schema": "dsh-entry18-web/1",
+  "id": "SeaOf0__dsh-redteam-model",
+  "name": "@dsh-external/dsh-redteam-model",
+  "version": "1.1.2",
+  "spec": "github:SeaOf0/dsh-redteam-model",
+  "profile": "web",
+  "method": {
+    "runner": "real-dsh-web-profile",
+    "install": "manual-profile-symlink",
+    "base": "dsh-base/cordis.patch.yml",
+    "web": "dsh-web-app/cordis.patch.yml",
+    "args": [
+      "--no-open",
+      "--port",
+      "18340"
+    ],
+    "manifestRewrite": "removed devDependencies+scripts",
+    "exemption": "exact-version"
+  },
+  "environment": {
+    "node": "v24.22.1",
+    "platform": "win32",
+    "dshVersion": null
+  },
+  "startedAt": "2026-12-17T04:49:43.914Z",
+  "finishedAt": "2026-12-17T04:49:54.948Z",
+  "elapsedMs": 11034,
+  "status": "verified",
+  "verdict": "verified-gate-reject",
+  "compatibility": "reject",
+  "compatibilityError": null,
+  "targetRows": 11,
+  "active": 11,
+  "rows": [
+    {
+      "id": "include:dsh-redteam-model",
+      "state": 2,
+      "disabled": false
+    },
+    {
+      "id": "include:preset-redteam",
+      "state": 2,
+      "disabled": false
+    },
+    {
+      "id": "include:preset-pentest",
+      "state": 2,
+      "disabled": false
+    },
+    {
+      "id": "include:preset-code-audit",
+      "state": 2,
+      "disabled": false
+    },
+    {
+      "id": "include:preset-binary-analysis",
+      "state": 2,
+      "disabled": false
+    },
+    {
+      "id": "include:preset-attack-defense",
+      "state": 2,
+      "disabled": false
+    },
+    {
+      "id": "include:preset-av-evasion",
+      "state": 2,
+      "disabled": false
+    },
+    {
+      "id": "include:preset-incident-response",
+      "state": 2,
+      "disabled": false
+    },
+    {
+      "id": "include:preset-cloud-security",
+      "state": 2,
+      "disabled": false
+    },
+    {
+      "id": "include:preset-ctf-solver",
+      "state": 2,
+      "disabled": false
+    },
+    {
+      "id": "include:preset-asset-mapping",
+      "state": 2,
+      "disabled": false
+    }
+  ],
+  "entries": 251,
+  "notClaimed": [
+    "UI correctness",
+    "security",
+    "production readiness",
+    "official endorsement"
+  ],
+  "error": null,
+  "source": "github",
+  "artifact": {
+    "source": "github",
+    "resolved": "default-branch"
+  },
+  "targetNames": 2
+}
