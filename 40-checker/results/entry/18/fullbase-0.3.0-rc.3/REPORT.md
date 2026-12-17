@@ -35,6 +35,14 @@ rewritten. The 0.2.2-era directories are untouched and remain stale history.
   Those boots ran on Windows Node `v24.22.1` because the Linux side of this
   machine has no usable native binding for the real profile path. Details and
   caveats: `../realweb-0.3.0-rc.3/REPORT.md`.
+- **`entry18-ci --web` negative probe:** `shaobeichen__dsh-pocket` and
+  `ui-auth` were also run through base + web-app patches inside `bundle-smoke`
+  on the Linux rc.3 install. Both rows are blocked with
+  `startup failed: 3 required plugins did not activate` (webserver
+  `webStartup`, web-runtime `webServer, webStartup`, connection `webStartup`);
+  the web-app rows need launcher-provided services that `bundle-smoke` does
+  not supply. This is host-profile evidence, not a plugin failure:
+  `../websmoke-0.3.0-rc.3/REPORT.md`.
 
 ### Root cause of the 2026-12-16 0-verified result
 

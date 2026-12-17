@@ -1,0 +1,61 @@
+{
+  "schema": "dsh-entry18-web/1",
+  "id": "ui-auth",
+  "name": "dsh-ui-auth",
+  "version": "0.7.1",
+  "source": "npm",
+  "spec": "dsh-ui-auth",
+  "profile": "web",
+  "base": {
+    "layer": "dsh-base/cordis.patch.yml",
+    "webLayer": true,
+    "webLayerPath": "/tmp/dsh-rc3-install/node_modules/@deepseek-ai/dsh-web-app/cordis.patch.yml"
+  },
+  "environment": "local",
+  "dshVersion": "0.3.0-rc.3",
+  "dshVersionExpected": "0.3.0-rc.3",
+  "host": {
+    "packageRoot": "/tmp/dsh-rc3-install/node_modules/@deepseek-ai/dsh",
+    "depsRoot": "/tmp/dsh-rc3-install/node_modules",
+    "appBoot": "/tmp/dsh-rc3-install/node_modules/@deepseek-ai/dsh-app-boot/lib/index.js",
+    "basePatch": "/tmp/dsh-rc3-install/node_modules/@deepseek-ai/dsh-base/cordis.patch.yml",
+    "webPatch": "/tmp/dsh-rc3-install/node_modules/@deepseek-ai/dsh-web-app/cordis.patch.yml"
+  },
+  "startedAt": "2026-12-17T05:02:37.654Z",
+  "finishedAt": "2026-12-17T05:02:40.901Z",
+  "elapsedMs": 3247,
+  "fixture": "published-tarball",
+  "artifact": {
+    "requested": "dsh-ui-auth@0.7.1",
+    "resolved": "published-tarball",
+    "reason": "source=npm: the registry tarball is the installable artifact",
+    "manifestName": "dsh-ui-auth",
+    "manifestVersion": "0.7.1",
+    "versionMatches": true,
+    "nameMatches": true,
+    "publishedRepository": null,
+    "tarball": "dsh-ui-auth-0.7.1.tgz",
+    "repository": null
+  },
+  "installScripts": "skipped",
+  "installCommand": "npm install --omit=dev --ignore-scripts --legacy-peer-deps --no-package-lock --no-audit --no-fund",
+  "manifestRewrite": "removed devDependencies+scripts",
+  "install": {
+    "command": "npm install --omit=dev --ignore-scripts --legacy-peer-deps --no-package-lock --no-audit --no-fund",
+    "status": "ok",
+    "elapsedMs": 1609,
+    "scripts": "skipped"
+  },
+  "status": "error",
+  "verdict": "error",
+  "g3State": null,
+  "g3Rows": null,
+  "g3Active": null,
+  "compatibility": null,
+  "exitCode": 3,
+  "smoke": null,
+  "error": {
+    "stage": "smoke",
+    "message": "…ntication\n  file-upload               connection\n  device-hub                connection\n  remote-connection         connection, connection.authentication, webServer, webApp\n  ui-deliverables           connection\n  creation-recommendations  pluginManager, profileContext\n  plugin-recommendations    pluginManager\n  deepseek-chat-import      connection\n  dsh-ui-auth               webServer, connection"
+  }
+}

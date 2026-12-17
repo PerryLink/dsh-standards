@@ -1,0 +1,61 @@
+{
+  "schema": "dsh-entry18-web/1",
+  "id": "shaobeichen__dsh-pocket",
+  "name": "dsh-pocket",
+  "version": "2.12.0",
+  "source": "github",
+  "spec": "shaobeichen/dsh-pocket",
+  "profile": "web",
+  "base": {
+    "layer": "dsh-base/cordis.patch.yml",
+    "webLayer": true,
+    "webLayerPath": "/tmp/dsh-rc3-install/node_modules/@deepseek-ai/dsh-web-app/cordis.patch.yml"
+  },
+  "environment": "local",
+  "dshVersion": "0.3.0-rc.3",
+  "dshVersionExpected": "0.3.0-rc.3",
+  "host": {
+    "packageRoot": "/tmp/dsh-rc3-install/node_modules/@deepseek-ai/dsh",
+    "depsRoot": "/tmp/dsh-rc3-install/node_modules",
+    "appBoot": "/tmp/dsh-rc3-install/node_modules/@deepseek-ai/dsh-app-boot/lib/index.js",
+    "basePatch": "/tmp/dsh-rc3-install/node_modules/@deepseek-ai/dsh-base/cordis.patch.yml",
+    "webPatch": "/tmp/dsh-rc3-install/node_modules/@deepseek-ai/dsh-web-app/cordis.patch.yml"
+  },
+  "startedAt": "2026-12-17T05:02:34.090Z",
+  "finishedAt": "2026-12-17T05:02:37.596Z",
+  "elapsedMs": 3506,
+  "fixture": "published-tarball",
+  "artifact": {
+    "requested": "shaobeichen/dsh-pocket",
+    "resolved": "published-tarball",
+    "reason": "published tarball repository matches shaobeichen/dsh-pocket",
+    "manifestName": "dsh-pocket",
+    "manifestVersion": "2.12.0",
+    "versionMatches": true,
+    "nameMatches": true,
+    "publishedRepository": "git+https://github.com/shaobeichen/dsh-pocket.git",
+    "tarball": "dsh-pocket-2.12.0.tgz",
+    "repository": null
+  },
+  "installScripts": "skipped",
+  "installCommand": "npm install --omit=dev --ignore-scripts --legacy-peer-deps --no-package-lock --no-audit --no-fund",
+  "manifestRewrite": "removed devDependencies+scripts",
+  "install": {
+    "command": "npm install --omit=dev --ignore-scripts --legacy-peer-deps --no-package-lock --no-audit --no-fund",
+    "status": "ok",
+    "elapsedMs": 1010,
+    "scripts": "skipped"
+  },
+  "status": "error",
+  "verdict": "error",
+  "g3State": null,
+  "g3Rows": null,
+  "g3Active": null,
+  "compatibility": null,
+  "exitCode": 3,
+  "smoke": null,
+  "error": {
+    "stage": "smoke",
+    "message": "…ntication\n  file-upload               connection\n  device-hub                connection\n  remote-connection         connection, connection.authentication, webServer, webApp\n  ui-deliverables           connection\n  creation-recommendations  pluginManager, profileContext\n  plugin-recommendations    pluginManager\n  deepseek-chat-import      connection\n  dsh-pocket                connection, webServer"
+  }
+}

@@ -31,7 +31,10 @@ node 40-checker/scripts/entry18-realweb-summary.mjs \
 - **Method:** real DSH web profile (`prepareProfile(..., 'web')` +
   `runProfile`), profile `wr`, package manually linked into the profile's
   `node_modules` and added to `dsh.profile.bundles`; launch token redacted.
-  This is the real web launcher, not `bundle-smoke --web`.
+  This is the real web launcher, not `bundle-smoke --web`. For contrast,
+  `entry18-ci --web` was also tried on two of these shards and blocked with
+  `startup failed: 3 required plugins did not activate` because the smoke does
+  not supply `webStartup`; see `../websmoke-0.3.0-rc.3/REPORT.md`.
 - **G2:** evaluated explicitly. A rejected exact version is normally skipped by
   the real profile; three rows were therefore run with `--exempt`, which writes
   a supported exact-version profile exemption (`compatibility.json`) and is
