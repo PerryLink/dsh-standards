@@ -187,7 +187,8 @@ test('checker: the default anchor is host-derived or an explicit suspect default
   assert.equal(typeof report.anchor.suspect, 'boolean')
   if (report.anchor.runtimeSource === 'host') {
     assert.equal(report.anchor.dsh, report.anchor.hostVersion)
-    assert.equal(report.anchor.suspect, false)
+    const hostMatchesCommittedAnchor = report.anchor.dsh === DEFAULT_RUNTIME_VERSION
+    assert.equal(report.anchor.suspect, !hostMatchesCommittedAnchor)
   } else {
     assert.equal(report.anchor.suspect, true)
     assert.equal(report.checks.find(item => item.id === 'DSC-02').result, 'NA')

@@ -1,4 +1,4 @@
-## Unreleased (after 1.8.0) — 2026-12-17
+## 1.8.1 — 2026-12-19
 
 ### Fixed
 
@@ -8,9 +8,15 @@
 - **FLOW sample classification.** `flow-sample-ci.mjs` no longer labels an all-not-run journey `clean`; a blocked `J1.install` is classified `host-gate`.
 - **BOOST harness provenance.** `examples/boost/lev12458-bench.mjs` derives its limitation text from the actual environment instead of hard-coding DSH 0.2.2-alpha.2 / Cordis 4.0.6-alpha.1.
 
+### Changed
+
+- **GitHub license detection fixed without changing intent.** The root `LICENSE` file is now the full Apache-2.0 text so GitHub reports `Apache-2.0` instead of `NOASSERTION`; the former dual-license notice moved unchanged to `LICENSING.md` (text CC BY 4.0 / code Apache-2.0 / marks / contributions). `package.json` still declares `Apache-2.0`, and `LICENSING.md` ships in the npm package.
+- **Newer installed hosts are handled explicitly.** The default-anchor test now accepts a host that differs from the committed anchor and expects `suspect=true` when a host-derived anchor differs from the committed default, instead of requiring `suspect=false` for any host-derived anchor.
+- **0.3.0-rc.4 is the current upstream host (2026-12-18), but is not this release's evidence anchor.** No 0.3.0 stable exists. The committed anchor and all evidence remain DSH `0.3.0-rc.3`; rc.4 was not re-verified here and is not claimed. Explicit checks can pass `--host-version 0.3.0-rc.4`.
+
 ### Verification
 
-- `npm test`: **370 tests, 368 pass, 2 skipped, 0 fail** (Node `v24.22.3`, local). `node spec/compatum-validate.mjs`: 4/4 valid; `npm run test:fixtures`: exit 0.
+- `npm test`: **370 tests, 369 pass, 1 skipped, 0 fail** (Node `v24.22.3`, local host DSH `0.3.0-rc.4`). `node spec/compatum-validate.mjs`: 4/4 valid; `npm run test:fixtures`: exit 0.
 - **ENTRY base-only (DSH 0.3.0-rc.3)**: **10 verified / 7 partial / 0 failed / 1 external fixture error** (`fullbase-0.3.0-rc.3/`; 2 clean + 8 `verified-gate-reject`; compatibility 11 reject / 6 admit). The 2026-12-16 pre-fix run is preserved in `fullbase-0.3.0-rc.3/pre-fix/`.
 - **Real web profile**: the 7 base partials are **7/7 verified** (`realweb-0.3.0-rc.3/`; 4 clean + 3 `verified-gate-reject` under an explicit exact-version exemption). Combined: **17 executed rows all target-row active (6 clean + 11 gate-reject)**; 18/18 clean is not claimed. The 18th fixture (`YuJunZhiXue/dsh-purge`) remains externally unavailable (raw local error; CI blocked).
 - **BOOST**: LEV-1/2/4/5/8 measured on rc.3 (`boost-0.3.0-rc.3/`); LEV-1/2/5/8 `supported`, **LEV-4 `refuted`** (Cordis 4.2.1 `emit` calls later listeners after a throw). LEV-3/6/7 not rerun.

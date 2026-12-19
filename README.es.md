@@ -45,7 +45,7 @@ La profundidad de adopción de DSH tiene tres niveles, cada uno con su pregunta 
 
 Aquí viven tres cosas: `40-checker/` (el verificador DS-C y todos los scripts de evidencia), `bin/` (puntos de entrada públicos `dsh-standards`, `dsh-levels` y `dsh-craft`) y `spec/` junto con el texto normativo de los documentos numerados `30`–`35`. Las herramientas solo leen el paquete objetivo y nunca modifican lo que inspeccionan; el veredicto solo acepta evidencia, así que `not-run`, `NA` y `static` jamás se escriben como PASS. `dsh-craft <repo>` es la entrada estática de DSH-CRAFT (`dsh-craft/1`; v0.1 draft).
 
-La antigua reserva de npm `dsh-standards@0.0.3` solo ocupaba el nombre; esta línea 1.x la sustituye (hoy `1.8.0`) y los dos bins son `dsh-standards` y `dsh-levels`.
+La antigua reserva de npm `dsh-standards@0.0.3` solo ocupaba el nombre; esta línea 1.x la sustituye (hoy `1.8.1`) y los dos bins son `dsh-standards` y `dsh-levels`.
 
 El ancla se registra en cada informe, no en `spec/levels.json` (el checker la resuelve en tiempo de ejecución: flag de CLI, luego sondeo del host y por último la constante incorporada): `repo=deepseek-ai/deepseek-harness`, `commit=181d6850adc0`, `dsh=0.3.0-rc.3`, `cordis=4.2.1`. Si pasas otra versión de runtime, el informe deja constancia de con qué regla mediste.
 
@@ -379,6 +379,7 @@ El proyecto anterior `dsh-plugin-standard` (lanbaolu) pertenece al mismo ecosist
 
 - **Texto / normas / documentación / traducciones**: CC BY 4.0 ([`LICENSE-CC-BY`](LICENSE-CC-BY)); las modificaciones deben llevar un Change Notice según [`MODIFICATION-POLICY.md`](MODIFICATION-POLICY.md);
 - **Código / scripts / schemas**: Apache-2.0 ([`LICENSE-APACHE`](LICENSE-APACHE), con concesión de patentes y terminación defensiva);
+- **Resumen de licencias**: el archivo raíz [`LICENSE`](LICENSE) contiene ahora el texto completo de Apache-2.0 (para la detección de licencias); la descripción de la doble licencia está en [`LICENSING.md`](LICENSING.md);
 - **Marcas / insignias**: reglas aparte en `governance/mark-policy.md`, no concedidas por las licencias anteriores;
 - **Contribuciones**: DCO 1.1 + DCT v1, sin cesión de derechos de autor.
 
