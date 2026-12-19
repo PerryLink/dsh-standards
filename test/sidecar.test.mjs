@@ -561,7 +561,7 @@ test('build-offline-kit: content manifest, npm tarball and market-contract are i
 
   const listing = spawnSync('tar', ['-tzf', out], { encoding: 'utf8' })
   assert.equal(listing.status, 0, listing.stderr)
-  const names = listing.stdout.split('\n').map(name => name.replace(/^\.\//, '')).filter(Boolean)
+  const names = listing.stdout.split(/\r?\n/).map(name => name.replace(/^\.\//, '')).filter(Boolean)
   for (const expected of [
     'README.md',
     'OFFLINE-KIT.json',
