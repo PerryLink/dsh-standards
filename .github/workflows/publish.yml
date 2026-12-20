@@ -22,8 +22,9 @@ jobs:
     runs-on: ubuntu-latest
     env:
       # Trusted publishing (OIDC) uses the registry URL directly. Do not add
-      # NODE_AUTH_TOKEN/NPM_TOKEN or setup-node `registry-url`: the generated
-      # placeholder _authToken can mask the OIDC exchange and produce an E404.
+      # setup-node `registry-url`: the generated placeholder _authToken can mask
+      # the OIDC exchange and produce an E404. NODE_AUTH_TOKEN appears only in
+      # the guarded fallback step below, which runs after an OIDC ENEEDAUTH.
       NPM_CONFIG_REGISTRY: https://registry.npmjs.org/
     steps:
       - uses: actions/checkout@v4
@@ -46,5 +47,13 @@ jobs:
             echo "already=false" >> "$GITHUB_OUTPUT"
           fi
       - name: Publish with provenance (OIDC trusted publishing)
+        id: publish-oidc
         if: steps.published.outputs.already != 'true'
         run: npm publish --provenance --access public
+      - name: Publish fallback with NPM_TOKEN
+        if: steps.publish-oidc.outcome == 'failure' && steps.published.outputs.already != 'true'
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          printf '//registry.npmjs.org/:_authToken=${NODE_AUTH_TOKEN}\n' > "$RUNNER_TEMP/npmrc"
+          NPM_CONFIG_USERCONFIG="$RUNNER_TEMP/npmrc" npm publish --provenance --access public

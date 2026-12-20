@@ -420,6 +420,12 @@
 # Changelog
 
 
+## 1.8.3 - 2026-12-20
+
+### Fixed
+
+- **Publish workflow fallback for packages without a configured npm Trusted Publisher.** OIDC trusted publishing stays primary; if the registry rejects the OIDC exchange (ENEEDAUTH), a guarded `NPM_TOKEN` step publishes with provenance instead. The workflow-policy test now asserts the primary publish step stays OIDC-only and the fallback is reachable only after the OIDC step fails.
+
 ## 1.8.2 - 2026-12-20
 
 - Add v2 modules, tests and main-entry wiring.
