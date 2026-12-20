@@ -420,6 +420,12 @@
 # Changelog
 
 
+## 1.8.7 - 2026-12-20
+
+### Changed
+
+- **Back to pure OIDC trusted publishing.** The npm Trusted Publisher is now configured, so the guarded `NPM_TOKEN` fallback and its `continue-on-error` OIDC step were removed, and the repository test forbidding static npm tokens was restored. Tag releases now publish through OIDC only, with provenance; no runtime changes.
+
 ## 1.8.6 - 2026-12-20
 
 ### Fixed
