@@ -45,7 +45,7 @@ A profundidade de adoção do DSH tem três níveis, cada um com sua pergunta e 
 
 Três coisas vivem aqui: `40-checker/` (o verificador DS-C e todos os scripts de evidência), `bin/` (pontos de entrada públicos `dsh-standards`, `dsh-levels` e `dsh-craft`) e `spec/` com o texto normativo nos documentos numerados `30`–`35`. As ferramentas apenas leem o pacote alvo e nunca modificam o que inspecionam; o veredito só aceita evidência, então `not-run`, `NA` e `static` jamais são escritos como PASS. `dsh-craft <repo>` é a entrada estática do DSH-CRAFT (`dsh-craft/1`; v0.1 draft).
 
-A antiga reserva de npm `dsh-standards@0.0.3` apenas ocupava o nome; esta linha 1.x a substitui (hoje `1.8.5`) e os dois bins são `dsh-standards` e `dsh-levels`.
+A antiga reserva de npm `dsh-standards@0.0.3` apenas ocupava o nome; esta linha 1.x a substitui (hoje `1.8.6`) e os dois bins são `dsh-standards` e `dsh-levels`.
 
 A âncora é registrada em cada relatório, não em `spec/levels.json` (o checker a resolve em tempo de execução: flag de CLI, depois sondagem do host e, por fim, a constante embutida): `repo=deepseek-ai/deepseek-harness`, `commit=181d6850adc0`, `dsh=0.3.0-rc.3`, `cordis=4.2.1`. Se você passar outra versão de runtime, o relatório registra com qual régua mediu.
 

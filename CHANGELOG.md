@@ -420,6 +420,13 @@
 # Changelog
 
 
+## 1.8.6 - 2026-12-20
+
+### Fixed
+
+- **Windows checkout compatibility for the publish-workflow test.** The new `continue-on-error` assertion matched LF-only newlines, while Windows checkouts use CRLF, so cross-platform CI failed. The test now accepts `?
+`. No package/runtime changes; 1.8.5 was the first green tagged publish.
+
 ## 1.8.5 - 2026-12-20
 
 ### Fixed
