@@ -29,3 +29,11 @@ test('levels: evidence states include not-run and never imply a pass', () => {
   assert.equal(all.has('measured'), true)
   assert.equal(levels.axes.rules.some(rule => rule.includes('skip is not a pass')), true)
 })
+
+test('levels: J7 manual fallback names inventory and keeps runtime gated', () => {
+  const flow = levels.levels.find(level => level.id === 'flow')
+  const j7 = flow.gates.find(gate => gate.id === 'J7')
+  assert.match(j7.check, /live plugin-inventory active row/i)
+  assert.match(j7.check, /manual evidence only/i)
+  assert.match(j7.check, /runtime still requires an emitted start line/i)
+})

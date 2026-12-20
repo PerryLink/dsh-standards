@@ -419,6 +419,12 @@
 
 # Changelog
 
+## 1.8.8 - 2026-12-20
+
+### Changed
+
+- **FLOW J7 manual-fallback wording (issue #9).** R7 in `32-DSH-FLOW顺畅规范.md` and the J7 check in `spec/levels.json` now state that when the host has no success-path `name@version` start line, a live plugin-inventory active row joined to its bundle version is `manual` evidence only; `runtime` still requires an emitted start line. Added the contract test in `40-checker/test/levels.test.mjs`; no schema, checker runtime, or host change.
+
 
 ## 1.8.7 - 2026-12-20
 

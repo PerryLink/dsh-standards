@@ -129,7 +129,7 @@
         },
         {
           "id": "J7",
-          "check": "observability: start line name@version, diagnosable failure/pending, log path"
+          "check": "observability: start line name@version (host or plugin); when the host has no success-path start line, a live plugin-inventory active row joined to its bundle version is manual evidence only; runtime still requires an emitted start line, diagnosable failure/pending, and a log path"
         },
         {
           "id": "J8",
