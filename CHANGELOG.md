@@ -419,6 +419,11 @@
 
 # Changelog
 
+
+## 1.8.2 - 2026-12-20
+
+- Add v2 modules, tests and main-entry wiring.
+
 ## 1.6.10 — 2026-11-13
 
 ### Fixed
