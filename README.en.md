@@ -45,7 +45,7 @@ DSH adoption depth has three levels, each with its own question and evidence voc
 
 Three things live here: `40-checker/` (the DS-C conformance checker plus every evidence script), `bin/` (public entry points `dsh-standards`, `dsh-levels`, and `dsh-craft`), and `spec/` with the canonical clause text in the numbered `30`–`35` documents. The tools only read the target package and never modify what they inspect; the verdict only accepts evidence, so `not-run`, `NA`, and `static` are never written up as PASS. `dsh-craft <repo>` is the static DSH-CRAFT entry (`dsh-craft/1`; v0.1 draft).
 
-The old npm reservation `dsh-standards@0.0.3` only held the name; this 1.x line replaces it (currently `1.8.4`), and the public bins are `dsh-standards`, `dsh-levels` and `dsh-craft`.
+The old npm reservation `dsh-standards@0.0.3` only held the name; this 1.x line replaces it (currently `1.8.5`), and the public bins are `dsh-standards`, `dsh-levels` and `dsh-craft`.
 
 The anchor is recorded in every report, not in `spec/levels.json` (the checker resolves it at run time: CLI flag, then host probe, then the built-in default): `repo=deepseek-ai/deepseek-harness`, `commit=181d6850adc0`, `dsh=0.3.0-rc.3`, `cordis=4.2.1`. Pass a different runtime version explicitly and the report records which ruler you measured with.
 

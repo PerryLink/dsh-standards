@@ -420,7 +420,13 @@
 # Changelog
 
 
-## 1.8.4 - 2026-12-20
+## 1.8.5 - 2026-12-20
+
+### Fixed
+
+- **The OIDC step no longer fails the run before the fallback.** Marked the OIDC publish step `continue-on-error: true` and run the guarded NPM_TOKEN fallback when its outcome is failure. v1.8.4 was published by the fallback but its tag run stayed red at the OIDC step; v1.8.5's tag run is the first green publish. No runtime code changes.
+
+## 1.8.4 - 2026-12-20 (npm published; tag run red)
 
 ### Fixed
 
