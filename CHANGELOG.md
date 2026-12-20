@@ -420,7 +420,13 @@
 # Changelog
 
 
-## 1.8.3 - 2026-12-20
+## 1.8.4 - 2026-12-20
+
+### Fixed
+
+- **Fallback guard after OIDC failure.** The v1.8.3 publish run failed at the OIDC step and skipped the NPM_TOKEN fallback because the fallback `if` did not include `failure()`. v1.8.4 adds the explicit failure guard and pins it in the workflow test. The 1.8.3 tag never published to npm; no runtime code changes.
+
+## 1.8.3 - 2026-12-20 (not published)
 
 ### Fixed
 
