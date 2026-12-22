@@ -30,6 +30,10 @@ npx dsh-standards <plugin-dir> --scope entry --entry-claim static   # या ब
 
 <sub>सामुदायिक परियोजना, DeepSeek से असंबद्ध: अनौपचारिक, प्रमाणन नहीं, सुरक्षा-ऑडिट नहीं, और कोई आधिकारिक समर्थन नहीं। `DeepSeek Harness` DeepSeek का ट्रेडमार्क है; यह परियोजना केवल `DSH` संक्षेप का उपयोग करती है। कैनोनिकल रिपॉज़िटरी: <https://github.com/PerryLink/dsh-standards> (Gitee एक मिरर है)।</sub>
 
+<!-- automd:npm-downloads -->
+> npm कुल डाउनलोड: **8,932** (2026-10-31 से 2026-12-21, [आधिकारिक API](https://api.npmjs.org/downloads/point/2026-10-31:2026-12-21/dsh-standards); npm आधिकारिक गणना, CI/मिरर/बॉट सहित)
+<!-- /automd:npm-downloads -->
+
 ## यह क्या है
 
 यह रिपॉज़िटरी प्लगइन नहीं बनाती। यह मापने की लकीर बनाती है, और फिर उससे मापती है।
@@ -47,7 +51,7 @@ DSH अपनाव की गहराई के तीन स्तर है�
 
 npm पर पुराना आरक्षण `dsh-standards@0.0.3` केवल नाम रखता था; यह 1.x श्रृंखला उसकी जगह लेती है (अभी `1.8.9`), और दोनों bin `dsh-standards` तथा `dsh-levels` हैं।
 
-एंकर हर रिपोर्ट में दर्ज होता है, `spec/levels.json` में नहीं (checker इसे रनटाइम पर तय करता है: CLI फ़्लैग, फिर होस्ट जाँच, अंत में अंतर्निहित डिफ़ॉल्ट): `repo=deepseek-ai/deepseek-harness`, `commit=181d6850adc0`, `dsh=0.3.0-rc.3`, `cordis=4.2.1`। अलग रनटाइम संस्करण दें तो रिपोर्ट लिख देती है कि आपने किस लकीर से मापा।
+एंकर हर रिपोर्ट में दर्ज होता है, `spec/levels.json` में नहीं। वहाँ `repo` / `commit` / `cordis` दर्ज होते हैं, जबकि `dsh` को `--host-version`, `DSH_HOST_VERSION`, या स्पष्ट `--allow-host-probe` से हल किया जाता है; इनमें से कोई न दिया हो तो रिपोर्ट "host version unknown" लिखती है और `source=default, suspect=true` चिह्नित करती है। checker एंकर को रनटाइम पर तय करता है (CLI फ़्लैग, फिर होस्ट जाँच, अंत में अंतर्निहित डिफ़ॉल्ट): `repo=deepseek-ai/deepseek-harness`, `commit=181d6850adc0`, `dsh=0.3.0-rc.3`, `cordis=4.2.1`। अलग रनटाइम संस्करण दें तो रिपोर्ट लिख देती है कि आपने किस लकीर से मापा; पुरानी रिपोर्ट नए संस्करण का साक्ष्य नहीं है।
 
 ### 1.8.0 की क्षमताएँ (2026-12-16)
 
@@ -142,6 +146,8 @@ dsh-standards migrate ./my-plugin
 npx -p dsh-standards dsh-craft <repo-dir>
 ```
 
+`check` लेखकों के लिए सुरक्षित प्रवेश-बिंदु है: **डिफ़ॉल्ट रूप से `--entry-claim static --no-exec` का उपयोग करता है और प्लगइन कोड नहीं चलाता**; Markdown रिपोर्ट के शीर्ष पर लिखा होता है कि प्लगइन कोड नहीं चलाया गया। L1–L3 चलाने के लिए स्पष्ट रूप से `--runtime <cordis lib/index.js>` (bundle के लिए `--host`) या `--entry-claim runtime` देना होगा; अन्यथा runtime मदें हमेशा `not-run` दर्ज होती हैं और कभी PASS नहीं। यह PATH के `dsh` को भी बिना शर्त नहीं चलाता: एंकर पहले `--host-version`, फिर `$DSH_HOST_VERSION`, और फिर स्पष्ट `--allow-host-probe` आज़माता है; तीनों में से कोई न हो तो रिपोर्ट में "host version unknown" लिखा जाता है और `source=default, suspect=true` चिह्नित होता है।
+
 **3. निर्णय पढ़ें** — पहले exit code, फिर `status`:
 
 ```text
@@ -202,13 +208,13 @@ coverage: mandatory=5 pass=5 warn=0 fail=0 na=0 notRun=0
 | मार्केट सबमिशन | `entry-validate --host-evidence` | इस रिपॉज़िटरी का `40-checker` | C1–C8 + C3 |
 | टूल प्रबंधन | `dsh-tools list/doctor/install` | dsh-plugin-tools | संस्करण / इंस्टॉल मार्गदर्शन |
 
-पूरा सफ़र [docs/DEVELOPER-JOURNEY.md](docs/DEVELOPER-JOURNEY.md) में, टूल परिवार [dsh-plugin-devtools](https://github.com/PerryLink/dsh-plugin-devtools) में, और पुराने नामों का नक्शा [RENAMES.md](RENAMES.md) में है।
+पूरा सफ़र [docs/DEVELOPER-JOURNEY.md](docs/DEVELOPER-JOURNEY.md) में, टूल परिवार [dsh-plugin-devtools-archive](https://github.com/PerryLink/dsh-plugin-devtools-archive) में, और पुराने नामों का नक्शा [RENAMES.md](RENAMES.md) में है।
 
 ## कॉन्फ़िगरेशन
 
 कोई कॉन्फ़िग फ़ाइल नहीं है — हर सेटिंग कमांड-लाइन फ़्लैग है। दोनों कमांड के अपने सेट हैं: `dsh-standards <package-dir>` DS-C जाँचकर्ता को भेजता है (`--help` पूरा उपयोग छापता है) और `dsh-levels <package-dir>` तीन-स्तरीय ऑडिट को भेजता है।
 
-असल में काम आने वाले आठ:
+असल में काम आने वाले दस:
 
 | फ़्लैग | डिफ़ॉल्ट | अर्थ |
 |---|---|---|
@@ -218,7 +224,9 @@ coverage: mandatory=5 pass=5 warn=0 fail=0 na=0 notRun=0
 | `--entry-claim` | `runtime` | `runtime` को DSC-14 रनटाइम साक्ष्य चाहिए; `static` केवल संरचनात्मक पहचान का दावा |
 | `--host` | — | app-boot का `lib/index.js`; bundle के G0–G3 smoke के लिए अनिवार्य |
 | `--profile` | `package` | `package` / `listing` / `both`; `--market-index` दिए जाने पर `listing` |
-| `--no-exec` | `false` | L1–L3 पूरी तरह छोड़ें, `not-run` के रूप में दर्ज (कभी PASS नहीं) |
+| `--no-exec` | `true` (`check`; कच्चे जाँचकर्ता में `false`) | L1–L3 पूरी तरह छोड़ें, `not-run` के रूप में दर्ज (कभी PASS नहीं) |
+| `--host-version` | `$DSH_HOST_VERSION` | `check` के लिए होस्ट dsh संस्करण; कोई `dsh` नहीं चलाता |
+| `--allow-host-probe` | `false` | `check` को `dsh` का JS एंट्री हल करने और `node ... --version` जांच चलाने की स्पष्ट अनुमति देता है |
 | `--out` | — | रिपोर्ट stdout के बजाय फ़ाइल में लिखें |
 
 <details>
@@ -242,7 +250,9 @@ coverage: mandatory=5 pass=5 warn=0 fail=0 na=0 notRun=0
 | `--treat-as-plugin` | `false` | bundle के सर्वर एंट्री पर L1–L3 चलाएँ |
 | `--entry-runtime` | `require` | entry द्वार: पूरा G0–G3 या `server-entry` प्रॉक्सी |
 | `--entry-claim` | `runtime` | entry द्वार: रनटाइम साक्ष्य (DSC-14) या केवल स्थिर पहचान |
-| `--host` | — | app-boot का `lib/index.js`; bundle का G0–G3 smoke चालू करता है |
+| `--host` | — | app-boot का `lib/index.js`; bundle का G0–G3 smoke चालू करता है (`check` में इसे निष्पादन opt-in भी माना जाता है) |
+| `--host-version` | `$DSH_HOST_VERSION` | केवल `check`: `dsh` चलाए बिना सीधे होस्ट संस्करण घोषित करें |
+| `--allow-host-probe` | `false` | केवल `check`: होस्ट संस्करण जांचने की स्पष्ट अनुमति दें |
 | `--base` | — | bundle smoke के लिए आधार `cordis.patch.yml` |
 | `--web` | — | bundle smoke के लिए web-app का `cordis.patch.yml` |
 | `--bare` | — | host farm के लिए bare-module आधार डायरेक्टरी |
@@ -313,6 +323,7 @@ coverage: mandatory=5 pass=5 warn=0 fail=0 na=0 notRun=0
 - **MVP कवरेज की कमी**: `--scope mvp` केवल 8 ID कवर करता है (`DSC-03/10/11/12/13` बाहर हैं); उसका निर्णय `subset: "MVP-13"` और `level: null` है और उसे DS-C बैज की तरह उपयोग नहीं करना चाहिए।
 - **केवल पैकेज डायरेक्टरी**: लक्ष्य में `package.json` होना चाहिए; tarball समर्थन MVP का हिस्सा नहीं।
 - **रनटाइम निर्णय की पूर्व-शर्तें**: `--runtime` या `--host` के बिना L1–L3 केवल `not-run` हो सकते हैं, और `--entry-claim static` कभी रनटाइम निर्णय नहीं देता।
+- **होस्ट संस्करण अज्ञात हो सकता है**: `check` PATH का `dsh` बिना शर्त नहीं चलाता; `--host-version` / `DSH_HOST_VERSION` / `--allow-host-probe` के बिना एंकर अंतर्निहित स्थिरांक लेता है और `source=default, suspect=true` चिह्नित होता है, तथा रिपोर्ट के शीर्ष पर "host version unknown" लिखा होता है।
 - **निर्णय संस्करणों से बंधे हैं**: `commit` / `dsh` / `cordis` बदलें तो लकीर बदल जाती है; पुरानी रिपोर्ट नए संस्करण का साक्ष्य नहीं है।
 - **BOOST के आँकड़े उत्पादन आधार-रेखा नहीं हैं**: LEV के 8/8 measured loader / context / provider-capture / synthetic timer वातावरण से आते हैं, और LEV-7 का 8.24× भी।
 - **पाठ में बदलाव की घोषणा ज़रूरी**: इस रिपॉज़िटरी का पाठ कॉपी या बदलने पर स्पष्ट Change Notice देना होगा (स्रोत commit, कौन-सा खंड, क्या बदला, क्यों, तिथि), देखें [`MODIFICATION-POLICY.md`](MODIFICATION-POLICY.md); चिह्न और बैज ऊपर की लाइसेंसों से लाइसेंस नहीं होते, देखें `governance/mark-policy.md`।

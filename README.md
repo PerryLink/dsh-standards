@@ -31,6 +31,10 @@ npx -p dsh-standards dsh-craft <repo-dir>                     # DSH-CRAFT 静态
 
 <sub>社区项目，与 DeepSeek 官方无关：非官方、非认证、非安全审计，不代表官方背书。`DeepSeek Harness` 是 DeepSeek 的商标，本项目只使用 `DSH` 缩写。唯一仓库：<https://github.com/PerryLink/dsh-standards>（Gitee 为镜像）。</sub>
 
+<!-- automd:npm-downloads -->
+> npm 累计下载量：**8,932**（2026-10-31 至 2026-12-21，[官方 API 核验](https://api.npmjs.org/downloads/point/2026-10-31:2026-12-21/dsh-standards)；npm 官方口径，含 CI/镜像/爬虫）
+<!-- /automd:npm-downloads -->
+
 ## 它是什么
 
 这个仓不写插件。它给插件定尺子，然后替你去量。
@@ -241,7 +245,7 @@ coverage: mandatory=5 pass=5 warn=0 fail=0 na=0 notRun=0
 | 市场提交 | `entry-validate --host-evidence` | 本仓 `40-checker` | C1–C8 + C3 |
 | 工具管理 | `dsh-tools list/doctor/install` | dsh-plugin-tools | 版本 / 安装指引 |
 
-完整旅程见 [docs/DEVELOPER-JOURNEY.md](docs/DEVELOPER-JOURNEY.md)，工具家族见 [dsh-plugin-devtools](https://github.com/PerryLink/dsh-plugin-devtools)，旧名项目见 [RENAMES.md](RENAMES.md)。
+完整旅程见 [docs/DEVELOPER-JOURNEY.md](docs/DEVELOPER-JOURNEY.md)，工具家族见 [dsh-plugin-devtools-archive](https://github.com/PerryLink/dsh-plugin-devtools-archive)，旧名项目见 [RENAMES.md](RENAMES.md)。
 
 ## 配置
 

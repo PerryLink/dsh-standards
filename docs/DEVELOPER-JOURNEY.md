@@ -35,6 +35,6 @@ flowchart LR
 
 ## Repositories
 
-- Family: https://github.com/PerryLink/dsh-plugin-devtools
+- Family: https://github.com/PerryLink/dsh-plugin-devtools-archive
 - Standards: https://github.com/PerryLink/dsh-standards
 - Old/new index: [RENAMES.md](../RENAMES.md)

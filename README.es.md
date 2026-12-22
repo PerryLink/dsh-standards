@@ -30,6 +30,10 @@ npx dsh-standards <plugin-dir> --scope entry --entry-claim static   # o sin inst
 
 <sub>Proyecto comunitario, sin afiliación con DeepSeek: no oficial, no es una certificación ni una auditoría de seguridad, y no cuenta con respaldo oficial. `DeepSeek Harness` es una marca de DeepSeek; este proyecto solo usa la abreviatura `DSH`. Repositorio canónico: <https://github.com/PerryLink/dsh-standards> (Gitee es un espejo).</sub>
 
+<!-- automd:npm-downloads -->
+> Descargas acumuladas en npm: **8,932** (2026-10-31 a 2026-12-21, [API oficial](https://api.npmjs.org/downloads/point/2026-10-31:2026-12-21/dsh-standards); conteo bruto de npm incl. CI/espejos/bots)
+<!-- /automd:npm-downloads -->
+
 ## Qué es
 
 Este repositorio no publica plugins. Construye la regla de medir y luego mide con ella.
@@ -47,7 +51,7 @@ Aquí viven tres cosas: `40-checker/` (el verificador DS-C y todos los scripts d
 
 La antigua reserva de npm `dsh-standards@0.0.3` solo ocupaba el nombre; esta línea 1.x la sustituye (hoy `1.8.9`) y los dos bins son `dsh-standards` y `dsh-levels`.
 
-El ancla se registra en cada informe, no en `spec/levels.json` (el checker la resuelve en tiempo de ejecución: flag de CLI, luego sondeo del host y por último la constante incorporada): `repo=deepseek-ai/deepseek-harness`, `commit=181d6850adc0`, `dsh=0.3.0-rc.3`, `cordis=4.2.1`. Si pasas otra versión de runtime, el informe deja constancia de con qué regla mediste.
+El ancla se registra en cada informe, no en `spec/levels.json`. Allí se registran `repo` / `commit` / `cordis`, mientras que `dsh` se resuelve desde `--host-version`, `DSH_HOST_VERSION` o un `--allow-host-probe` explícito; si no se indica ninguno, el informe dice «versión del host desconocida» y marca `source=default, suspect=true`. El checker resuelve el ancla en tiempo de ejecución (flag de CLI, luego sondeo del host y por último la constante incorporada): `repo=deepseek-ai/deepseek-harness`, `commit=181d6850adc0`, `dsh=0.3.0-rc.3`, `cordis=4.2.1`. Si pasas otra versión de runtime, el informe deja constancia de con qué regla mediste; un informe antiguo no es evidencia de una versión nueva.
 
 ### Capacidades de 1.8.0 (2026-12-16)
 
@@ -142,6 +146,8 @@ dsh-standards migrate ./my-plugin
 npx -p dsh-standards dsh-craft <repo-dir>
 ```
 
+`check` es la entrada segura para autores: **por defecto usa `--entry-claim static --no-exec` y no ejecuta código del plugin**; la cabecera del informe Markdown indica que no se ejecutó código del plugin. Para ejecutar L1–L3 hay que pasar explícitamente `--runtime <cordis lib/index.js>` (para un bundle, `--host`) o `--entry-claim runtime`; en caso contrario, los elementos de runtime se registran siempre como `not-run` y nunca como PASS. Tampoco ejecuta incondicionalmente el `dsh` del PATH: el ancla prueba `--host-version`, después `$DSH_HOST_VERSION` y por último `--allow-host-probe`; si no existe ninguno de los tres, el informe indica «versión del host desconocida» y marca `source=default, suspect=true`.
+
 **3. Leer el veredicto** — primero el exit code, después `status`:
 
 ```text
@@ -202,13 +208,13 @@ Sobre el mismo fixture, `dsh-levels` informa el estado de los tres niveles —`e
 | Envío al mercado | `entry-validate --host-evidence` | el `40-checker` de este repositorio | C1–C8 + C3 |
 | Gestión de herramientas | `dsh-tools list/doctor/install` | dsh-plugin-tools | versiones / guía de instalación |
 
-El recorrido completo está en [docs/DEVELOPER-JOURNEY.md](docs/DEVELOPER-JOURNEY.md), la familia de herramientas en [dsh-plugin-devtools](https://github.com/PerryLink/dsh-plugin-devtools) y el mapa de nombres antiguos en [RENAMES.md](RENAMES.md).
+El recorrido completo está en [docs/DEVELOPER-JOURNEY.md](docs/DEVELOPER-JOURNEY.md), la familia de herramientas en [dsh-plugin-devtools-archive](https://github.com/PerryLink/dsh-plugin-devtools-archive) y el mapa de nombres antiguos en [RENAMES.md](RENAMES.md).
 
 ## Configuración
 
 No hay fichero de configuración: todo se ajusta por línea de comandos. Los dos comandos tienen conjuntos distintos: `dsh-standards <package-dir>` delega en el verificador DS-C (`--help` imprime el uso completo) y `dsh-levels <package-dir>` delega en la auditoría de tres niveles.
 
-Los ocho que de verdad se usan:
+Los diez que de verdad se usan:
 
 | Opción | Valor por defecto | Significado |
 |---|---|---|
@@ -218,7 +224,9 @@ Los ocho que de verdad se usan:
 | `--entry-claim` | `runtime` | `runtime` exige evidencia de runtime (DSC-14); `static` solo declara reconocimiento estructural |
 | `--host` | — | `lib/index.js` de app-boot; obligatorio para el smoke G0–G3 del bundle |
 | `--profile` | `package` | `package` / `listing` / `both`; pasa a `listing` si se da `--market-index` |
-| `--no-exec` | `false` | omite L1–L3 por completo, se informa como `not-run` (nunca PASS) |
+| `--no-exec` | `true` (`check`; `false` en el verificador directo) | omite L1–L3 por completo, se informa como `not-run` (nunca PASS) |
+| `--host-version` | `$DSH_HOST_VERSION` | versión de dsh del host dedicada a `check`; no ejecuta ningún `dsh` |
+| `--allow-host-probe` | `false` | permite explícitamente a `check` resolver la entrada JS de `dsh` y ejecutar `node ... --version` |
 | `--out` | — | escribe el informe en un fichero en lugar de stdout |
 
 <details>
@@ -242,7 +250,9 @@ Los ocho que de verdad se usan:
 | `--treat-as-plugin` | `false` | ejecuta L1–L3 contra la entrada de servidor de un bundle |
 | `--entry-runtime` | `require` | puerta de entry: G0–G3 completos o proxy `server-entry` |
 | `--entry-claim` | `runtime` | puerta de entry: evidencia de runtime (DSC-14) o solo reconocimiento estático |
-| `--host` | — | `lib/index.js` de app-boot; activa el smoke G0–G3 del bundle |
+| `--host` | — | `lib/index.js` de app-boot; activa el smoke G0–G3 del bundle (también cuenta como opt-in de ejecución en `check`) |
+| `--host-version` | `$DSH_HOST_VERSION` | solo `check`: declara directamente la versión del host sin ejecutar `dsh` |
+| `--allow-host-probe` | `false` | solo `check`: permite explícitamente sondear la versión del host |
 | `--base` | — | `cordis.patch.yml` base para el smoke del bundle |
 | `--web` | — | `cordis.patch.yml` de web-app para el smoke del bundle |
 | `--bare` | — | directorio base de bare-module para el host farm |
@@ -313,6 +323,7 @@ Este repositorio es el texto normativo más el verificador y la auditoría de ni
 - **Hueco de cobertura del MVP**: `--scope mvp` solo cubre 8 IDs (`DSC-03/10/11/12/13` quedan fuera); su veredicto es `subset: "MVP-13"` con `level: null` y no debe usarse como insignia DS-C.
 - **Solo directorios de paquete**: el objetivo debe ser un directorio con `package.json`; el soporte de tarballs no forma parte del MVP.
 - **Los veredictos de runtime tienen requisitos**: sin `--runtime` o `--host`, L1–L3 solo pueden ser `not-run`, y `--entry-claim static` nunca produce un veredicto de runtime.
+- **La versión del host puede ser desconocida**: `check` no ejecuta incondicionalmente el `dsh` del PATH; sin `--host-version` / `DSH_HOST_VERSION` / `--allow-host-probe`, el ancla usa la constante incorporada y se marca `source=default, suspect=true`, y el informe indica «versión del host desconocida» en la cabecera.
 - **Los veredictos están anclados a versiones**: si cambias `commit` / `dsh` / `cordis` tienes otra regla de medir; un informe antiguo no es evidencia de una versión nueva.
 - **Las cifras de BOOST no son una línea base de producción**: los 8/8 measured de LEV vienen de entornos loader / context / provider-capture / synthetic timer, y el 8.24× de LEV-7 también.
 - **Los cambios de texto deben declararse**: copiar o modificar texto de este repositorio exige un Change Notice visible (commit de origen, qué cláusula, qué cambió, por qué, fecha), ver [`MODIFICATION-POLICY.md`](MODIFICATION-POLICY.md); las marcas y las insignias no están licenciadas por las licencias anteriores, ver `governance/mark-policy.md`.

@@ -30,6 +30,10 @@ npx dsh-standards <plugin-dir> --scope entry --entry-claim static   # or run it 
 
 <sub>Community project, not affiliated with DeepSeek: non-official, not a certification, not a security audit, no official endorsement. `DeepSeek Harness` is a DeepSeek trademark; this project only uses the `DSH` abbreviation. Canonical repository: <https://github.com/PerryLink/dsh-standards> (Gitee is a mirror).</sub>
 
+<!-- automd:npm-downloads -->
+> npm total downloads: **8,932** (2026-10-31 to 2026-12-21, [official API](https://api.npmjs.org/downloads/point/2026-10-31:2026-12-21/dsh-standards); raw npm count incl. CI/mirrors/bots)
+<!-- /automd:npm-downloads -->
+
 ## What it is
 
 This repository does not ship plugins. It builds the ruler, then measures with it.
@@ -47,7 +51,7 @@ Three things live here: `40-checker/` (the DS-C conformance checker plus every e
 
 The old npm reservation `dsh-standards@0.0.3` only held the name; this 1.x line replaces it (currently `1.8.9`), and the public bins are `dsh-standards`, `dsh-levels` and `dsh-craft`.
 
-The anchor is recorded in every report, not in `spec/levels.json` (the checker resolves it at run time: CLI flag, then host probe, then the built-in default): `repo=deepseek-ai/deepseek-harness`, `commit=181d6850adc0`, `dsh=0.3.0-rc.3`, `cordis=4.2.1`. Pass a different runtime version explicitly and the report records which ruler you measured with.
+The anchor is recorded in every report, not in `spec/levels.json`. `repo` / `commit` / `cordis` are recorded there, while `dsh` is resolved from `--host-version`, `DSH_HOST_VERSION`, or an explicit `--allow-host-probe`; when none is given, the report says "host version unknown" and marks `source=default, suspect=true`. The checker resolves the anchor at run time (CLI flag, then host probe, then the built-in default): `repo=deepseek-ai/deepseek-harness`, `commit=181d6850adc0`, `dsh=0.3.0-rc.3`, `cordis=4.2.1`. Pass a different runtime version explicitly and the report records which ruler you measured with; an old report is not evidence for a new version.
 
 ### 1.8.0 capabilities (2026-12-16)
 
@@ -157,6 +161,8 @@ dsh-standards tool ./my-plugin
 npx -p dsh-standards dsh-craft <repo-dir>
 ```
 
+`check` is the author-facing safe entry point: **by default it uses `--entry-claim static --no-exec` and does not execute plugin code**; the Markdown report states at the top that no plugin code was executed. To run L1–L3, you must explicitly pass `--runtime <cordis lib/index.js>` (use `--host` for a bundle) or `--entry-claim runtime`; otherwise runtime items are always recorded as `not-run` and never as PASS. It also does not unconditionally execute the `dsh` on PATH: the anchor tries `--host-version`, then `$DSH_HOST_VERSION`, then an explicit `--allow-host-probe`; when none of the three is present, the report says "host version unknown" and marks `source=default, suspect=true`.
+
 **3. Read the verdict** — exit code first, then `status`:
 
 ```text
@@ -217,13 +223,13 @@ On the same fixture `dsh-levels` reports the three layer states — `entry.state
 | Market submission | `entry-validate --host-evidence` | this repo's `40-checker` | C1–C8 + C3 |
 | Tool management | `dsh-tools list/doctor/install` | dsh-plugin-tools | versions / install guidance |
 
-The full journey is in [docs/DEVELOPER-JOURNEY.md](docs/DEVELOPER-JOURNEY.md), the tool family in [dsh-plugin-devtools](https://github.com/PerryLink/dsh-plugin-devtools), and the old-name map in [RENAMES.md](RENAMES.md).
+The full journey is in [docs/DEVELOPER-JOURNEY.md](docs/DEVELOPER-JOURNEY.md), the tool family in [dsh-plugin-devtools-archive](https://github.com/PerryLink/dsh-plugin-devtools-archive), and the old-name map in [RENAMES.md](RENAMES.md).
 
 ## Configuration
 
 There is no config file — every knob is a command-line flag. The two commands have separate sets: `dsh-standards <package-dir>` forwards to the DS-C checker (`--help` prints the full usage), and `dsh-levels <package-dir>` forwards to the three-level audit.
 
-The eight you will actually use:
+The ten you will actually use:
 
 | Flag | Default | Meaning |
 |---|---|---|
@@ -233,7 +239,9 @@ The eight you will actually use:
 | `--entry-claim` | `runtime` | `runtime` needs DSC-14 runtime evidence; `static` claims structural recognition only |
 | `--host` | — | app-boot `lib/index.js`; required for the bundle G0–G3 smoke |
 | `--profile` | `package` | `package` / `listing` / `both`; defaults to `listing` when `--market-index` is given |
-| `--no-exec` | `false` | skip L1–L3 entirely, reported as `not-run` (never PASS) |
+| `--no-exec` | `true` (`check`; `false` in raw checker) | skip L1–L3 entirely, reported as `not-run` (never PASS) |
+| `--host-version` | `$DSH_HOST_VERSION` | explicit host dsh version for `check`; never executes `dsh` |
+| `--allow-host-probe` | `false` | explicitly allow `check` to resolve the `dsh` JS entry and run `node ... --version` |
 | `--out` | — | write the report to a file instead of stdout |
 
 <details>
@@ -257,7 +265,9 @@ The eight you will actually use:
 | `--treat-as-plugin` | `false` | run L1–L3 against a bundle's server entry |
 | `--entry-runtime` | `require` | entry gate: full G0–G3, or accept the `server-entry` proxy |
 | `--entry-claim` | `runtime` | entry gate: runtime evidence (DSC-14), or static recognition only |
-| `--host` | — | app-boot `lib/index.js`; enables the bundle G0–G3 smoke |
+| `--host` | — | app-boot `lib/index.js`; enables the bundle G0–G3 smoke (also counts as execution opt-in in `check`) |
+| `--host-version` | `$DSH_HOST_VERSION` | `check` only: explicitly declare the host dsh version without executing `dsh` |
+| `--allow-host-probe` | `false` | `check` only: explicitly allow probing the host version |
 | `--base` | — | base `cordis.patch.yml` for the bundle smoke |
 | `--web` | — | web-app `cordis.patch.yml` for the bundle smoke |
 | `--bare` | — | bare-module base directory for the host farm |
@@ -328,6 +338,7 @@ This repository is the specification text plus the checker and the level audit; 
 - **MVP coverage gap**: `--scope mvp` covers only 8 IDs (`DSC-03/10/11/12/13` are outside it); its verdict is `subset: "MVP-13"` with `level: null` and must not be used as a DS-C badge.
 - **Package directories only**: the target must be a directory containing `package.json`; tarball support is not part of the MVP.
 - **Runtime verdicts have prerequisites**: without `--runtime` or `--host`, L1–L3 can only be `not-run`, and `--entry-claim static` can never produce a runtime verdict.
+- **The host version may be unknown**: `check` does not unconditionally execute the `dsh` on PATH; without `--host-version` / `DSH_HOST_VERSION` / `--allow-host-probe`, the anchor uses the built-in constant and is marked `source=default, suspect=true`, and the report says "host version unknown" at the top.
 - **Verdicts are anchored to versions**: change `commit` / `dsh` / `cordis` and you are holding a different ruler; an old report is not evidence for a new version.
 - **BOOST numbers are not a production baseline**: the 8/8 measured LEV results come from loader / context / provider-capture / synthetic-timer environments, and the LEV-7 8.24× figure likewise.
 - **Text changes must be declared**: copying or modifying text from this repository requires a prominent Change Notice (source commit, which clause, what changed, why, date), see [`MODIFICATION-POLICY.md`](MODIFICATION-POLICY.md); marks and badges are not licensed by the licenses above, see `governance/mark-policy.md`.
