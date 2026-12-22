@@ -420,6 +420,11 @@
 # Changelog
 
 
+
+## 1.8.10 — 2026-12-23
+
+- Maintenance release: sync the latest repository state, metadata and documentation.
+
 ## 1.8.9 — 2026-12-21
 
 - Maintenance release: sync the latest repository state, metadata and documentation.
