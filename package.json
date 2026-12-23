@@ -11,7 +11,8 @@
   "bin": {
     "dsh-standards": "bin/dsh-standards.mjs",
     "dsh-levels": "bin/dsh-levels.mjs",
-    "dsh-craft": "bin/dsh-craft.mjs"
+    "dsh-craft": "bin/dsh-craft.mjs",
+    "dsh-ai-taste": "spec/ai-taste-check.mjs"
   },
   "files": [
     "bin",
@@ -52,7 +53,8 @@
     "watch:releases": "node 40-checker/scripts/release-watch.mjs",
     "watch:services": "node 40-checker/scripts/service-watch.mjs",
     "test:compatum-reference": "node --test spec/compatum-reference.test.mjs",
-    "test:ai-taste": "node --test spec/ai-taste-check.test.mjs"
+    "test:ai-taste": "node --test spec/ai-taste-check.test.mjs",
+    "check:ai-taste": "node spec/ai-taste-check.mjs"
   },
   "engines": {
     "node": ">=24.9.0 <25"
