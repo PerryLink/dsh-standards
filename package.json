@@ -51,7 +51,8 @@
     "update:releases": "node 40-checker/scripts/update-releases.mjs",
     "watch:releases": "node 40-checker/scripts/release-watch.mjs",
     "watch:services": "node 40-checker/scripts/service-watch.mjs",
-    "test:compatum-reference": "node --test spec/compatum-reference.test.mjs"
+    "test:compatum-reference": "node --test spec/compatum-reference.test.mjs",
+    "test:ai-taste": "node --test spec/ai-taste-check.test.mjs"
   },
   "engines": {
     "node": ">=24.9.0 <25"

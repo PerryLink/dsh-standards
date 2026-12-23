@@ -1,0 +1,75 @@
+{
+  "schema": "dsh-ai-taste-rules/1",
+  "owner": "dsh-standards",
+  "nonGoals": [
+    "no-aggregate-score",
+    "no-ranking",
+    "no-security-certification",
+    "no-compatum-v1-breaking-change"
+  ],
+  "rules": [
+    {
+      "id": "AT-01",
+      "name": "bounded-persistent-tool-count",
+      "severity": "warn",
+      "threshold": { "maxTools": 8 },
+      "deterministic": true
+    },
+    {
+      "id": "AT-02",
+      "name": "bounded-tool-schema-tokens",
+      "severity": "warn",
+      "threshold": { "maxEstimatedTokens": 2400 },
+      "deterministic": true
+    },
+    {
+      "id": "AT-03",
+      "name": "wire-safe-tool-names",
+      "severity": "error",
+      "pattern": "^[a-z][a-z0-9_-]{1,63}$",
+      "deterministic": true
+    },
+    {
+      "id": "AT-04",
+      "name": "structured-error-contract",
+      "severity": "warn",
+      "requiredFields": ["code", "message", "nextStep"],
+      "deterministic": true
+    },
+    {
+      "id": "AT-05",
+      "name": "zero-install-lifecycle-scripts",
+      "severity": "error",
+      "forbiddenScripts": ["preinstall", "install", "postinstall"],
+      "deterministic": true
+    },
+    {
+      "id": "AT-06",
+      "name": "prefix-cache-byte-stability",
+      "severity": "warn",
+      "reference": "LEV-6",
+      "deterministic": true
+    },
+    {
+      "id": "AT-07",
+      "name": "compatum-vs-hcb-observed-consistency",
+      "severity": "warn",
+      "crossChecks": ["dsh.capabilities", "hcb.observed.staticImports"],
+      "deterministic": true
+    },
+    {
+      "id": "AT-08",
+      "name": "concise-discovery-summary",
+      "severity": "info",
+      "threshold": { "maxUtf16Length": 280 },
+      "deterministic": true
+    },
+    {
+      "id": "AT-09",
+      "name": "no-unguarded-card-invoke-trampoline",
+      "severity": "error",
+      "forbiddenToolNames": ["card_invoke"],
+      "deterministic": true
+    }
+  ]
+}
