@@ -8,11 +8,11 @@ import { CAPABILITIES, KNOWN_CAPABILITIES, RESERVED_CAPABILITIES } from '../src/
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 const ROOT = path.resolve(HERE, '..', '..')
 
-test('0.3.0 service watchlist is complete enough to classify each entry and never claims PASS', () => {
+test('0.4.0-alpha.1 service watchlist is complete enough to classify each entry and never claims PASS', () => {
   const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'spec', 'capability-watchlist.json'), 'utf8'))
   assert.equal(data.schema, 'dsh-capability-watchlist/1')
-  assert.equal(data.anchor.dsh, '0.3.0-rc.3')
-  assert.equal(data.anchor.cordis, '4.2.1')
+  assert.equal(data.anchor.dsh, '0.4.0-alpha.1')
+  assert.equal(data.anchor.cordis, '4.2.2-alpha.3')
   assert.ok(Array.isArray(data.entries) && data.entries.length > 0)
   for (const entry of data.entries) {
     assert.match(entry.service, /^ctx\.[A-Za-z][A-Za-z0-9]*$/)

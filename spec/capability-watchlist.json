@@ -1,14 +1,16 @@
 {
   "schema": "dsh-capability-watchlist/1",
-  "asOf": "2026-12-16",
+  "asOf": "2026-12-24",
   "anchor": {
-    "dsh": "0.3.0-rc.3",
-    "cordis": "4.2.1",
-    "commit": "181d6850adc0aee018af2e4d66def7f42f23e3be"
+    "dsh": "0.4.0-alpha.1",
+    "cordis": "4.2.2-alpha.3",
+    "commit": "536f51627a1b6646bf12b7882225be3e89526b85"
   },
   "note": "Services that are not classified by the judged capability set. judged = has a C-11.2 trigger; reserved = accepted disclosure id but not judged; watch = no id yet. The checker never turns a watch entry into PASS. Reserved ids are disclosure-only and are not part of compatum/1 schema.",
   "removedServices": [
-    "sessionFileReferences"
+    "sessionFileReferences",
+    "toolExecHosts",
+    "workflowEngine"
   ],
   "entries": [
     {
@@ -78,10 +80,22 @@
       "reason": "execution host selection"
     },
     {
-      "service": "ctx.toolExecHosts",
+      "service": "ctx.execHostPolicy",
       "decision": "reserved",
       "capability": "exec-host:connect",
-      "reason": "tool execution host registry"
+      "reason": "execution host policy control (replaces removed ctx.toolExecHosts in 0.4.0-alpha.1)"
+    },
+    {
+      "service": "ctx.auxiliaryModel",
+      "decision": "reserved",
+      "capability": "model:select",
+      "reason": "auxiliary model routing (titles, translation, timeline, auto-review) added in 0.4.0-alpha.1"
+    },
+    {
+      "service": "ctx.worktreeUi",
+      "decision": "watch",
+      "capability": null,
+      "reason": "worktree UI surface added in 0.4.0-alpha.1; review scope before assigning capability"
     },
     {
       "service": "ctx.connectors",
