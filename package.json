@@ -1,6 +1,6 @@
 {
   "name": "dsh-standards",
-  "version": "1.8.10",
+  "version": "1.9.0",
   "description": "DSH plugin standards and conformance checks: ENTRY/FLOW checks, BOOST guidance, and DSH-CRAFT engineering-craft checks. Non-official; no certification or ranking.",
   "type": "module",
   "main": "40-checker/src/index.mjs",

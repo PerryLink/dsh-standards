@@ -1,3 +1,13 @@
+## 1.9.0 — 2026-12-24
+
+### Changed
+
+- chore(spec): sync capability-watchlist to 0.4.0-alpha.1 and fix Windows PATH test
+- chore(service-watch): refresh service baseline to DSH 0.4.0-alpha.1
+- feat(cli): expose dsh-ai-taste CLI entry for AT-01..AT-09 checks
+- feat(standards): freeze Compatum/1 boundary and add AT-01..AT-09 mechanical checker
+- docs: freeze Compatum/1 author-declaration boundary vs dsh-hcb evidence layer
+
 ## 1.8.1 — 2026-12-19
 
 ### Fixed
