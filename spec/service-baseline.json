@@ -1,14 +1,14 @@
 {
   "schema": "dsh-service-baseline/1",
-  "asOf": "2026-12-16",
+  "asOf": "2026-12-24",
   "anchor": {
-    "dsh": "0.3.0-rc.3",
-    "cordis": "4.2.1",
-    "commit": "181d6850adc0aee018af2e4d66def7f42f23e3be"
+    "dsh": "0.4.0-alpha.1",
+    "cordis": "4.2.2-alpha.3",
+    "commit": "536f51627a1b6646bf12b7882225be3e89526b85"
   },
-  "source": "docs/capability-seams.md at dsh-v0.3.0-rc.3 (unique ctx.* names)",
+  "source": "docs/capability-seams.md at dsh 0.4.0-alpha.1 (snapshot commit 536f5162, unique ctx.* names)",
   "note": "A baseline is for diffing, not for judging capability effects. New services should enter spec/capability-watchlist.json for triage; baseline membership is not a declaration that an ID exists.",
-  "count": 139,
+  "count": 140,
   "services": [
     "actionCards",
     "agentDefaultModel",
@@ -20,6 +20,7 @@
     "approval",
     "attachments",
     "authorization",
+    "auxiliaryModel",
     "browserUse",
     "claudeCodeMods",
     "cliAccounts",
@@ -49,6 +50,7 @@
     "directoryPickerController",
     "dynamicCordisRunner",
     "execHostOption",
+    "execHostPolicy",
     "execHosts",
     "fileReferences",
     "fileUploads",
@@ -130,7 +132,6 @@
     "terminals",
     "textToSpeech",
     "tokenMeter",
-    "toolExecHosts",
     "toolResultPruner",
     "tools",
     "translator",
@@ -142,12 +143,12 @@
     "webApp",
     "webServer",
     "webhookRuntime",
-    "workflowEngine",
     "workingDirectory",
     "workspaceChanges",
     "workspaceController",
     "workspaceFiles",
     "workspaceRegistry",
+    "worktreeUi",
     "worktrees"
   ]
 }

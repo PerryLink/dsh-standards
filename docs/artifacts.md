@@ -134,7 +134,7 @@ manifest rewrite/exemption disclosure) remains future work.
 
 `40-checker/scripts/service-watch.mjs --host <dsh-checkout> --commit <sha>`
 extracts the unique `ctx.*` names from `docs/capability-seams.md` at that tag
-and diffs them against `spec/service-baseline.json` (the rc.3 139-service
+and diffs them against `spec/service-baseline.json` (the 0.4.0-alpha.1 140-service
 baseline) and `spec/capability-watchlist.json`.
 
 - `added`: services present now but absent from the baseline;
