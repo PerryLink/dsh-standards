@@ -186,7 +186,7 @@ export function buildSecurityView(securityChecks, scope) {
   }
 }
 
-export function buildReport({ subject, anchor, checks, g4 = null, scope, profile, kind, staticOnly = false, entryRuntime = 'require', entryClaim = 'runtime', advice = true, declarations = null, runtimeChecks = null, securityChecks = null }) {
+export function buildReport({ subject, anchor, checks, g4 = null, scope, profile, kind, staticOnly = false, entryRuntime = 'require', entryClaim = 'runtime', advice = true, declarations = null, runtimeChecks = null, securityChecks = null, onboardingUx = null }) {
   const mandatory = mandatoryFor(scope, profile, staticOnly, entryClaim)
   const security = buildSecurityView(securityChecks, scope)
   const adjustedChecks = scope === 'entry' ? checks.map(item => adjustEntryCheck(item, entryClaim)) : checks
@@ -378,6 +378,20 @@ export function buildReport({ subject, anchor, checks, g4 = null, scope, profile
       anchor,
     )
   }
+  // Additive only: onboarding & UX hygiene findings (UX-01..UX-05). Kept at
+  // non-blocking warn severity by default so existing exit 0 semantics stay intact.
+  if (Array.isArray(onboardingUx)) {
+    report.onboardingUx = {
+      mode: 'warn',
+      status: onboardingUx.length > 0 ? 'warn' : 'pass',
+      findings: onboardingUx.map((item) => ({
+        id: item.id,
+        severity: 'warn',
+        originalSeverity: item.severity ?? 'warn',
+        message: item.message,
+      })),
+    }
+  }
   return report
 }
 
@@ -520,6 +534,13 @@ export function formatText(report) {
       const missing = item.ruleMissing ? ' [ruleMissing]' : ''
       lines.push(`  ${String(item.severity).padEnd(4)} ${String(item.key).padEnd(7)} ${item.source}${missing}: ${String(item.fix ?? item.title ?? '').replace(/\s+/g, ' ').slice(0, 160)}`)
       if (item.docsUrl) lines.push(`          ${item.docsUrl}`)
+    }
+  }
+  if (Array.isArray(report.onboardingUx?.findings) && report.onboardingUx.findings.length > 0) {
+    lines.push('')
+    lines.push(`onboarding-ux (warn, non-blocking, ${report.onboardingUx.findings.length}):`)
+    for (const item of report.onboardingUx.findings) {
+      lines.push(`  WARN ${String(item.id).padEnd(7)} ${String(item.message ?? '').replace(/\s+/g, ' ').slice(0, 180)}`)
     }
   }
   lines.push('')

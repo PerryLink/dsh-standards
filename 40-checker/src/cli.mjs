@@ -12,6 +12,7 @@ import { spawn, spawnSync } from 'node:child_process'
 import { sanitizedEnv } from './sandbox-env.mjs'
 import { readSourcesWithStats } from './util.mjs'
 import { buildReport, writeReport } from './report.mjs'
+import { checkOnboardingUx } from './onboarding-ux.mjs'
 
 const VERSION = '0.2.0'
 // The released anchor the standards are calibrated against (DSH 0.3.0-rc.3,
@@ -78,6 +79,8 @@ Options:
   --out <file>               write the report to a file (stdout otherwise)
   --advice                   include remediation advice in the report (default: on)
   --no-advice                omit the additive advice[] field
+  --ux                       include non-blocking onboarding UX checks UX-01..UX-05 (default: on)
+  --no-ux                    omit the additive onboardingUx block
   --help                     show this help
   --version                  show the checker version
 
@@ -121,6 +124,7 @@ function parseArgs(argv) {
     bare: null,
     out: null,
     advice: true,
+    ux: true,
     help: false,
     version: false,
   }
@@ -185,6 +189,8 @@ function parseArgs(argv) {
       case '--bare': options.bare = value(); break
       case '--advice': options.advice = inline === undefined ? true : inline !== 'false'; break
       case '--no-advice': options.advice = false; break
+      case '--ux': options.ux = inline === undefined ? true : inline !== 'false'; break
+      case '--no-ux': options.ux = false; break
       default: throw new Error(`unknown option: ${key}`)
     }
   }
@@ -860,6 +866,7 @@ export async function main(argv = process.argv.slice(2)) {
     // different input contract from an npm package directory.
     ...(manifestSource === 'registry' ? { source: 'registry' } : {}),
   }
+  const onboardingUx = options.ux ? checkOnboardingUx(dir) : null
   const report = buildReport({
     subject,
     anchor: anchorOf(options, runtimeInfo, options.runtime),
@@ -875,6 +882,7 @@ export async function main(argv = process.argv.slice(2)) {
     declarations: declarationsOf(manifest),
     runtimeChecks: runtimeSummary,
     securityChecks,
+    onboardingUx,
   })
   applyCheckHowToEnable(report)
   annotateUnknownHostCompatibility(report, runtimeInfo)

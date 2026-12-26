@@ -12,3 +12,4 @@ export { satisfies, validRange, parseVersion, compareVersions } from './semver.m
 export { parseInstallSpec } from './install-spec.mjs'
 export { FLOW_IDS, FLOW_EVIDENCE_SCHEMA, evidenceHash, finalizeEvidence, journeyAggregate, isSandboxAttested, treeSha256, validateFlowEvidence, recomputeSubject, bindEvidenceSubject, ciAttribution } from './flow-evidence.mjs'
 export { sanitizedEnv, scrubProcessEnv, isSecretEnvName, isAllowedEnvName, envPolicy } from './sandbox-env.mjs'
+export { checkOnboardingUx } from './onboarding-ux.mjs'
