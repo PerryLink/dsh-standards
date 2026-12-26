@@ -1,3 +1,13 @@
+## 1.9.2 — 2026-12-26
+
+### Added
+
+- feat(checker): add onboarding UX gate `UX-01`..`UX-05` (`checkOnboardingUx`) with CLI wiring and unit tests.
+
+### Changed
+
+- chore: DSH 0.4.x / Cordis 4.x compatibility and Windows test fixes.
+
 ## 1.9.0 — 2026-12-24
 
 ### Changed
