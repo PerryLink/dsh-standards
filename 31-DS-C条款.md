@@ -437,12 +437,16 @@ export function apply(ctx: Context) {
 - `REPO/vendor/cordis/src/events.ts:352-365`：`ctx.on` 的注册本身包在 `ctx.fiber.effect` 里。
 - `REPO/vendor/cordis/src/reflect.ts:291-327`：`ctx.provide` 本身是 effect。
 
-**正面示例**：
+**正面示例**（DSH `0.4.0-rc.1` / Cordis 4.x 推荐同时联动 `ctx.fiber.signal` 与 `ctx.fiber.task()`，确保在途异步任务在热重载/卸载时优雅中止并等待收尾）：
 
 ```ts
 export function apply(ctx: Context) {
   ctx.effect(() => {
-    const timer = setInterval(() => { /* ... */ }, 1_000)
+    const timer = setInterval(() => {
+      if (ctx.fiber.signal.aborted) return
+      ctx.fiber.task(doBackgroundWork(ctx.fiber.signal))
+    }, 1_000)
+    timer.unref?.()
     return () => clearInterval(timer)
   }, 'greet.heartbeat')
 }
