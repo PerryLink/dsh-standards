@@ -57,7 +57,7 @@
     "check:ai-taste": "node spec/ai-taste-check.mjs"
   },
   "engines": {
-    "node": ">=24.9.0 <25"
+    "node": ">=24.9.0 <25 || >=26.13.1"
   },
   "keywords": [
     "dsh",
