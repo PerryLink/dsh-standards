@@ -350,6 +350,17 @@
       "cordis": "4.3.0",
       "upstreamCordis": "4.0.0-rc.16",
       "node": "^24.22.3 || >=26.13.1"
+    },
+    {
+      "version": "0.4.0-rc.2",
+      "tag": "dsh-v0.4.0-rc.2",
+      "commit": "29eacede0b60be1d4943f53ab40854d55a207ffd",
+      "publishedAt": "2026-12-29T11:27:05Z",
+      "cordis": "4.3.0",
+      "upstreamCordis": "4.0.0-rc.16",
+      "node": "^24.22.3 || >=26.13.1",
+      "distTag": "next",
+      "note": "POSIX new text file mode changed 0600->0644 (write/apply_patch/ctx.fs.writeText); fork button visibility fix. Store secrets inside 0700 dirs until 0.4.1 createMode."
     }
   ]
 }

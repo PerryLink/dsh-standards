@@ -468,7 +468,7 @@ export function apply(ctx: Context) {
 |---|---|---|
 | C-7.1 | `await fiber.dispose()`；`fiber.getEffects().length === 0` | 非零 → FAIL |
 | C-7.2 | `ctx.reflect.store` 的键集回到装载前基线；插件拥有的每个服务实现被移除 | 残留 → FAIL |
-| C-7.3 | `ctx.registry.size` 回到基线；`runtime.fibers` 不含该 fiber | 残留 → FAIL |
+| C-7.3 | `ctx.registry.size` 回到基线；`runtime.fibers` 不含该 fiber（注：`0.4.1-alpha.1` 起 `runtime.fibers` 由 `DisposableList` 改为 `Set<Fiber>`，须用 `.has()`/`.size`/迭代，禁 `.length` 或下标；`CordisError('INACTIVE_EFFECT')` 拆为 `FiberError('NOT_LIVE' \| 'DISPOSED')`） | 残留 → FAIL |
 | C-7.4 | 事件监听回到基线（可选；`_hooks` 是私有面，必须包在适配层） | 不可测 → WARN；残留 → FAIL |
 | C-7.5 | `dispose()` 必须 await 到 quiescence，不得只发请求 | 未 quiesce → FAIL |
 
