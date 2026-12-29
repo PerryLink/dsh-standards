@@ -15,12 +15,12 @@ import { buildReport, writeReport } from './report.mjs'
 import { checkOnboardingUx } from './onboarding-ux.mjs'
 
 const VERSION = '0.2.0'
-// The released anchor the standards are calibrated against (DSH 0.3.0-rc.3,
-// released 2026-12-16, tag dsh-v0.3.0-rc.3). These are recorded in every report
+// The released anchor the standards are calibrated against (DSH 0.4.0-rc.1,
+// released 2026-12-26, tag dsh-v0.4.0-rc.1). These are recorded in every report
 // when the caller does not pass --commit/--cordis-version; use --host-version
 // to judge C-2 against the actually installed host.
-export const DEFAULT_COMMIT = '181d6850adc0aee018af2e4d66def7f42f23e3be'
-export const DEFAULT_CORDIS = '4.2.1'
+export const DEFAULT_COMMIT = 'a27af8b'
+export const DEFAULT_CORDIS = '4.3.0'
 const HOST_RUNTIME_TIMEOUT_MS = 5000
 
 function binName() {

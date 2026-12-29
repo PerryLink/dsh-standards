@@ -1,3 +1,10 @@
+## 1.9.4 - 2026-12-29
+
+- Compatibility: keep the checker and release SSOT aligned with DeepSeek Harness `0.4.0-rc.1` (tag `dsh-v0.4.0-rc.1`, commit `a27af8b`) and vendored `@deepseek-ai/cordis@4.3.0`; runtime cells for `0.4.0-rc.1` remain `not-run` in `SUPPORTED.md` until real host evidence exists.
+- feat(spec): add `spec/version-lessons.json` (`dsh-version-lessons/1`) with its schema, `docs/what-changed-0.4.0-rc.1.md`, and `40-checker/scripts/generate-supported.mjs`; extend `spec/deprecations.json`, `spec/upgrade-queue.json` and `spec/releases.json` for the 0.4.0-rc.1 baseline.
+- feat(checker): generalize `narrow-rc-range` detection to any 0.x rc line and harden DSH-CRAFT checks for hyphen README naming, pnpm `packageManager` version conflicts, host packages in runtime dependencies, and OIDC `registry-url` misuse.
+- docs: add the 0.4.0-rc.1 baseline note to `SUPPORTED.md` without promoting any runtime claim.
+
 ## 1.9.3 - 2026-12-27
 
 - Compatibility: support DeepSeek Harness `0.4.0-rc.1` and Node `>=24.9.0 <25 || >=26.13.1`.

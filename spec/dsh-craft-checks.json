@@ -1,7 +1,7 @@
 {
   "schema": "dsh-craft-checks/1",
   "version": "0.1.0-draft",
-  "date": "2026-11-30",
+  "date": "2026-12-29",
   "doc": "30-DSH-CRAFT工程工艺规范.md",
   "clauseSeries": {
     "from": "DSC-23",
@@ -36,9 +36,10 @@
         "INF"
       ],
       "sev": "P1",
-      "title": "README language set",
+      "title": "README language set (hyphen-form README-<lang>.md)",
       "evidence": [
-        "README.md"
+        "README.md",
+        "README-en.md"
       ],
       "effort": "S"
     },
@@ -101,9 +102,10 @@
         "INF"
       ],
       "sev": "P0",
-      "title": "CI runs check",
+      "title": "CI runs check + pnpm/packageManager hygiene",
       "evidence": [
-        ".github/workflows/ci.yml"
+        ".github/workflows/ci.yml",
+        "package.json#packageManager"
       ],
       "effort": "S"
     },
@@ -199,7 +201,7 @@
         "INF"
       ],
       "sev": "P1",
-      "title": "release discipline",
+      "title": "release discipline + OIDC/CHANGELOG hygiene",
       "evidence": [
         "CHANGELOG.md",
         ".github/workflows/publish.yml"
@@ -216,9 +218,10 @@
         "INF"
       ],
       "sev": "P1",
-      "title": "compatibility declared",
+      "title": "compatibility declared (closed engines.dsh + engines.node)",
       "evidence": [
-        "package.json#engines.dsh"
+        "package.json#engines.dsh",
+        "package.json#engines.node"
       ],
       "effort": "M"
     },
@@ -248,9 +251,10 @@
         "INF"
       ],
       "sev": "P0",
-      "title": "self-contained + lockfile + pack",
+      "title": "self-contained + lockfile + pack + no host deps in dependencies",
       "evidence": [
-        "scripts/check.mjs"
+        "scripts/check.mjs",
+        "package.json#dependencies"
       ],
       "effort": "S"
     },

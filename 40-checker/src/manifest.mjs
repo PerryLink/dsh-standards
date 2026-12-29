@@ -21,7 +21,7 @@ const UNKNOWN_HOST_REASON = '未指定 host 版本（host version not specified�
 // when no host version is known the anchor records it with
 // runtimeSource=default and suspect=true, and C-2 stays NA. Never judge
 // compatibility against it as if it were the installed host.
-export const DEFAULT_RUNTIME_VERSION = '0.3.0-rc.3'
+export const DEFAULT_RUNTIME_VERSION = '0.4.0-rc.1'
 
 export function inferKind(manifest, entryExists) {
   const declared = manifest?.dsh?.kind

@@ -82,11 +82,11 @@ else {
 // CR-02 README languages
 const readmes = files.filter((f) => /^README([._-][A-Za-z-]+)?\.md$/i.test(f));
 const dot = readmes.filter((f) => /^README\.[a-z]{2}(-[A-Za-z]+)?\.md$/.test(f));
-const hyphen = readmes.filter((f) => /^README-[a-z]{2}\.md$/.test(f));
+const hyphen = readmes.filter((f) => /^README-[a-z]{2}(-[A-Za-z]+)?\.md$/.test(f));
 const en = readmes.some((f) => /^README[._-]en(\.md)?$/i.test(f)) || /^#+ .*\n/.test(read(join(target, 'README.md'))) && /\b(en|English)\b/i.test(read(join(target, 'README.md')).slice(0, 400));
 const minLangs = isUI ? 5 : 2;
 if (!has('README.md')) fail('CR-02', 'README languages', 'P1', 'README.md missing');
-else if (hyphen.length > 0 && dot.length === 0) warn('CR-02', 'README languages', 'P1', 'hyphen-form README (' + hyphen.length + '); canonicalize to README.<lang>.md');
+else if (dot.length > 0 && hyphen.length === 0) warn('CR-02', 'README languages', 'P1', 'dot-form README (' + dot.length + '); canonicalize to README-<lang>.md');
 else if (readmes.length < minLangs) warn('CR-02', 'README languages', 'P1', readmes.length + ' README(s); tier ' + tier + ' wants >= ' + minLangs);
 else pass('CR-02', 'README languages', 'P1', readmes.length + ' README(s)');
 // CR-03 docs / social preview / raw images
@@ -140,7 +140,9 @@ else pass('CR-07', 'coverage measured', 'P1', 'ok');
 let wfFiles = [];
 try { wfFiles = readdirSync(join(target, '.github', 'workflows')).filter((f) => /\.ya?ml$/.test(f)); } catch {}
 const wfText = wfFiles.map((f) => read(join(target, '.github', 'workflows', f))).join('\n');
+const hasPnpmVersionConflict = Boolean(pkg.packageManager && /^pnpm@/.test(String(pkg.packageManager))) && /pnpm\/action-setup@[\s\S]{0,200}?\bversion\s*:/.test(wfText);
 if (!wfFiles.length) fail('CR-06', 'CI runs check', 'P0', 'no workflows');
+else if (hasPnpmVersionConflict) warn('CR-06', 'CI runs check', 'P0', 'pnpm/action-setup sets version while package.json declares packageManager (ERR_PNPM_MULTIPLE_VERSIONS)');
 else if (!/run:\s*(pnpm|npm|yarn)?\s*(run\s+)?check\b/.test(wfText) && !/uses:\s*[^\n]*dsh-workflows/.test(wfText)) warn('CR-06', 'CI runs check', 'P0', wfFiles.length + ' workflow(s); none runs the aggregate check');
 else pass('CR-06', 'CI runs check', 'P0', wfFiles.length + ' workflow(s)');
 // CR-08 file size
@@ -193,20 +195,31 @@ if (locBad.length) warn('CR-11', 'locale meta', 'P1', locBad.join('; ')); else p
 // CR-12 release
 const tags = sh('git', ['tag', '--sort=-v:refname'], target).split('\n').filter(Boolean);
 const c12 = [];
+const changelogText = read(join(target, 'CHANGELOG.md'));
 if (!has('CHANGELOG.md')) c12.push('no CHANGELOG.md');
+else if (/\bundefined\b/.test(changelogText)) c12.push('CHANGELOG.md contains undefined date/token');
 if (pkg.version && tags.length && !tags.some((t) => t === pkg.version || t === 'v' + pkg.version)) c12.push('no tag for ' + pkg.version);
 if (!wfFiles.some((f) => /publish|release/i.test(f))) c12.push('no publish workflow');
+if (/id-token:\s*write/.test(wfText) && /registry-url:\s*['"]?https:\/\/registry\.npmjs\.org/.test(wfText) && !/NODE_AUTH_TOKEN/.test(wfText)) c12.push('OIDC publish workflow sets setup-node registry-url without NODE_AUTH_TOKEN (causes E404 with Trusted Publishing)');
 if (c12.length) warn('CR-12', 'release discipline', 'P1', c12.join('; ')); else pass('CR-12', 'release discipline', 'P1', 'ok');
 // CR-13 compatibility
 const compat = [];
-if (!pkg.engines || !pkg.engines.dsh) compat.push('engines.dsh');
+const dshEngine = pkg.engines && pkg.engines.dsh ? String(pkg.engines.dsh).trim() : '';
+if (!dshEngine) compat.push('engines.dsh');
+else {
+  if (/workspace:/i.test(dshEngine)) compat.push('engines.dsh contains workspace: specifier');
+  const branches = dshEngine.split('||').map((s) => s.trim()).filter(Boolean);
+  if (branches.some((b) => /^>=\s*0\./.test(b) && !/<\s*0\./.test(b))) compat.push('engines.dsh has unbounded >=0.x upper range (close with <0.y.0-0)');
+}
 if (!has('docs/compatibility.md') && !/compatib/i.test(readmeText)) compat.push('no compatibility doc/section');
 if (compat.length) warn('CR-13', 'compatibility declaration', 'P1', compat.join('; ')); else pass('CR-13', 'compatibility declaration', 'P1', 'ok');
 // CR-15 self-contained
 const badSpecs = Object.entries(deps).filter(([, v]) => /^(file:|link:|workspace:|git\+)/.test(String(v))).map(([k]) => k);
+const runtimeDshDeps = Object.keys(pkg.dependencies || {}).filter((k) => /^@deepseek-ai\/dsh(?:$|-)/.test(k) || k === '@deepseek-ai/cordis');
 const filesField = Array.isArray(pkg.files) ? pkg.files.join(' ') : '';
 const c15 = [];
 if (badSpecs.length) c15.push('non-registry deps: ' + badSpecs.join(','));
+if (runtimeDshDeps.length) c15.push('host packages in runtime dependencies (move to peerDependencies/devDependencies): ' + runtimeDshDeps.join(','));
 if (pkg.files && !/lib|dist|\.mjs|\.js/.test(filesField)) c15.push('files[] lacks entry');
 if (!has('pnpm-lock.yaml') && !has('package-lock.json') && !has('yarn.lock')) c15.push('no lockfile');
 if (c15.length) fail('CR-15', 'self-contained package', 'P0', c15.join('; ')); else pass('CR-15', 'self-contained package', 'P0', 'ok');

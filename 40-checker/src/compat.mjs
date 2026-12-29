@@ -188,10 +188,12 @@ export function rangeBoundaryWarnings(declaration) {
       message: `The upper bound ${full.trim()} admits ${major}.${minor}.${patch}-rc.* under includePrerelease: true; use <${major}.${minor}.${patch}-0 to close this line.`,
     })
   }
-  if (/^\s*\^0\.3\.0-rc\.\d+\s*$/.test(declaration.range) || /^\s*>=\s*0\.3\.0-rc\.\d+\s+<\s*0\.4\.0-0\s*$/.test(declaration.range)) {
+  const rcMatch = /^\s*\^0\.(\d+)\.0-rc\.\d+\s*$/.exec(declaration.range)
+    || /^\s*>=\s*0\.(\d+)\.0-rc\.\d+\s+<\s*0\.(\d+)\.0-0\s*$/.exec(declaration.range)
+  if (rcMatch && (rcMatch[2] === undefined || Number(rcMatch[2]) === Number(rcMatch[1]) + 1)) {
     warnings.push({
       code: 'narrow-rc-range',
-      message: 'This range is deliberately anchored to a tested rc release; it excludes earlier prereleases of 0.3.0.',
+      message: `This range is deliberately anchored to a tested rc release; it excludes earlier prereleases of 0.${rcMatch[1]}.0.`,
     })
   }
   return warnings

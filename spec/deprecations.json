@@ -1,10 +1,10 @@
 {
   "schema": "dsh-deprecations/1",
-  "asOf": "2026-12-16",
+  "asOf": "2026-12-29",
   "anchor": {
-    "dsh": "0.3.0-rc.3",
-    "cordis": "4.2.1",
-    "commit": "181d6850adc0aee018af2e4d66def7f42f23e3be"
+    "dsh": "0.4.0-rc.1",
+    "cordis": "4.3.0",
+    "commit": "a27af8b"
   },
   "note": "First-seen versions are verified against tags, not upgrade-guide directory names. Findings are migration advice, not a conformance verdict.",
   "entries": [
@@ -207,6 +207,56 @@
       "pattern": null,
       "fix": "The agent-loop agents: config is deprecated and ignored (empty array legal; non-empty warns); create/resume Agents through ctx.agents.",
       "evidence": "DSH upgrade guide v0.2.3-alpha.4/declarative-agent-config; 0.3.0-rc.2 source softens it to z.any/warning (fa95a067)"
+    },
+    {
+      "id": "agent-loop-create",
+      "since": "0.4.0-alpha.1",
+      "kind": "removed",
+      "severity": "breaking",
+      "scope": "source",
+      "pattern": "\\bAgentLoop\\.create\\s*\\(",
+      "fix": "Create agents through ctx.agents.create(); AgentLoop.create() was removed in 0.4.0.",
+      "evidence": "DSH 0.4.0-alpha.1..0.4.0-rc.1 release notes (commit a27af8b)"
+    },
+    {
+      "id": "session-page-rpc",
+      "since": "0.4.0-alpha.1",
+      "kind": "removed",
+      "severity": "breaking",
+      "scope": "source",
+      "pattern": "['\"]session/page['\"]",
+      "fix": "Use the current session list/search RPCs (such as sessionSearch); the legacy session/page RPC was removed in 0.4.0.",
+      "evidence": "DSH 0.4.0-alpha.1..0.4.0-rc.1 release notes"
+    },
+    {
+      "id": "chat-snapshot-legacy",
+      "since": "0.4.0-alpha.1",
+      "kind": "removed",
+      "severity": "breaking",
+      "scope": "source",
+      "pattern": "\\bChatSnapshot\\.legacy\\b|\\bChatSnapshotLegacy\\b",
+      "fix": "Migrate to the current ChatSnapshot structure; ChatSnapshot.legacy was removed in 0.4.0.",
+      "evidence": "DSH 0.4.0-alpha.1..0.4.0-rc.1 release notes"
+    },
+    {
+      "id": "message-source-map-old-target",
+      "since": "0.4.0-alpha.1",
+      "kind": "renamed",
+      "severity": "breaking",
+      "scope": "source",
+      "pattern": "MessageSourceMap[^\\n]*from\\s+['\"]@deepseek-ai/dsh-llm['\"]",
+      "fix": "Import MessageSourceMap from @deepseek-ai/dsh-llm/types instead of the root @deepseek-ai/dsh-llm entry.",
+      "evidence": "DSH 0.4.0-alpha.1..0.4.0-rc.1 release notes"
+    },
+    {
+      "id": "public-cordis-package",
+      "since": "0.3.0-rc.1",
+      "kind": "behavior",
+      "severity": "breaking",
+      "scope": "manifest",
+      "pattern": "\"cordis\"\\s*:",
+      "fix": "Depend on vendored @deepseek-ai/cordis (4.3.0 in 0.4.0-rc.1) as a peer/devDependency instead of public npm cordis (which stops at 4.0.0-rc.16 and lacks ctx.reflect.provide).",
+      "evidence": "DSH 0.3.x/0.4.0 vendored @deepseek-ai/cordis@4.3.0 vs public npm cordis@4.0.0-rc.16"
     }
   ]
 }

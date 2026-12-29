@@ -38,7 +38,7 @@ const times = JSON.parse(run('npm', ['view', '@deepseek-ai/dsh', 'time', '--json
 const tags = run('git', ['tag', '--list', 'dsh-v*'], { cwd: checkout }).trim().split('\n').filter(Boolean)
 const tagMap = new Map(tags.map(tag => [tag.replace(/^dsh-v/, ''), tag]))
 const versions = npmVersions
-  .filter(version => /^0\.[23]\./.test(version))
+  .filter(version => /^0\.[234]\./.test(version))
   .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
 
 const releases = versions.map(version => {

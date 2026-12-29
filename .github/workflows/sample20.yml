@@ -20,4 +20,4 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: sample20-static
-          path: results/sample20-ci-0.3.0-rc.3
+          path: results/sample20-ci-0.4.0-rc.1

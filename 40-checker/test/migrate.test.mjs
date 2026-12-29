@@ -18,7 +18,7 @@ function tempPackage(files) {
 test('deprecation corpus has valid first-seen tags and compilable patterns', () => {
   const corpus = loadDeprecations()
   assert.equal(corpus.schema, 'dsh-deprecations/1')
-  assert.equal(corpus.anchor.dsh, '0.3.0-rc.3')
+  assert.equal(corpus.anchor.dsh, '0.4.0-rc.1')
   for (const entry of corpus.entries) {
     assert.match(entry.since, /^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/, entry.id)
     assert.ok(entry.fix && entry.evidence, entry.id)

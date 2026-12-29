@@ -144,10 +144,10 @@ test('runtime anchor follows an explicit version and is suspect when the host di
   assert.equal(unknown.suspect, true, 'a default constant is not a host: it must be marked suspect')
 })
 
-test('the default anchor is the released 0.3.0-rc.3 baseline', () => {
-  assert.equal(DEFAULT_RUNTIME_VERSION, '0.3.0-rc.3')
-  assert.equal(DEFAULT_CORDIS, '4.2.1')
-  assert.equal(DEFAULT_COMMIT, '181d6850adc0aee018af2e4d66def7f42f23e3be')
+test('the default anchor is the released 0.4.0-rc.1 baseline', () => {
+  assert.equal(DEFAULT_RUNTIME_VERSION, '0.4.0-rc.1')
+  assert.equal(DEFAULT_CORDIS, '4.3.0')
+  assert.equal(DEFAULT_COMMIT, 'a27af8b')
 
   const fallback = resolveRuntimeAnchor(null, null)
   assert.equal(fallback.dsh, DEFAULT_RUNTIME_VERSION)
@@ -156,12 +156,12 @@ test('the default anchor is the released 0.3.0-rc.3 baseline', () => {
 
   const help = spawnSync(process.execPath, [CHECKER, '--help'], { encoding: 'utf8', timeout: 60_000 })
   assert.equal(help.status, 0, help.stderr)
-  assert.match(help.stdout, /dsh 0\.3\.0-rc\.3/)
-  assert.match(help.stdout, /cordis 4\.2\.1/)
-  assert.match(help.stdout, /commit 181d6850adc0aee018af2e4d66def7f42f23e3be/)
-  assert.match(help.stdout, /else 0\.3\.0-rc\.3\)/)
-  assert.match(help.stdout, /cordis version recorded in the anchor \(default: 4\.2\.1\)/)
-  assert.match(help.stdout, /harness commit recorded in the anchor \(default: 181d6850adc0\)/)
+  assert.match(help.stdout, /dsh 0\.4\.0-rc\.1/)
+  assert.match(help.stdout, /cordis 4\.3\.0/)
+  assert.match(help.stdout, /commit a27af8b/)
+  assert.match(help.stdout, /else 0\.4\.0-rc\.1\)/)
+  assert.match(help.stdout, /cordis version recorded in the anchor \(default: 4\.3\.0\)/)
+  assert.match(help.stdout, /harness commit recorded in the anchor \(default: a27af8b\)/)
 })
 
 test('C-2.3 counts as checked once C-2.2 was evaluated', () => {
