@@ -21,7 +21,7 @@
 | 元数据 | 包 `dsh.standards.craft = { status: not-run, evidence: null }` 占位 |
 | 评分 | `dsh-score` 第 6 维 `craft`（v0.1 权重 0，只展示） |
 | 教学 | `dsh-plugin-guide/docs/craft.md` |
-| 脚手架 | `dsh-kit` 的 AGENTS 模板与批量迁移脚本 |
+| 脚手架 | `perrylink-dsh-kit` 的 AGENTS 模板与批量迁移脚本 |
 
 ## 2. 适用边界（五个 tier）
 
@@ -75,7 +75,7 @@
 | | CR-27 | 措辞守卫：报告不下定性结论；带「仅提示差异」免责声明 | P0 |
 | | CR-28 | src/shared kit 自包含复制，不跨仓 import；包可独立安装 | P0 |
 | | CR-29 | pack 含 lib/ 入口 d.ts/patch/README/locale/rules(+samples) | P0 |
-| INF | CR-30 | 名册/目录数据由唯一 SSOT 生成（dsh-kit/data/family.json），禁止手写计数 | P0 |
+| INF | CR-30 | 名册/目录数据由唯一 SSOT 生成（perrylink-dsh-kit/data/family.json），禁止手写计数 | P0 |
 | | CR-31 | parity 门禁：PLUGINS.md/installers/catalog 的数字与集合全部派生 | P0 |
 | | CR-32 | 家族 CI 为一份 reusable workflow，各仓只引用不复制 | P1 |
 | | CR-33 | catalog/certification/portal 数据按 schema 校验且与名册一致 | P1 |
@@ -108,7 +108,7 @@
 
 1. 本规范 + `spec/dsh-craft-checks.json`（37 条机器注册表）。
 2. `bin/dsh-craft.mjs`：单仓只读静态检查，覆盖可在不构建、不联网前提下判定的条目；其余输出 `not-run` 并给出原因。
-3. 后续（v0.2）：并入 `40-checker` 的 CR 组 / `dsh-clinic --scope craft`；`dsh-score` 增加 craft 维；`dsh-kit` 批量迁移。
+3. 后续（v0.2）：并入 `40-checker` 的 CR 组 / `dsh-clinic --scope craft`；`dsh-score` 增加 craft 维；`perrylink-dsh-kit` 批量迁移。
 
 ## 8. 与参考标准（dsh-context/AGENTS.md）的差异
 

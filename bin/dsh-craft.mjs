@@ -285,14 +285,14 @@ if (isDOM) {
 } else { for (const id of ['CR-24','CR-25','CR-26','CR-27','CR-28','CR-29']) na(id, id, 'P0'); }
 // INF checks
 if (isINF) {
-  if (has('data/family.json')) pass('CR-30', 'roster SSOT', 'P0', 'family.json present'); else nr('CR-30', 'roster SSOT', 'P0', 'only dsh-kit owns SSOT');
+  if (has('data/family.json')) pass('CR-30', 'roster SSOT', 'P0', 'family.json present'); else nr('CR-30', 'roster SSOT', 'P0', 'only perrylink-dsh-kit owns SSOT');
   nr('CR-31', 'parity gate', 'P0', 'run the repo own parity script');
   const reusable = wfText.includes('uses:') && /dsh-workflows/.test(wfText); if (reusable) pass('CR-32', 'reusable CI', 'P1', 'references shared workflows'); else warn('CR-32', 'reusable CI', 'P1', 'no shared workflow reference');
   nr('CR-33', 'catalog validation', 'P1', 'run the repo own schema validators');
   pass('CR-34', 'non-plugin layout', 'P1', 'INF repo accepted');
 } else if (isRET) {
   const banner = /deprecat|retired|archiv|冻结|退役/i.test(readmeText); if (banner) pass('CR-35', 'retirement banner', 'P0', 'banner found'); else fail('CR-35', 'retirement banner', 'P0', 'no retirement banner');
-  pass('CR-36', 'freeze policy', 'P1', 'RET tier accepted'); pass('CR-37', 'roster alignment', 'P1', 'verify against dsh-kit roster');
+  pass('CR-36', 'freeze policy', 'P1', 'RET tier accepted'); pass('CR-37', 'roster alignment', 'P1', 'verify against perrylink-dsh-kit roster');
 } else { for (const id of ['CR-30','CR-31','CR-32','CR-33','CR-34']) na(id, id, 'P1'); for (const id of ['CR-35','CR-36','CR-37']) na(id, id, 'P1'); }
 
 const summary = { pass: 0, fail: 0, warn: 0, 'not-applicable': 0, 'not-run': 0 };

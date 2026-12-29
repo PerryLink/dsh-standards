@@ -456,7 +456,7 @@
       "sev": "P0",
       "title": "roster SSOT generated",
       "evidence": [
-        "dsh-kit/data/repos.json"
+        "perrylink-dsh-kit/data/repos.json"
       ],
       "effort": "M"
     },
@@ -547,7 +547,7 @@
       "sev": "P1",
       "title": "roster/status alignment",
       "evidence": [
-        "dsh-kit/data/repos.json"
+        "perrylink-dsh-kit/data/repos.json"
       ],
       "effort": "S"
     }
