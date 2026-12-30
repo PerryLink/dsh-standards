@@ -50,6 +50,10 @@ DSH 插件的采用深度分三层，每层一个问题、一套证据状态，*
 
 **Compatum/1 (draft)** —— 面向插件清单的兼容性 / 能力 / 证据 profile（`capabilities[]` / `requires` / `evidence[]`），非官方标准。文本见 [docs/COMPATUM.md](docs/COMPATUM.md)，JSON Schema 见 [spec/compatum.schema.json](spec/compatum.schema.json)，示例见 [examples/compatum/](examples/compatum/)，校验器见 [spec/compatum-validate.mjs](spec/compatum-validate.mjs)，公开 RFC 见 [issue](https://github.com/PerryLink/dsh-standards/issues)。
 
+### 0.4.1-alpha.1 兼容与检查器同步（2026-12-29）
+
+- **工具与运行时基线**：`40-checker` 与 CLI 已对齐 DeepSeek Harness `0.4.0-rc.1` / `0.4.1-alpha.1`（默认 PTC `run_code` Agent Mode、移除内置 Creator `cordis` preset、`Node ^24.22.3 || >=26.13.1`）。历史 `0.3.0-rc.3` 实测数字仍按原日期保留，不冒充 `0.4.1-alpha.1` 实测结果。
+
 ### 1.8.0 新能力（2026-12-16）
 
 - **当前基线**：DSH `0.3.0-rc.3`（tag `181d6850`）/ vendored Cordis `4.2.1`（上游 `4.0.0-rc.12`）/ Node `^24.22.3 || >=26.13.1`。0.3.0-rc.3 的 ENTRY base-only 已本地重跑（10 verified / 7 partial / 1 external error）；7 个 base partial 在真实 web profile 验证（合并 17 executed：6 clean + 11 gate-reject）；BOOST LEV-1/2/4/5/8 已重跑（LEV-4 refuted）；FLOW 已重跑部分样本（见 `40-checker/results/flow/real-0.3.0-rc.3/`，未完成的行不写成 pass）；sample20/60 未重跑。旧数字按日期标注。

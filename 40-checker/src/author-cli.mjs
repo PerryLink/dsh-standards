@@ -178,6 +178,7 @@ export function probeHostVersion(env = process.env) {
   const run = spawnSync(process.execPath, [entry, '--version'], {
     encoding: 'utf8',
     timeout: HOST_PROBE_TIMEOUT_MS,
+    windowsHide: true,
     env: sanitizedEnv(),
   })
   if (run.error || run.status !== 0) {
@@ -276,6 +277,7 @@ function invokeChecker(options, forwarded) {
     encoding: 'utf8',
     timeout: 600_000,
     maxBuffer: MAX_BUFFER,
+    windowsHide: true,
     // Never let the checker fall back to the PATH `dsh`: the anchor is resolved
     // here, under --host-version / DSH_HOST_VERSION / --allow-host-probe.
     env: sanitizedEnv({ DSH_BIN: NO_PROBE_BIN }),

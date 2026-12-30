@@ -361,6 +361,18 @@
       "node": "^24.22.3 || >=26.13.1",
       "distTag": "next",
       "note": "POSIX new text file mode changed 0600->0644 (write/apply_patch/ctx.fs.writeText); fork button visibility fix. Store secrets inside 0700 dirs until 0.4.1 createMode."
+    },
+    {
+      "version": "0.4.1-alpha.1",
+      "tag": "dsh-v0.4.1-alpha.1",
+      "commit": "15f2ca82f6",
+      "publishedAt": "2026-12-29T00:00:00Z",
+      "cordis": "4.3.0",
+      "upstreamCordis": "4.0.0-rc.16",
+      "node": "^24.22.3 || >=26.13.1",
+      "upgradeGuideCount": 15,
+      "distTag": "alpha",
+      "note": "Default session mode converged to Agent Mode (ptc/run_code); built-in Creator (cordis) preset removed; writeText/writeBytes require 3rd-arg FsWriteOptions { createMode, expected? }; CordisError->FiberError (NOT_LIVE/DISPOSED); isBailed removed & false bails; fiber.isLive/isDisposed/assertLive & runtime.fibers Set<Fiber>; browser unary binary results Uint8Array->Blob; pi-ai 1.12.0 model catalog updates."
     }
   ]
 }

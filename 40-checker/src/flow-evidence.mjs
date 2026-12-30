@@ -195,7 +195,7 @@ export function recomputeSubject(dir, { exclude = [], timeoutMs = 120_000 } = {}
     const invocation = npmPackInvocation(process.platform, ['pack', '--ignore-scripts', '--json', '--pack-destination', destination])
     const run = spawnSync(invocation.command, invocation.args, {
       shell: invocation.shell,
-      cwd: root, encoding: 'utf8', timeout: timeoutMs, maxBuffer: 16 * 1024 * 1024,
+      cwd: root, encoding: 'utf8', timeout: timeoutMs, maxBuffer: 16 * 1024 * 1024, windowsHide: true,
     })
     if (run.error) throw new Error(`npm pack failed to start: ${run.error.message}`)
     if (run.status !== 0) throw new Error(`npm pack failed (exit ${run.status}): ${String(run.stderr ?? '').replace(/\s+/g, ' ').slice(0, 300)}`)

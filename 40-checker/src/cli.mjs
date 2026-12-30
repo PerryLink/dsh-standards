@@ -443,6 +443,7 @@ async function entryRunCheck(kind, runtimeChecks, options, dir, context = {}) {
         encoding: 'utf8',
         timeout: smokeTimeout + 5000,
         maxBuffer: 8 * 1024 * 1024,
+        windowsHide: true,
         env: sanitizedEnv(isolationEnv(context.isolation)),
       })
       const durationMs = Date.now() - startedAt
@@ -512,7 +513,7 @@ async function entryRunCheck(kind, runtimeChecks, options, dir, context = {}) {
  * usable the anchor falls back to the checked-in constant and says so.
  */
 export function detectHostRuntime({ bin = process.env.DSH_BIN || (process.platform === 'win32' ? 'dsh.cmd' : 'dsh'), timeoutMs = HOST_RUNTIME_TIMEOUT_MS } = {}) {
-  const run = spawnSync(bin, ['--version'], { encoding: 'utf8', timeout: timeoutMs })
+  const run = spawnSync(bin, ['--version'], { encoding: 'utf8', timeout: timeoutMs, windowsHide: true })
   if (run.error || run.status !== 0) return { version: null, bin, error: run.error?.message ?? `exit ${run.status}` }
   const text = `${run.stdout ?? ''}\n${run.stderr ?? ''}`
   const match = /(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?)/.exec(text)

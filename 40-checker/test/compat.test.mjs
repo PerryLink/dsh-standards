@@ -41,7 +41,7 @@ test('a closed 0.3 band excludes 0.4.0-rc.1; a 0.4 rc band includes the released
   assert.equal(closed.boundaryWarnings.some(item => item.code === 'upper-bound-includes-prereleases'), false)
   const rc = buildCompatMatrix({ name: 'new', version: '1.0.0', engines: { dsh: '^0.4.0-rc.1' } })
   assert.equal(rc.current.admitted, true)
-  assert.deepEqual(rc.admitted.map(row => row.version), ['0.4.0-rc.1', '0.4.0-rc.2'])
+  assert.deepEqual(rc.admitted.map(row => row.version), ['0.4.0-rc.1', '0.4.0-rc.2', '0.4.1-alpha.1'])
 })
 
 test('peer fallback is used only without engines.dsh and requires every DSH peer', () => {
@@ -94,7 +94,7 @@ test('invalid ranges are invalid, empty declarations are reported, and text keep
   const text = formatCompatText(matrix)
   assert.match(text, /dsh-compat-matrix\/1/)
   assert.match(text, /Not claimed: .*not a boot or runtime result/)
-  assert.match(text, /admitted: 2/)
+  assert.match(text, /admitted: 3/)
   assert.deepEqual(rangeBoundaryWarnings(declaredRanges({ engines: { dsh: '^0.4.0-rc.1' } })).map(item => item.code), ['narrow-rc-range'])
 })
 

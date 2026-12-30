@@ -466,7 +466,7 @@ export function probeReadOnlyBind({
 
 export function processTreeKillCapability(platform = process.platform) {
   if (platform === 'win32') {
-    const probe = spawnSync('taskkill', ['/?'], { stdio: 'ignore', timeout: 5_000 })
+    const probe = spawnSync('taskkill', ['/?'], { stdio: 'ignore', timeout: 5_000, windowsHide: true })
     const available = !probe.error
     return {
       available,
@@ -663,7 +663,7 @@ function waitForGroupExit(pgid, platform, timeoutMs) {
     const tick = () => {
       if (!groupAlive(pgid, platform)) { resolve(true); return }
       if (Date.now() >= deadline) { resolve(false); return }
-      setTimeout(tick, 50)
+      setTimeout(tick, 50).unref?.()
     }
     tick()
   })
@@ -673,7 +673,7 @@ function waitForGroupExit(pgid, platform, timeoutMs) {
 export function killProcessTree(pid, { platform = process.platform, signal = 'SIGKILL' } = {}) {
   if (!pid) return { mechanism: 'none', signalled: false, pid: null }
   if (platform === 'win32') {
-    const result = spawnSync('taskkill', ['/pid', String(pid), '/T', '/F'], { stdio: 'ignore', timeout: 10_000 })
+    const result = spawnSync('taskkill', ['/pid', String(pid), '/T', '/F'], { stdio: 'ignore', timeout: 10_000, windowsHide: true })
     return { mechanism: 'taskkill /pid <pid> /T /F', signalled: !result.error && result.status === 0, pid, exitCode: result.status ?? null }
   }
   let signalled = false
